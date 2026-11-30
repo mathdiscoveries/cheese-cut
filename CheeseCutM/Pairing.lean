@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
 module
 
 public import CheeseCutM.Phase4
@@ -101,17 +106,7 @@ lemma sum_rowCard_le_Delta {p q c : ℝ} (hp : 0 < p) (hq : 0 < q) (S : ℕ) :
     have hs : sb.1 = sb'.1 := by omega
     exact Sigma.ext hs (heq_of_eq heq.2)
 
-/-- Maximum height of the tent at level `S`: `cap(S) = ⌊S/2⌋ + 1`. -/
-def cap (S : ℕ) : ℕ := S / 2 + 1
-
-/-- Pairing level height `L(S)` from Lemma P. -/
-def Lval (p q g : ℝ) (S : ℕ) : ℕ :=
-  if p < q then min (cap S) ⌈(g - p * (S : ℝ)) / (q - p)⌉₊
-  else if p * (S : ℝ) < g then cap S else 0
-
-/-- Pairing lower bound `G(S) = T2(S + 1) - T2(S + 1 - 2 L(S))`. -/
-def Gval (p q g : ℝ) (S : ℕ) : ℕ :=
-  T2 ((S : ℤ) + 1) - T2 ((S : ℤ) + 1 - 2 * (Lval p q g S : ℤ))
+-- `cap`, `Lval`, and `Gval` are defined in `CheeseCutM.Spec`.
 
 lemma Lval_le_cap (p q g : ℝ) (S : ℕ) : Lval p q g S ≤ cap S := by
   unfold Lval
@@ -488,12 +483,7 @@ theorem cor_P1_quad_bound {p q g : ℝ} (hp : 0 < p) (hpq : p < q) (S : ℕ) :
     have : 0 ≤ (z + 2) ^ 2 / 4 := by positivity
     linarith
 
-/-! ### Pair quantities `γ_k`, `G_k`, `B_k` and sum bound -/
-
-/-- Combined thresholds `γ_k = α_k + β_k = 2 h s_k - n` (independent of `t`). -/
-def gamma1 (n : ℕ) (u w : ℝ) : ℝ := 2 * ((n - 1 : ℕ) : ℝ) * s1 u w - (n : ℝ)
-def gamma2 (n : ℕ) (u w : ℝ) : ℝ := 2 * ((n - 1 : ℕ) : ℝ) * s2 u w - (n : ℝ)
-def gamma3 (n : ℕ) (u w : ℝ) : ℝ := 2 * ((n - 1 : ℕ) : ℝ) * s3 u w - (n : ℝ)
+/-! ### Pair quantities `γ_k`, `G_k`, `B_k` and sum bound (`gamma1..B3` in `CheeseCutM.Spec`) -/
 
 lemma alpha_add_beta1 (n : ℕ) (hn : 1 ≤ n) (u w t : ℝ) :
     alpha1 n u w t + beta1 n u w t = gamma1 n u w := by
@@ -513,15 +503,7 @@ lemma alpha_add_beta3 (n : ℕ) (hn : 1 ≤ n) (u w t : ℝ) :
   have hcast : ((n - 1 : ℕ) : ℝ) = (n : ℝ) - 1 := by rw [Nat.cast_sub hn]; simp
   rw [hcast]; ring
 
-/-- Level pairing bounds `G_k(S)` for pairs 1, 2, 3. -/
-def G1 (n : ℕ) (u w : ℝ) (S : ℕ) : ℕ := Gval (x2 u w) (x3 u w) (gamma1 n u w) S
-def G2 (n : ℕ) (u w : ℝ) (S : ℕ) : ℕ := Gval (x1 u w) (x3 u w) (gamma2 n u w) S
-def G3 (n : ℕ) (u w : ℝ) (S : ℕ) : ℕ := Gval (x1 u w) (x2 u w) (gamma3 n u w) S
-
-/-- Supremum pairing bounds `B_k(u, w) = sup_S G_k(S)` for pairs 1, 2, 3. -/
-def B1 (n : ℕ) (u w : ℝ) : ℕ := sSup {m : ℕ | ∃ S : ℕ, G1 n u w S = m}
-def B2 (n : ℕ) (u w : ℝ) : ℕ := sSup {m : ℕ | ∃ S : ℕ, G2 n u w S = m}
-def B3 (n : ℕ) (u w : ℝ) : ℕ := sSup {m : ℕ | ∃ S : ℕ, G3 n u w S = m}
+-- `G1..G3` and `B1..B3` are defined in `CheeseCutM.Spec`.
 
 lemma x_ordered {u w : ℝ} (hu : 0 ≤ u) (hw : 0 ≤ w) :
     x1 u w ≤ x2 u w ∧ x2 u w ≤ x3 u w := by
@@ -604,13 +586,7 @@ theorem lemma_P_sum_B {n : ℕ} (hn : 1 ≤ n) {u w : ℝ} (hx1 : 0 < x1 u w) (h
   unfold missedCount
   omega
 
-/-! ### Lemma C (even-`n` coupling lemma on region `K`) -/
-
-/-- The open coupling region `K` for even `n = 2c + 4 ≥ 6`:
-`(3c + 8) u - (3c + 5) w < 1` and `(3c + 5) u + (6c + 13) w < 1`. -/
-def inK (c : ℕ) (u w : ℝ) : Prop :=
-  (3 * (c : ℝ) + 8) * u - (3 * (c : ℝ) + 5) * w < 1 ∧
-    (3 * (c : ℝ) + 5) * u + (6 * (c : ℝ) + 13) * w < 1
+/-! ### Lemma C (even-`n` coupling lemma on region `K`; `inK` defined in `CheeseCutM.Spec`) -/
 
 /-- Helper: adding a strict bonus `+ k` at a single row index `s0 ≤ S` of the pairing sum. -/
 private lemma pair_sum_with_bonus {p q α β : ℝ} (hp : 0 < p) (hpq : p ≤ q)

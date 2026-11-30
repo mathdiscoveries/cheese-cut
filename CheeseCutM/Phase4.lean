@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
 module
 
 public import Mathlib.Analysis.Real.Sqrt
@@ -269,13 +274,7 @@ open Classical in
 def tri (p q c : ℝ) (h : ℕ) : Finset (ℕ × ℕ) :=
   (range h ×ˢ range h).filter (fun uw => p * (uw.1 : ℝ) + q * (uw.2 : ℝ) < c)
 
-open Classical in
-/-- Unbounded `ℕ²` lattice triangle `{(a, b) ∈ ℕ² : p a + q b < c}` (valid for `p, q > 0`). -/
-def triNat (p q c : ℝ) : Finset (ℕ × ℕ) :=
-  (range ⌈c / p⌉₊ ×ˢ range ⌈c / q⌉₊).filter (fun ab => p * (ab.1 : ℝ) + q * (ab.2 : ℝ) < c)
-
-/-- `Δ(p, q; c) = #{(a, b) ∈ ℕ² : p a + q b < c}` (for `p, q > 0`). -/
-def Delta (p q c : ℝ) : ℕ := (triNat p q c).card
+-- `triNat` and `Delta` are defined in `CheeseCutM.Spec`.
 
 lemma mem_triNat_iff {p q c : ℝ} (hp : 0 < p) (hq : 0 < q) (ab : ℕ × ℕ) :
     ab ∈ triNat p q c ↔ p * (ab.1 : ℝ) + q * (ab.2 : ℝ) < c := by
@@ -934,8 +933,7 @@ private lemma gap_small (h y : ℝ) (hh : 15 ≤ h) (hy : 1 ≤ y)
     rw [e, key] at hg'
     linarith [hg', q1, q2]
 
-/-- The cone radius `r(n) = √(8 / (27 (n + 6)))`. -/
-def rad (n : ℕ) : ℝ := Real.sqrt (8 / (27 * ((n : ℝ) + 6)))
+-- `rad` is defined in `CheeseCutM.Spec`.
 
 lemma rad_pos (n : ℕ) : 0 < rad n := by
   unfold rad
@@ -1075,31 +1073,7 @@ theorem theoremU_bound (n : ℕ) (hn : 16 ≤ n) (a b c t : ℝ) (hv : IsNormal 
   unfold Ubound
   omega
 
-/-! ### Cone coordinates `(u, w)` and Reduction R -/
-
-/-- Normalized sorted normal coordinates parameterized by `(u, w)`. -/
-def x1 (u w : ℝ) : ℝ := (1 - 2 * u - w) / 3
-def x2 (u w : ℝ) : ℝ := (1 + u - w) / 3
-def x3 (u w : ℝ) : ℝ := (1 + u + 2 * w) / 3
-
-/-- Pair weight sums `s_k = 1 - x_k`. -/
-def s1 (u w : ℝ) : ℝ := 1 - x1 u w
-def s2 (u w : ℝ) : ℝ := 1 - x2 u w
-def s3 (u w : ℝ) : ℝ := 1 - x3 u w
-
-/-- The six triangle thresholds `α_k = (1 - x_k) h - t` and `β_k = t - h x_k - 1` (`h = n - 1`). -/
-def alpha1 (n : ℕ) (u w t : ℝ) : ℝ := s1 u w * ((n - 1 : ℕ) : ℝ) - t
-def beta1  (n : ℕ) (u w t : ℝ) : ℝ := t - ((n - 1 : ℕ) : ℝ) * x1 u w - 1
-def alpha2 (n : ℕ) (u w t : ℝ) : ℝ := s2 u w * ((n - 1 : ℕ) : ℝ) - t
-def beta2  (n : ℕ) (u w t : ℝ) : ℝ := t - ((n - 1 : ℕ) : ℝ) * x2 u w - 1
-def alpha3 (n : ℕ) (u w t : ℝ) : ℝ := s3 u w * ((n - 1 : ℕ) : ℝ) - t
-def beta3  (n : ℕ) (u w t : ℝ) : ℝ := t - ((n - 1 : ℕ) : ℝ) * x3 u w - 1
-
-/-- Total number of lattice points in the six triangles for direction `(u, w)` and offset `t`. -/
-def missedCount (n : ℕ) (u w t : ℝ) : ℕ :=
-  (Delta (x2 u w) (x3 u w) (alpha1 n u w t) + Delta (x2 u w) (x3 u w) (beta1 n u w t)) +
-  (Delta (x1 u w) (x3 u w) (alpha2 n u w t) + Delta (x1 u w) (x3 u w) (beta2 n u w t)) +
-  (Delta (x1 u w) (x2 u w) (alpha3 n u w t) + Delta (x1 u w) (x2 u w) (beta3 n u w t))
+/-! ### Cone coordinates `(u, w)` and Reduction R (`x1..missedCount` in `CheeseCutM.Spec`) -/
 
 /-- Perturbation lemma: since meeting finitely many open cubes is an open condition,
 any positive normal `0 < a ≤ b ≤ c` can be strictly separated to `0 < a < b' < c'`

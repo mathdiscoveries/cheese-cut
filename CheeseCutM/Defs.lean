@@ -1,5 +1,11 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
 module
 
+public import CheeseCutM.Spec
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Algebra.Order.Floor.Semiring
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -44,60 +50,7 @@ namespace CheeseCutM
 
 open Finset
 
-/-! ### Core real-geometry definitions -/
-
-/-- A cell indexed by the lower corner `(i, j, k)` of its unit cube. -/
-abbrev Cell := ℕ × ℕ × ℕ
-
-/-- The plane `a x + b y + c z = t` in `ℝ³`. -/
-def plane (a b c t : ℝ) : Set (ℝ × ℝ × ℝ) :=
-  {p | a * p.1 + b * p.2.1 + c * p.2.2 = t}
-
-/-- The open unit cube `(i, i + 1) × (j, j + 1) × (k, k + 1)` in `ℝ³`. -/
-def OpenCube (z : Cell) : Set (ℝ × ℝ × ℝ) :=
-  {p | (z.1 : ℝ) < p.1 ∧ p.1 < (z.1 : ℝ) + 1 ∧
-       (z.2.1 : ℝ) < p.2.1 ∧ p.2.1 < (z.2.1 : ℝ) + 1 ∧
-       (z.2.2 : ℝ) < p.2.2 ∧ p.2.2 < (z.2.2 : ℝ) + 1}
-
-/-- The plane `a x + b y + c z = t` cuts (meets the interior of) the unit cube `OpenCube z`. -/
-def Meets (a b c t : ℝ) (z : Cell) : Prop :=
-  (plane a b c t ∩ OpenCube z).Nonempty
-
-/-- `(a, b, c)` is a nonzero normal vector in `ℝ³`. -/
-def IsNormal (a b c : ℝ) : Prop := (a, b, c) ≠ (0, 0, 0)
-
-/-- The `n³` unit cube indices `{0, …, n - 1}³`. -/
-def cells (n : ℕ) : Finset Cell := range n ×ˢ range n ×ˢ range n
-
-open Classical in
-/-- The finite set of cells in the `n × n × n` box whose open unit cubes the plane meets. -/
-noncomputable def cutSet (n : ℕ) (a b c t : ℝ) : Finset Cell :=
-  (cells n).filter (Meets a b c t)
-
-/-- The number of open unit cubes of the `n × n × n` box cut by `a x + b y + c z = t`. -/
-noncomputable def cutCount (n : ℕ) (a b c t : ℝ) : ℕ :=
-  (cutSet n a b c t).card
-
-/-- `m(n)`: the maximum number of open unit cubes of the `n × n × n` box cut by one plane. -/
-noncomputable def maxCutCount (n : ℕ) : ℕ :=
-  sSup {k | ∃ a b c t : ℝ, IsNormal a b c ∧ cutCount n a b c t = k}
-
-/-- Bárány–Frankl formula `F(n) = ⌊(9n² + 4n - 17)/4⌋`. -/
-def F (n : ℕ) : ℕ := (9 * n ^ 2 + 4 * n - 17) / 4
-
-/-- Target number of missed diagonal lines `D(n) = 3n² - 3n + 1 - F(n)`. -/
-def D (n : ℕ) : ℕ := 3 * n ^ 2 - 3 * n + 1 - F n
-
-/-- Tent-sum function `T2(m) = ⌊(m + 1)² / 4⌋` for `m ≥ 1`, `0` for `m ≤ 0`. -/
-def T2 (m : ℤ) : ℕ :=
-  if m ≤ 0 then 0 else (m + 1).toNat ^ 2 / 4
-
-/-- Baseline pairing sum `T*(n) = T2(h - 2) + 2 T2(h - 3)` with `h = n - 1`. -/
-def Tstar (n : ℕ) : ℕ :=
-  T2 ((n : ℤ) - 3) + 2 * T2 ((n : ℤ) - 4)
-
-/-- Theorem U upper bound `⌊(9n² + 6n - 20)/4⌋`. -/
-def Ubound (n : ℕ) : ℕ := (9 * n ^ 2 + 6 * n - 20) / 4
+/-! ### Core real-geometry definitions (imported from `CheeseCutM.Spec`) -/
 
 theorem F_small_values : F 3 = 19 ∧ F 4 = 35 ∧ F 5 = 57 ∧ F 6 = 82 := by
   decide

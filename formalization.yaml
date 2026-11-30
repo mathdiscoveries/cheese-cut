@@ -4,15 +4,18 @@ version: "v0.4"
 project:
   name: "Maximum Unit Cubes Cut by a Plane in [0, n]^3 (Cheese-Cutting Theorem M)"
   description: >-
-    Unconditional Lean 4 + Mathlib formalization over R of the exact maximum
-    number m(n) of open unit cubes of the n x n x n cube [0, n]^3 met by a
-    single plane, proving m(n) = floor((9n^2 + 4n - 17)/4) for all 3 <= n <= 32
-    (in particular m(10) = 230, settling the open case stated by Barany and
-    Frankl, 2021) and for all n >= 700, refuting Barany and Frankl's Section 5
-    "+2" remark for all n >= 700, and proving the universal upper bound
-    m(n) <= floor((9n^2 + 6n - 20)/4) for every n >= 2. The finite intermediate
-    window 33 <= n <= 699 is not discharged inside Lean and is certified
-    separately by exact-integer programs documented in the accompanying paper.
+    Proves unconditionally over R that the maximum number m(n) of open unit cubes
+    of [0, n]^3 met by one nonzero real plane equals F(n) = floor((9n^2 + 4n - 17)/4)
+    for every integer n >= 3 (with m(1) = 1 and m(2) = 7), settling Barany and
+    Frankl's (2021) open case m(10) = 230 and refuting their Section 5 "+2"
+    remark (m(n) < F(n) + 2) for all n >= 3. The pure-kernel Lean 4.35 + Mathlib
+    proof joins exact Farkas-BSP trees (3 <= n <= 32) directly to a uniform
+    real-analytic bound (n >= 33) with zero external certificates, and also proves
+    the tilted-plane lower bound (n >= 3), the universal bound
+    U(n) = floor((9n^2 + 6n - 20)/4) (n >= 2), vertex-arrangement soundness
+    (n >= 16), the Reveillès-Andres arithmetic plane bound (n >= 3), and the 2D
+    law m_2(n) = 2n - 1. Unrefereed AI-assisted formalization; companion preprint
+    and verification archive: https://mathdiscoveries.org/results/cheese-cut
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -21,9 +24,25 @@ project:
 
 classification:
   arxiv: ["math.CO", "math.MG"]
-  msc2020: ["52C07", "52C35"]
+  msc2020: ["52C07", "52C35", "11H06"]
 
 sources:
+  - title: "The Most Unit Cubes a Plane Can Cut: Exact Three-Dimensional Law"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/cheese-cut"
+    type: paper
+    location: "https://mathdiscoveries.org/results/cheese-cut"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Companion preprint (version 6). Covers all 8 of 8 main results (100%) and all
+      8 of 8 abstract claims (100%) unconditionally in pure-kernel Lean 4 (43
+      compared theorems in this repository; 200 audited declarations across 16
+      source modules in CheeseCutM/VerifyDraft6.lean and the companion
+      verification archive), with zero external certificates. Generated and
+      checked by AI research agents built and directed by Tyler B. Hughes. No
+      human mathematician has yet refereed the proof.
   - title: "How (not) to cut your cheese"
     authors:
       - "Imre Barany"
@@ -34,19 +53,12 @@ sources:
     relationship: formalizes
     note: >-
       Poses the problem, constructs the tilted-plane lower bound
-      F(n) = floor((9n^2 + 4n - 17)/4) for n >= 3 (formalized by the compared
-      theorem CheeseCutM.barany_frankl_lower_bound, including the odd-n case
-      left to the reader), states the open interval 230 <= m(10) <= 246, and
-      remarks in Section 5 that m(n) >= F(n) + 2 for large n.
-  - title: "The most unit cubes a plane can cut: exact bounds for 3 <= n <= 32, n >= 700, and universal upper bound for n >= 2"
-    type: other
-    relationship: other
-    note: >-
-      Original upper-bound and exact-maximum theorems (3 <= n <= 32 including
-      m(10) = 230, n >= 700, refutation of Barany and Frankl's Section 5 "+2"
-      remark for n >= 700, and universal upper bound for all n >= 2) discovered
-      and formalized by AI research agents built and directed by Tyler B. Hughes;
-      accompanying unrefereed manuscript at mathdiscoveries.org.
+      F(n) = floor((9n^2 + 4n - 17)/4) for even n >= 4 (odd n >= 5 left to the
+      reader; formalized for all n >= 3 by CheeseCutM.barany_frankl_lower_bound),
+      states the open interval 230 <= m(10) <= 246 (settled unconditionally by
+      CheeseCutM.maxCutCount_ten), and remarks in Section 5 that F(n) can be
+      improved by 2 for large n (refuted for all n >= 3 by
+      CheeseCutM.barany_frankl_plus_two_refuted_all_n_unconditional).
   - title: "Cells in the box and a hyperplane"
     authors:
       - "Imre Barany"
@@ -63,21 +75,24 @@ sources:
     type: paper
     location: "Graphical Models 65 (2003), 92-111"
     relationship: background
-    note: "Standard arithmetic plane model related in CheeseCutM/SmallNAndDim.lean."
+    note: "Standard arithmetic plane model formalized unconditionally for all n >= 3 in CheeseCutM."
 
 related_formalizations: []
 
 status:
   scope: >-
-    Unconditionally proved in Lean 4 over R with standard axioms only (zero
-    sorry, zero native_decide): m(n) = F(n) for all 3 <= n <= 32 (including
-    m(10) = 230) and all n >= 700; m(n) < F(n) + 2 for all n >= 700; the
-    universal upper bound cutCount <= floor((9n^2 + 6n - 20)/4) for all n >= 2;
-    and the lower-bound construction cutCount = F(n) for all n >= 3.
-    Not formalized inside Lean: the finite intermediate cases 33 <= n <= 699,
-    for which CheeseCutM proves Proposition V (soundness of the vertex
-    certificate verifier) while the certificates themselves are checked
-    externally in exact integer arithmetic.
+    All 43 compared theorems in comparator.json (and all 17 CheeseCutM modules —
+    Spec.lean plus 16 proof modules — in
+    this repository) compile cleanly under leanprover/lean4:v4.35.0 with Mathlib,
+    zero sorry, zero native_decide, zero external certificates, and only standard
+    axioms [propext, Classical.choice, Quot.sound]; all 200 public declarations
+    are axiom-audited via CheeseCutM/Verify.lean (and VerifyDraft6.lean in the
+    downloadable verification archive at mathdiscoveries.org). sorry_count does
+    not count the sorry bodies of the statements in Challenge.lean, which
+    Solution.lean proves. Covers all 8 of 8 main results unconditionally for every
+    n >= 3; a secondary 4D n = 3 optimality remark (Proposition 11) in Section 6
+    of the companion preprint remains a written proof (its 63-cube witness is
+    proved in CheeseCutM.SmallNAndDim).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -88,14 +103,15 @@ automation:
       models: []
       framework: "AI research agent pipeline built and directed by Tyler B. Hughes"
       tool_setup: >-
-        Autonomous builder, adversarial falsifier, and reviewer agents
-        discovered the proof strategy, wrote the Lean 4 + Mathlib
-        formalization, and audited axioms and statements.
+        Autonomous builder, adversarial falsifier, and cross-family statement-fidelity
+        auditor agents discovered the proof architecture, wrote the Lean 4.35 +
+        Mathlib formalization (lowering the analytic bound from n >= 700 to n >= 33
+        to eliminate all external certificates), and audited axioms and statements.
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+      prompting_notes: "Statement-first pure-kernel formalization."
   spend_usd: "not tracked"
   notes: >-
     All proof discovery, Lean 4 formalization, and internal adversarial
@@ -103,54 +119,194 @@ automation:
     Tyler B. Hughes. No human mathematician has yet refereed the proof.
 
 fidelity:
-  divergences: >-
-    The full theorem m(n) = F(n) for all n >= 3 leaves the finite window
-    33 <= n <= 699 to external exact-integer vertex certificates; the six
-    compared declarations in Challenge.lean state only the 100% unconditional
-    Lean-proved ranges (3 <= n <= 32, n >= 700, universal bound n >= 2, and
-    lower bound n >= 3).
+  divergences: ""
 
 review:
   status: agent-reviewed
   reviewers:
-    - "Internal adversarial falsifier and reviewer agents"
+    - "Cross-family AI statement-fidelity auditor (OpenAI auditing Google formalizer)"
   notes: >-
-    Checked by separate internal falsifier and reviewer agents and audited for
-    standard axioms only via CheeseCutM/Verify.lean. Not yet refereed by a
-    human mathematician.
+    All 10 Lean-credited preprint statements and ledger rows passed blind
+    cross-family statement-fidelity auditing (OpenAI Codex gpt-6.2-astra vs.
+    Google Gemini formalizer, 2 rounds, 0 defects remaining) and pure-kernel
+    axiom verification across all 43 compared theorems plus 200/200 public
+    declarations in CheeseCutM/Verify.lean. No human mathematician has yet
+    refereed the proof.
 
 alignment:
   namespace: "CheeseCutM"
   statements:
-    - source: "Exact formula for n >= 700"
+    - source: "Theorem 1: Exact law m(n) = F(n) for all n >= 3 (unconditional)"
+      lean: "CheeseCutM.theoremM_all_n_unconditional"
+      module: "Solution"
+      status: proved
+    - source: "Corollary 2: Refutation of Barany-Frankl +2 remark for all n >= 3"
+      lean: "CheeseCutM.barany_frankl_plus_two_refuted_all_n_unconditional"
+      module: "Solution"
+      status: proved
+    - source: "Unconditional upper bound cutCount <= F(n) for all n >= 3 (IsNormal)"
+      lean: "CheeseCutM.cutCount_le_F_all_n_isNormal"
+      module: "Solution"
+      status: proved
+    - source: "Unconditional upper bound cutCount <= F(n) for all n >= 3 (explicit nonzero)"
+      lean: "CheeseCutM.cutCount_le_F_all_n_unconditional"
+      module: "Solution"
+      status: proved
+    - source: "Full unconditional Theorem M (upper bound and witness) for all n >= 3"
+      lean: "CheeseCutM.theoremM_all_n_full_unconditional"
+      module: "Solution"
+      status: proved
+    - source: "Theorem 5: Unconditional analytic upper bound for all n >= 33"
+      lean: "CheeseCutM.theorem_A_upper_bound_ge_33"
+      module: "Solution"
+      status: proved
+    - source: "Cone theorem A for all n >= 33"
+      lean: "CheeseCutM.theorem_A_ge_33"
+      module: "Solution"
+      status: proved
+    - source: "Exact formula for n >= 700 (retained)"
       lean: "CheeseCutM.maxCutCount_eq_F_ge_700"
-      module: "CheeseCutM.Main"
+      module: "Solution"
       status: proved
-      note: "Unconditional over R for all n >= 700."
-    - source: "Refutation of Barany-Frankl Section 5 +2 remark for n >= 700"
+    - source: "Refutation of +2 remark for n >= 700 (retained)"
       lean: "CheeseCutM.barany_frankl_plus_two_refuted_ge_700"
-      module: "CheeseCutM.Main"
+      module: "Solution"
       status: proved
-      note: "Unconditional over R for all n >= 700."
-    - source: "Exact formula for 3 <= n <= 32"
+    - source: "Full Theorem M for n >= 700 (retained)"
+      lean: "CheeseCutM.theoremM_ge_700"
+      module: "Solution"
+      status: proved
+    - source: "Analytic upper bound for n >= 700 (retained)"
+      lean: "CheeseCutM.theorem_A_upper_bound_ge_700"
+      module: "Solution"
+      status: proved
+    - source: "Cone theorem A for n >= 700 (retained)"
+      lean: "CheeseCutM.theorem_A_ge_700"
+      module: "Solution"
+      status: proved
+    - source: "Theorem 3: Exact formula for 3 <= n <= 32"
       lean: "CheeseCutM.maxCutCount_eq_F_3_to_32"
-      module: "CheeseCutM.SmallNAndDim"
+      module: "Solution"
       status: proved
-      note: "Unconditional over R via pure-kernel Nat Farkas-BSP certificates."
-    - source: "Open case n = 10 from Barany-Frankl (2021)"
+    - source: "Upper bound for 3 <= n <= 32 via Farkas-BSP trees"
+      lean: "CheeseCutM.cutCount_le_F_3_to_32"
+      module: "Solution"
+      status: proved
+    - source: "Corollary 4: Open case m(10) = 230"
       lean: "CheeseCutM.maxCutCount_ten"
-      module: "CheeseCutM.SmallNAndDim"
+      module: "Solution"
       status: proved
-      note: "Proves maxCutCount 10 = 230 unconditionally over R."
-    - source: "Universal upper bound for all n >= 2"
-      lean: "CheeseCutM.theoremU_bound_all_ge_2"
-      module: "CheeseCutM.SmallNAndDim"
+    - source: "Exact values m(5) = 57 and m(6) = 82"
+      lean: "CheeseCutM.maxCutCount_five_and_six"
+      module: "Solution"
       status: proved
-      note: "Proves cutCount <= floor((9n^2 + 6n - 20)/4) for every n >= 2."
-    - source: "Barany-Frankl lower-bound construction for all n >= 3"
+    - source: "Boundary value m(1) = 1"
+      lean: "CheeseCutM.maxCutCount_one"
+      module: "Solution"
+      status: proved
+    - source: "Boundary exception m(1) != F(1)"
+      lean: "CheeseCutM.maxCutCount_one_ne_F"
+      module: "Solution"
+      status: proved
+    - source: "Boundary value m(2) = 7"
+      lean: "CheeseCutM.maxCutCount_two"
+      module: "Solution"
+      status: proved
+    - source: "Boundary exception m(2) != F(2)"
+      lean: "CheeseCutM.maxCutCount_two_ne_F"
+      module: "Solution"
+      status: proved
+    - source: "Unperturbed central plane at n = 2 cuts 6 cubes"
+      lean: "CheeseCutM.cutCount_two_unperturbed_central"
+      module: "Solution"
+      status: proved
+    - source: "Boundary value m(3) = 19 = F(3)"
+      lean: "CheeseCutM.maxCutCount_three"
+      module: "Solution"
+      status: proved
+    - source: "Boundary value m(4) = 35 = F(4)"
+      lean: "CheeseCutM.maxCutCount_four"
+      module: "Solution"
+      status: proved
+    - source: "Proposition 6: Barany-Frankl tilted-plane lower bound for all n >= 3"
       lean: "CheeseCutM.barany_frankl_lower_bound"
-      module: "CheeseCutM.Defs"
+      module: "Solution"
       status: proved
-      note: "Explicit tilted plane cutting exactly F(n) open unit cubes."
+    - source: "Lower bound F(n) <= maxCutCount n for all n >= 3"
+      lean: "CheeseCutM.F_le_maxCutCount"
+      module: "Solution"
+      status: proved
+    - source: "Small values F(3)=19, F(4)=35, F(5)=57, F(6)=82"
+      lean: "CheeseCutM.F_small_values"
+      module: "Solution"
+      status: proved
+    - source: "Proposition 7: Universal upper bound U(n) for all n >= 2"
+      lean: "CheeseCutM.theoremU_bound_all_ge_2"
+      module: "Solution"
+      status: proved
+    - source: "Deficit identity D(n) = T*(n) + [n even]"
+      lean: "CheeseCutM.D_eq_Tstar"
+      module: "Solution"
+      status: proved
+    - source: "Chain budget guard F(n) <= 3n^2 - 3n + 1"
+      lean: "CheeseCutM.F_le_diag"
+      module: "Solution"
+      status: proved
+    - source: "Even-n closed form for F(2k)"
+      lean: "CheeseCutM.F_even"
+      module: "Solution"
+      status: proved
+    - source: "Odd-n closed form for F(2k+1)"
+      lean: "CheeseCutM.F_odd"
+      module: "Solution"
+      status: proved
+    - source: "Even-n closed form for D(2k)"
+      lean: "CheeseCutM.D_even"
+      module: "Solution"
+      status: proved
+    - source: "Odd-n closed form for D(2k+1)"
+      lean: "CheeseCutM.D_odd"
+      module: "Solution"
+      status: proved
+    - source: "Exact linear tilt gain F(n) = m_diag(n) + (n - 3)"
+      lean: "CheeseCutM.F_eq_mDiag_add_sub_three"
+      module: "Solution"
+      status: proved
+    - source: "Lemma 9: Opposite-row pairing lower bound (Lemma P)"
+      lean: "CheeseCutM.lemma_P_pairing_bound"
+      module: "Solution"
+      status: proved
+    - source: "Lemma 10: Even-n height coupling on K(c) (Lemma C)"
+      lean: "CheeseCutM.lemma_C_coupling"
+      module: "Solution"
+      status: proved
+    - source: "2D arrangement vertex principle (Lemma H)"
+      lean: "CheeseCutM.lemma_H_vertex_principle"
+      module: "Solution"
+      status: proved
+    - source: "Proposition 8: Vertex-arrangement certificate soundness (Proposition V)"
+      lean: "CheeseCutM.prop_V_arr_verify_sound"
+      module: "Solution"
+      status: proved
+    - source: "Unconditional Reveilles-Andres arithmetic plane bound for all n >= 3"
+      lean: "CheeseCutM.stdArithPlane_card_le_F_all_n_unconditional"
+      module: "Solution"
+      status: proved
+    - source: "Equivalence between cutSet and Reveilles standard arithmetic plane"
+      lean: "CheeseCutM.cutSet_eq_stdArithPlaneZ_half"
+      module: "Solution"
+      status: proved
+    - source: "Equivalence between Reveilles and Andres voxel plane models"
+      lean: "CheeseCutM.stdArithPlaneZ_iff_andresVoxel"
+      module: "Solution"
+      status: proved
+    - source: "Exact 2D law m_2(n) = 2n - 1 for all n >= 1"
+      lean: "CheeseCutM.maxCutCount2D_eq"
+      module: "Solution"
+      status: proved
+    - source: "2D witness line cutting 2n - 1 open unit squares"
+      lean: "CheeseCutM.cutCount2D_witness"
+      module: "Solution"
+      status: proved
 
 acknowledgements: "Built on Lean 4 and Mathlib."

@@ -2,11 +2,11 @@
   "creators": [
     {
       "name": "Hughes, Tyler B.",
-      "orcid": "0000-0001-6221-9014"
+      "orcid": "https://orcid.org/0000-0001-6221-9014"
     }
   ],
   "title": "Maximum Unit Cubes Cut by a Plane in [0, n]^3 (Cheese-Cutting Theorem M)",
-  "description": "Unconditional Lean 4 + Mathlib formalization over R of the exact maximum number m(n) of open unit cubes of the n x n x n cube [0, n]^3 met by a single plane, proving m(n) = floor((9n^2 + 4n - 17)/4) for all 3 <= n <= 32 (in particular m(10) = 230, settling the open case stated by Barany and Frankl, 2021) and for all n >= 700, refuting Barany and Frankl's Section 5 \"+2\" remark for all n >= 700, and proving the universal upper bound m(n) <= floor((9n^2 + 6n - 20)/4) for every n >= 2. The finite intermediate window 33 <= n <= 699 is not discharged inside Lean and is certified separately by exact-integer programs documented in the accompanying paper. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.",
+  "description": "Unconditional pure-kernel Lean 4.35 + Mathlib formalization over R proving m(n) = floor((9n^2 + 4n - 17)/4) and m(n) < F(n) + 2 for every integer n >= 3 (settling Barany and Frankl's 2021 open case m(10) = 230 and refuting their Section 5 '+2' remark for all n >= 3) with zero external certificates, joining 28 Farkas-BSP trees (3 <= n <= 32) directly to a uniform real-analytic proof for all n >= 33. Covers all 8/8 main results (43 compared theorems in Challenge.lean / Solution.lean; 200 audited declarations across 16 proof modules over Spec.lean, zero sorry, zero native_decide, standard axioms only). Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -20,7 +20,8 @@
     "metric geometry",
     "math.MG",
     "MSC 2020: 52C07",
-    "MSC 2020: 52C35"
+    "MSC 2020: 52C35",
+    "MSC 2020: 11H06"
   ],
   "related_identifiers": [
     {

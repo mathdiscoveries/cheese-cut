@@ -1,12 +1,18 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
 module
 
-public import CheeseCutM
+public import CheeseCutM.MaxLean
 
 /-!
-# Axiom Verification Audit for `CheeseCutM`
+# Pure-Kernel Axiom Verification Audit for `CheeseCutM.MaxLean`
 
 Prints the Lean 4 kernel axioms used by every single public `theorem` and `lemma` in
-`CheeseCutM` (164/164 = 100% coverage across all modules). A clean audit must show ONLY
+the transitive import closure of `CheeseCutM.MaxLean` (200/200 = 100% coverage across
+all 16 proof modules over `CheeseCutM.Spec`). A clean audit must show ONLY
 Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`,
 `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 -/
@@ -190,3 +196,55 @@ Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `
 #print axioms CheeseCutM.theoremM_all_n_from_arr_33_699
 #print axioms CheeseCutM.stdArithPlane_card_le_F_uncond
 #print axioms CheeseCutM.F_eq_mDiag_add_sub_three
+
+-- MaxLeanAlg (13 public declarations)
+#print axioms CheeseCutM.convex_t_inv_le
+#print axioms CheeseCutM.quad_sr_gt_one
+#print axioms CheeseCutM.quad_ge_ts_mono
+#print axioms CheeseCutM.quad_ge_ts_sq
+#print axioms CheeseCutM.linear_on_interval_ge
+#print axioms CheeseCutM.one_sub_div_sq_ident
+#print axioms CheeseCutM.inv_s_ident
+#print axioms CheeseCutM.eta_pow_identities
+#print axioms CheeseCutM.phi_cubic_le_sh
+#print axioms CheeseCutM.q_neg_mono
+#print axioms CheeseCutM.poly_k1E_pos
+#print axioms CheeseCutM.poly_k2E_neg
+#print axioms CheeseCutM.poly_k1E_neg
+
+-- MaxLeanII1 (4 public declarations)
+#print axioms CheeseCutM.num_II1_1p
+#print axioms CheeseCutM.num_II1_3p
+#print axioms CheeseCutM.num_II1_1m
+#print axioms CheeseCutM.num_II1_3m
+
+-- MaxLeanII2 (3 public declarations)
+#print axioms CheeseCutM.num_II2_S12
+#print axioms CheeseCutM.num_II2_S23p
+#print axioms CheeseCutM.num_II2_S23m
+
+-- MaxLeanCaseI (6 public declarations)
+#print axioms CheeseCutM.ge_D_of_psi_gt_one_univ
+#print axioms CheeseCutM.pi_le_piMax
+#print axioms CheeseCutM.gamma_over_s_33
+#print axioms CheeseCutM.S1_lower_bounds
+#print axioms CheeseCutM.caseI_ge_33
+#print axioms CheeseCutM.Q_E_tangent_bounds
+
+-- MaxLeanCaseII1 (1 public declaration)
+#print axioms CheeseCutM.caseII1_ge_33
+
+-- MaxLeanCaseII2 (1 public declaration)
+#print axioms CheeseCutM.caseII2_ge_33
+
+-- MaxLeanAnalytic (2 public declarations)
+#print axioms CheeseCutM.theorem_A_ge_33
+#print axioms CheeseCutM.theorem_A_upper_bound_ge_33
+
+-- MaxLean: unconditional n ≥ 3 headline theorems (6 public declarations)
+#print axioms CheeseCutM.cutCount_le_F_all_n_isNormal
+#print axioms CheeseCutM.cutCount_le_F_all_n_unconditional
+#print axioms CheeseCutM.theoremM_all_n_full_unconditional
+#print axioms CheeseCutM.theoremM_all_n_unconditional
+#print axioms CheeseCutM.barany_frankl_plus_two_refuted_all_n_unconditional
+#print axioms CheeseCutM.stdArithPlane_card_le_F_all_n_unconditional

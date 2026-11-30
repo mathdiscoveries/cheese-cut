@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
 module
 
 public import CheeseCutM.Main
@@ -443,37 +448,7 @@ theorem D_closed_quarter (n : ℕ) (hn : 3 ≤ n) :
           4 * (3 * (m + 2) ^ 2 + 2 - 5 * (m + 2)) + 3 := by zify [hsub]; ring
       rw [hnum]; omega
 
-/-! ### Section 3: Exact 2D Cheese-Cut Theorem (`m₂(n) = 2n - 1` for all `n ≥ 1`) -/
-
-/-- A planar grid cell indexed by its lower-left corner `(i, j) ∈ ℕ²`. -/
-abbrev Cell2D := ℕ × ℕ
-
-/-- The line `a x + b y = t` in `ℝ²`. -/
-def line2D (a b t : ℝ) : Set (ℝ × ℝ) := {p | a * p.1 + b * p.2 = t}
-
-/-- The open unit square `(i, i + 1) × (j, j + 1)` in `ℝ²`. -/
-def OpenSquare (z : Cell2D) : Set (ℝ × ℝ) :=
-  {p | (z.1 : ℝ) < p.1 ∧ p.1 < (z.1 : ℝ) + 1 ∧ (z.2 : ℝ) < p.2 ∧ p.2 < (z.2 : ℝ) + 1}
-
-/-- The line `a x + b y = t` cuts (meets the interior of) `OpenSquare z`. -/
-def Meets2D (a b t : ℝ) (z : Cell2D) : Prop := (line2D a b t ∩ OpenSquare z).Nonempty
-
-/-- `(a, b)` is a nonzero normal vector in `ℝ²`. -/
-def IsNormal2D (a b : ℝ) : Prop := (a, b) ≠ (0, 0)
-
-/-- The `n²` unit square indices `{0, …, n - 1}²`. -/
-def cells2D (n : ℕ) : Finset Cell2D := range n ×ˢ range n
-
-open Classical in
-/-- The finite set of open unit squares in `[0, n]²` cut by `a x + b y = t`. -/
-def cutSet2D (n : ℕ) (a b t : ℝ) : Finset Cell2D := (cells2D n).filter (Meets2D a b t)
-
-/-- Number of open unit squares of `[0, n]²` cut by `a x + b y = t`. -/
-def cutCount2D (n : ℕ) (a b t : ℝ) : ℕ := (cutSet2D n a b t).card
-
-/-- `m₂(n)`: maximum number of open unit squares of `[0, n]²` cut by a single line. -/
-def maxCutCount2D (n : ℕ) : ℕ :=
-  sSup {k | ∃ a b t : ℝ, IsNormal2D a b ∧ cutCount2D n a b t = k}
+/-! ### Section 3: Exact 2D Cheese-Cut Theorem (`m₂(n) = 2n - 1` for all `n ≥ 1`; defs in `CheeseCutM.Spec`) -/
 
 lemma mem_cutSet2D {n : ℕ} {a b t : ℝ} {z : Cell2D} :
     z ∈ cutSet2D n a b t ↔ z ∈ cells2D n ∧ Meets2D a b t z := by
@@ -792,25 +767,7 @@ theorem maxCutCount2D_eq (n : ℕ) (hn : 1 ≤ n) : maxCutCount2D n = 2 * n - 1 
     exact cutCount2D_le n hn a b t hv
   · exact le_csSup hbdd ⟨a0, b0, t0, hv0, hcnt0⟩
 
-/-! ### Section 4: Reveillès–Andres Standard Arithmetic Plane Equivalence -/
-
-/-- Reveillès (1991) analytical standard arithmetic plane of integer normal `(a, b, c) ∈ ℕ³`
-and shift `m ∈ ℤ`: `{z ∈ ℕ³ : m ≤ a z₁ + b z₂ + c z₃ < m + (a + b + c)}`. -/
-def stdArithPlaneZ (a b c : ℕ) (m : ℤ) (z : Cell) : Prop :=
-  m ≤ ((a * z.1 + b * z.2.1 + c * z.2.2 : ℕ) : ℤ) ∧
-    ((a * z.1 + b * z.2.1 + c * z.2.2 : ℕ) : ℤ) < m + ((a + b + c : ℕ) : ℤ)
-
-instance instDecidablePredStdArithPlaneZ (a b c : ℕ) (m : ℤ) :
-    DecidablePred (stdArithPlaneZ a b c m) :=
-  fun _ => inferInstanceAs (Decidable (_ ∧ _))
-
-/-- Andres (2003, Propositions 3 & 5(b)) centered-voxel standard arithmetic plane for
-Euclidean plane `a X + b Y + c Z = B` (with voxel centers `z + (1/2, 1/2, 1/2)` and `a, b, c ≥ 0`). -/
-def andresVoxelPlane (a b c : ℝ) (B : ℝ) (z : Cell) : Prop :=
-  B - (a + b + c) / 2 ≤ a * ((z.1 : ℝ) + 1 / 2) + b * ((z.2.1 : ℝ) + 1 / 2) +
-    c * ((z.2.2 : ℝ) + 1 / 2) ∧
-  a * ((z.1 : ℝ) + 1 / 2) + b * ((z.2.1 : ℝ) + 1 / 2) + c * ((z.2.2 : ℝ) + 1 / 2) <
-    B + (a + b + c) / 2
+/-! ### Section 4: Reveillès–Andres Standard Arithmetic Plane Equivalence (defs in `CheeseCutM.Spec`) -/
 
 /-- **Equivalence of Reveillès's `S`-window and Andres's centered-voxel standard model:**
 At `B = m + (a + b + c)`, `stdArithPlaneZ a b c m z` holds iff `andresVoxelPlane a b c B z` holds. -/
@@ -2155,9 +2112,7 @@ theorem stdArithPlane_card_le_F_uncond (n : ℕ) (hn : (3 ≤ n ∧ n ≤ 32) �
   · exact cutCount_le_F_3_to_32 n h3 h32 (a : ℝ) (b : ℝ) (c : ℝ) _ hv
   · exact theorem_A_upper_bound_ge_700 n h700 (a : ℝ) (b : ℝ) (c : ℝ) _ hv
 
-/-- Closed-form maximum `m_diag(n) = ⌊(9n² - 5 - 3[n even])/4⌋` of `(1, 1, 1)` slices (`n ≥ 2`). -/
-def mDiagFormula (n : ℕ) : ℕ :=
-  if n = 1 then 1 else (9 * n ^ 2 - (if n % 2 = 0 then 8 else 5)) / 4
+-- `mDiagFormula` is defined in `CheeseCutM.Spec`.
 
 /-- **Exact Linear Tilt Gain Over the Main Diagonal (`F_eq_mDiag_add_sub_three`):**
 For EVERY `n ≥ 3`, Bárány–Frankl's tilted normal `(n - 1, n - 1, n)` exceeds the main-diagonal

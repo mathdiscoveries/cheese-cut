@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
 module
 
 public import CheeseCutM.Pairing
@@ -26,39 +31,11 @@ open Finset
 
 noncomputable section
 
-/-! ### Lemma H: 2D Line-Arrangement Vertex Principle over `ℝ²` -/
-
-/-- An affine form `(a, b, c)` representing `a u + b w + c`. -/
-abbrev AffForm := ℝ × ℝ × ℝ
-
-/-- Value of affine form `(a, b, c)` at `(u, w)`. -/
-def evalForm (ℓ : AffForm) (p : ℝ × ℝ) : ℝ :=
-  ℓ.1 * p.1 + ℓ.2.1 * p.2 + ℓ.2.2
+/-! ### Lemma H: 2D Line-Arrangement Vertex Principle over `ℝ²` (`AffForm..IsVertex` in `CheeseCutM.Spec`) -/
 
 /-- Directional derivative `a du + b dw` of affine form `(a, b, c)` along `(du, dw)`. -/
 def dirEval (ℓ : AffForm) (d : ℝ × ℝ) : ℝ :=
   ℓ.1 * d.1 + ℓ.2.1 * d.2
-
-/-- 2×2 determinant `a₁ b₂ - b₁ a₂` of two affine forms (nonzero iff non-parallel). -/
-def detForm (ℓ₁ ℓ₂ : AffForm) : ℝ :=
-  ℓ₁.1 * ℓ₂.2.1 - ℓ₁.2.1 * ℓ₂.1
-
-/-- Non-degeneracy: the linear part `(a, b)` is nonzero (defines a genuine line). -/
-def NonDegen (ℓ : AffForm) : Prop := (ℓ.1, ℓ.2.1) ≠ (0, 0)
-
-/-- The closed cone triangle `Z(R₁) = {(u, w) ∈ ℝ² : u ≥ 0, w ≥ 0, u + 2w ≤ R₁}`. -/
-def inZone (R1 : ℝ) (p : ℝ × ℝ) : Prop :=
-  0 ≤ p.1 ∧ 0 ≤ p.2 ∧ p.1 + 2 * p.2 ≤ R1
-
-/-- The three boundary forms defining `Z(R₁)` as `{evalForm ℓ p ≤ 0}`. -/
-def sideU : AffForm := (-1, 0, 0)
-def sideW : AffForm := (0, -1, 0)
-def sideTop (R1 : ℝ) : AffForm := (1, 2, -R1)
-
-/-- A point `v ∈ Z(R₁)` is an arrangement vertex of `A` iff two non-parallel lines of `A`
-meet at `v`. -/
-def IsVertex (R1 : ℝ) (A : Finset AffForm) (v : ℝ × ℝ) : Prop :=
-  inZone R1 v ∧ ∃ ℓ₁ ∈ A, ∃ ℓ₂ ∈ A, detForm ℓ₁ ℓ₂ ≠ 0 ∧ evalForm ℓ₁ v = 0 ∧ evalForm ℓ₂ v = 0
 
 private lemma evalForm_add_smul (ℓ : AffForm) (q d : ℝ × ℝ) (t : ℝ) :
     evalForm ℓ (q.1 + t * d.1, q.2 + t * d.2) = evalForm ℓ q + t * dirEval ℓ d := by
@@ -266,22 +243,7 @@ theorem lemma_H_vertex_principle (R1 : ℝ) (A : Finset AffForm)
   obtain ⟨v, hv, hv0, hdom⟩ := exists_vertex_dominated R1 A hnd hU hW hT hp hp0
   exact ⟨v, hv, hv0, hf v p hv.1 hp hdom⟩
 
-/-! ### Half-plane forms of Lemma P and `arr_verify` soundness (Proposition V) -/
-
-/-- The affine form `N_k(S) - 3 (L' - 1) d_k` whose positive half-plane is `H_k(S, L')`
-for pair `k ∈ {0, 1, 2}` (representing pairs 1, 2, 3), level `S`, and threshold `L' ≥ 1`. -/
-def hpForm (k : Fin 3) (n S L' : ℕ) : AffForm :=
-  let h : ℝ := ((n - 1 : ℕ) : ℝ)
-  let Sr : ℝ := (S : ℝ)
-  let Lm : ℝ := ((L' - 1 : ℕ) : ℝ)
-  match k with
-  | ⟨0, _⟩ => (4 * h - Sr, 2 * h + Sr - 3 * Lm, h - 3 - Sr)
-  | ⟨1, _⟩ => (2 * Sr - 2 * h - 3 * Lm, 2 * h + Sr - 3 * Lm, h - 3 - Sr)
-  | ⟨2, _⟩ => (2 * Sr - 2 * h - 3 * Lm, Sr - 4 * h, h - 3 - Sr)
-
-/-- The two affine forms defining the open coupling region `K` for even `n = 2c + 4`. -/
-def KForm1 (c : ℕ) : AffForm := (-(3 * (c : ℝ) + 8), 3 * (c : ℝ) + 5, 1)
-def KForm2 (c : ℕ) : AffForm := (-(3 * (c : ℝ) + 5), -(6 * (c : ℝ) + 13), 1)
+/-! ### Half-plane forms of Lemma P and `arr_verify` soundness (`hpForm`, `KForm1`, `KForm2` in `CheeseCutM.Spec`) -/
 
 lemma KForm_nonDegen (c : ℕ) : NonDegen (KForm1 c) ∧ NonDegen (KForm2 c) := by
   constructor <;> intro h <;> simp only [KForm1, KForm2, Prod.mk.injEq] at h <;> linarith
@@ -350,25 +312,7 @@ lemma hpForm_iff_le_Lval {n : ℕ} (hn : 1 ≤ n) (k : Fin 3) (S L' : ℕ)
     rw [hiff, Nat.lt_ceil, lt_div_iff₀ hd]
     constructor <;> intro h <;> linarith
 
-/-- Parameters of an `arr_verify` run for box size `n`. -/
-structure ArrVerifyCfg where
-  R1 : ℝ
-  slo : Fin 3 → ℕ
-  shi : Fin 3 → ℕ
-  Fp : ℕ
-  TUP : ℕ
-
-open Classical in
-/-- The finite line arrangement `A(cfg)` built by `arr_verify`: the 3 side lines of `Z(R₁)`,
-all nondegenerate half-plane boundary lines in the 3 windows, and (for even `n`) the 2 lines of `K`. -/
-def arrLines (n : ℕ) (cfg : ArrVerifyCfg) : Finset AffForm :=
-  let hpAll : Finset AffForm :=
-    (Finset.univ : Finset (Fin 3)).biUnion fun k =>
-      (Finset.Icc (cfg.slo k) (cfg.shi k)).biUnion fun S =>
-        (Finset.Icc (max 1 (cap S - cfg.Fp)) (cap S)).image fun L' => hpForm k n S L'
-  let base : Finset AffForm :=
-    {sideU, sideW, sideTop cfg.R1} ∪ hpAll.filter (fun ℓ => NonDegen ℓ)
-  if Even n then base ∪ {KForm1 ((n - 4) / 2), KForm2 ((n - 4) / 2)} else base
+-- `ArrVerifyCfg` and `arrLines` are defined in `CheeseCutM.Spec`.
 
 lemma arrLines_nonDegen (n : ℕ) (cfg : ArrVerifyCfg) :
     ∀ ℓ ∈ arrLines n cfg, NonDegen ℓ := by
@@ -427,52 +371,7 @@ private lemma evalForm_mono_of_nonDegen {A : Finset AffForm} {q₁ q₂ : ℝ ×
     rw [h1, h2] at hpos ⊢
     linarith
 
-/-- Half-plane fullness indicator for pair `k` at level `S`. -/
-def isFullHp (k : Fin 3) (n S : ℕ) (p : ℝ × ℝ) : Prop :=
-  0 < evalForm (hpForm k n S (cap S)) p
-
-open Classical in
-/-- Truncated level height `L_trunc(k, S)` from the top `Fp + 1` half-planes at level `S`. -/
-def Ltrunc (k : Fin 3) (n Fp S : ℕ) (p : ℝ × ℝ) : ℕ :=
-  let lo := max 1 (cap S - Fp)
-  if 0 < evalForm (hpForm k n S lo) p then
-    (lo - 1) + ((Finset.Icc lo (cap S)).filter (fun L' => 0 < evalForm (hpForm k n S L') p)).card
-  else 0
-
-/-- Truncated pairing value `G_trunc(k, S) = T2(S + 1) - T2(S + 1 - 2 L_trunc(k, S))`. -/
-def Gtrunc (k : Fin 3) (n Fp S : ℕ) (p : ℝ × ℝ) : ℕ :=
-  T2 ((S : ℤ) + 1) - T2 ((S : ℤ) + 1 - 2 * (Ltrunc k n Fp S p : ℤ))
-
-open Classical in
-/-- Largest full level `S_k ∈ [slo, shi]` (returning `0` on window failure). -/
-def lastFull (k : Fin 3) (n slo shi : ℕ) (p : ℝ × ℝ) : ℕ :=
-  ((Finset.Icc slo shi).filter (fun S => isFullHp k n S p)).sup id
-
-open Classical in
-/-- `arr_verify`'s truncated pairing bound `bt_k(p)` for pair `k` (returns `0` on window failure). -/
-def btPair (k : Fin 3) (n : ℕ) (cfg : ArrVerifyCfg) (p : ℝ × ℝ) : ℕ :=
-  if isFullHp k n (cfg.slo k) p then
-    let Sk := lastFull k n (cfg.slo k) (cfg.shi k) p
-    max (T2 ((Sk : ℤ) + 1))
-      ((Finset.Ioc Sk (min (cfg.shi k) (Sk + 1 + cfg.TUP))).sup (fun S => Gtrunc k n cfg.Fp S p))
-  else 0
-
-open Classical in
-/-- `arr_verify`'s total valuation `val(p)`: `bt₁ + bt₂ + bt₃`, or for even `n`,
-`max(bt₁ + bt₂ + bt₃, (T*(n) + 1) · [p ∈ K])` (and `0` if any window fails). -/
-def arrVal (n : ℕ) (cfg : ArrVerifyCfg) (p : ℝ × ℝ) : ℕ :=
-  if isFullHp 0 n (cfg.slo 0) p ∧ isFullHp 1 n (cfg.slo 1) p ∧ isFullHp 2 n (cfg.slo 2) p then
-    let s := btPair 0 n cfg p + btPair 1 n cfg p + btPair 2 n cfg p
-    if Even n then max s (if inK ((n - 4) / 2) p.1 p.2 then Tstar n + 1 else 0) else s
-  else 0
-
-/-- Passing condition of `arr_verify`: `R₁ ≥ 3 r(n)`, `slo k ≤ shi k`, and at every
-arrangement vertex `v ≠ (0, 0)` of `A(cfg)` in `Z(R₁)`, `arrVal n cfg v ≥ D(n)`
-(which forces zero window failures since `D(n) ≥ 1`). -/
-def ArrVerifyPass (n : ℕ) (cfg : ArrVerifyCfg) : Prop :=
-  3 * rad n ≤ cfg.R1 ∧
-  (∀ k : Fin 3, cfg.slo k ≤ cfg.shi k) ∧
-  (∀ v : ℝ × ℝ, IsVertex cfg.R1 (arrLines n cfg) v → v ≠ (0, 0) → D n ≤ arrVal n cfg v)
+-- `isFullHp`, `Ltrunc`, `Gtrunc`, `lastFull`, `btPair`, `arrVal`, and `ArrVerifyPass` are defined in `CheeseCutM.Spec`.
 
 private lemma T2_mono_int {a b : ℤ} (h : a ≤ b) : T2 a ≤ T2 b := by
   unfold T2

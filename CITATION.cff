@@ -1,18 +1,22 @@
 cff-version: 1.2.0
 type: software
-message: "If you use or cite this Lean 4 formalization, please cite it using the Zenodo DOI below."
+message: "If you use or cite this Lean 4 formalization, please cite it using the Zenodo DOI below. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
 title: "Maximum Unit Cubes Cut by a Plane in [0, n]^3 (Cheese-Cutting Theorem M)"
+abstract: "Unconditional pure-kernel Lean 4.35 + Mathlib formalization over R proving m(n) = floor((9n^2 + 4n - 17)/4) and m(n) < F(n) + 2 for EVERY integer n >= 3 (in particular m(10) = 230, settling Barany and Frankl's 2021 open case and refuting their Section 5 '+2' remark for all n >= 3) with zero external certificates, covering all 8/8 main results via 43 compared theorems in Challenge.lean / Solution.lean (200 audited declarations across 16 proof modules over Spec.lean, zero sorry, zero native_decide, standard axioms only). Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."
     orcid: "https://orcid.org/0000-0001-6221-9014"
 doi: "10.5281/zenodo.24490755"
-version: "v1.0.0"
-date-released: "2026-11-24"
+version: "v2.0.0"
+date-released: "2026-11-29"
 license: "Apache-2.0"
 repository-code: "https://github.com/mathdiscoveries/cheese-cut"
 url: "https://mathdiscoveries.org/results/cheese-cut"
-identifiers:
-  - type: doi
-    value: "10.5281/zenodo.24490756"
-    description: "Version v1.0.0 snapshot archived on Zenodo"
+keywords:
+  - "Lean 4"
+  - "formalized mathematics"
+  - "lattice cubes"
+  - "plane sections"
+  - "digital geometry"
+  - "Farkas certificates"
