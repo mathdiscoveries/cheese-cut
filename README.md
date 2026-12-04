@@ -42,6 +42,12 @@ lake env lean CheeseCutM/Verify.lean
 lake comparator comparator.json
 ```
 
+## Prior Work and Antecedents
+
+- **Imre Barany and Peter Frankl**, *"How (not) to cut your cheese"* (`https://doi.org/10.1080/00029890.2021.1901463`) — Poses the problem, constructs the tilted-plane lower bound F(n) = floor((9n^2 + 4n - 17)/4) for even n >= 4 (odd n >= 5 left to the reader; formalized for all n >= 3 by CheeseCutM.barany_frankl_lower_bound), states the open interval 230 <= m(10) <= 246...
+- **Imre Barany and Peter Frankl**, *"Cells in the box and a hyperplane"* (`https://doi.org/10.4171/JEMS/1252`) — Asymptotic d-dimensional hyperplane cell-cutting theorem.
+- **Eric Andres**, *"Discrete linear objects in dimension n: the standard model"* (`https://doi.org/10.1016/S1524-0703(03)00004-3`) — Standard arithmetic plane model formalized unconditionally for all n >= 3 in CheeseCutM.
+
 ## Provenance and Review
 
 Discovered, formalized, and audited (including blind cross-family statement-fidelity
