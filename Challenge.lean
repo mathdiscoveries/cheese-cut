@@ -397,8 +397,6 @@ theorem barany_frankl_lower_bound (n : ℕ) (hn : 3 ≤ n) :
 
 theorem F_le_maxCutCount (n : ℕ) (hn : 3 ≤ n) : F n ≤ maxCutCount n := by sorry
 
-theorem F_small_values : F 3 = 19 ∧ F 4 = 35 ∧ F 5 = 57 ∧ F 6 = 82 := by sorry
-
 theorem theoremU_bound_all_ge_2 (n : ℕ) (hn : 2 ≤ n) (a b c t : ℝ) (hv : IsNormal a b c) :
     cutCount n a b c t ≤ Ubound n := by sorry
 

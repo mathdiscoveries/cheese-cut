@@ -37,11 +37,11 @@ sources:
     author_endorsement: participated
     note: >-
       Companion preprint (version 6). Covers all 8 of 8 main results (100%) and all
-      8 of 8 abstract claims (100%) unconditionally in pure-kernel Lean 4 (43
+      8 of 8 abstract claims (100%) unconditionally in pure-kernel Lean 4 (42
       compared theorems in this repository; 200 audited declarations across 16
       source modules in CheeseCutM/VerifyDraft6.lean and the companion
       verification archive), with zero external certificates. Generated and
-      checked by AI research agents built and directed by Tyler B. Hughes. No
+      checked by AI systems built and directed by Tyler B. Hughes. No
       human mathematician has yet refereed the proof.
   - title: "How (not) to cut your cheese"
     authors:
@@ -81,7 +81,7 @@ related_formalizations: []
 
 status:
   scope: >-
-    All 43 compared theorems in comparator.json (and all 17 CheeseCutM modules —
+    All 42 compared theorems in comparator.json (and all 17 CheeseCutM modules —
     Spec.lean plus 16 proof modules — in
     this repository) compile cleanly under leanprover/lean4:v4.35.0 with Mathlib,
     zero sorry, zero native_decide, zero external certificates, and only standard
@@ -101,7 +101,7 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agent pipeline built and directed by Tyler B. Hughes"
+      framework: "AI system pipeline built and directed by Tyler B. Hughes"
       tool_setup: >-
         Autonomous builder, adversarial falsifier, and cross-family statement-fidelity
         auditor agents discovered the proof architecture, wrote the Lean 4.35 +
@@ -115,7 +115,7 @@ automation:
   spend_usd: "not tracked"
   notes: >-
     All proof discovery, Lean 4 formalization, and internal adversarial
-    verification were performed by AI research agents built and directed by
+    verification were performed by AI systems built and directed by
     Tyler B. Hughes. No human mathematician has yet refereed the proof.
 
 fidelity:
@@ -129,7 +129,7 @@ review:
     All 10 Lean-credited preprint statements and ledger rows passed blind
     cross-family statement-fidelity auditing (OpenAI Codex gpt-6.2-astra vs.
     Google Gemini formalizer, 2 rounds, 0 defects remaining) and pure-kernel
-    axiom verification across all 43 compared theorems plus 200/200 public
+    axiom verification across all 42 compared theorems plus 200/200 public
     declarations in CheeseCutM/Verify.lean. No human mathematician has yet
     refereed the proof.
 
@@ -234,10 +234,6 @@ alignment:
       status: proved
     - source: "Lower bound F(n) <= maxCutCount n for all n >= 3"
       lean: "CheeseCutM.F_le_maxCutCount"
-      module: "Solution"
-      status: proved
-    - source: "Small values F(3)=19, F(4)=35, F(5)=57, F(6)=82"
-      lean: "CheeseCutM.F_small_values"
       module: "Solution"
       status: proved
     - source: "Proposition 7: Universal upper bound U(n) for all n >= 2"

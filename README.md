@@ -9,7 +9,7 @@ inside `[0, n]³` met by a single nonzero real plane `a x + b y + c z = t` equal
 certificates**.
 
 Covers **all 8 of 8 main results (100%)** and **all 8 of 8 abstract claims (100%)**
-via **43 compared theorems** in `Challenge.lean` / `Solution.lean` (`200` audited
+via **42 compared theorems** in `Challenge.lean` / `Solution.lean` (`200` audited
 public declarations across `16` proof modules over `CheeseCutM/Spec.lean` in
 `CheeseCutM/Verify.lean`, zero `sorry`, zero `native_decide`, standard axioms
 `propext`, `Quot.sound`, and `Classical.choice` only).
@@ -44,14 +44,14 @@ lake comparator comparator.json
 
 ## Prior Work and Antecedents
 
-- **Imre Barany and Peter Frankl**, *"How (not) to cut your cheese"* (`https://doi.org/10.1080/00029890.2021.1901463`) — Poses the problem, constructs the tilted-plane lower bound F(n) = floor((9n^2 + 4n - 17)/4) for even n >= 4 (odd n >= 5 left to the reader; formalized for all n >= 3 by CheeseCutM.barany_frankl_lower_bound), states the open interval 230 <= m(10) <= 246...
-- **Imre Barany and Peter Frankl**, *"Cells in the box and a hyperplane"* (`https://doi.org/10.4171/JEMS/1252`) — Asymptotic d-dimensional hyperplane cell-cutting theorem.
-- **Eric Andres**, *"Discrete linear objects in dimension n: the standard model"* (`https://doi.org/10.1016/S1524-0703(03)00004-3`) — Standard arithmetic plane model formalized unconditionally for all n >= 3 in CheeseCutM.
+- **Imre Barany, Peter Frankl**, *"How (not) to cut your cheese"* ([doi:10.1080/00029890.2021.1901463](https://doi.org/10.1080/00029890.2021.1901463)) — Poses the problem, constructs the tilted-plane lower bound F(n) = floor((9n^2 + 4n - 17)/4) for even n >= 4 (odd n >= 5 left to the reader; formalized for all n >= 3 by CheeseCutM.barany_frankl_lower_bound), states the open interval 230 <= m(10) <= 246 (settled unconditionally by CheeseCutM.maxCutCount_ten), and remarks in Section 5 that F(n) can be improved by 2 for large n (refuted for all n >= 3 by CheeseCutM.barany_frankl_plus_two_refuted_all_n_unconditional).
+- **Imre Barany, Peter Frankl**, *"Cells in the box and a hyperplane"* ([doi:10.4171/JEMS/1252](https://doi.org/10.4171/JEMS/1252)) — Asymptotic d-dimensional hyperplane cell-cutting theorem.
+- **Eric Andres**, *"Discrete linear objects in dimension n: the standard model"* ([doi:10.1016/S1524-0703(03](https://doi.org/10.1016/S1524-0703(03)) — Standard arithmetic plane model formalized unconditionally for all n >= 3 in CheeseCutM.
 
 ## Provenance and Review
 
 Discovered, formalized, and audited (including blind cross-family statement-fidelity
-audit) by AI research agents built and directed by Tyler B. Hughes. No human
+audit) by AI systems built and directed by Tyler B. Hughes. No human
 mathematician has yet refereed the proof. Classification of all maximizing planes
 in `[0, n]³` and the optimal four-dimensional normal family remain open.
 

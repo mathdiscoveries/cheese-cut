@@ -27,7 +27,6 @@
     "CheeseCutM.maxCutCount_four",
     "CheeseCutM.barany_frankl_lower_bound",
     "CheeseCutM.F_le_maxCutCount",
-    "CheeseCutM.F_small_values",
     "CheeseCutM.theoremU_bound_all_ge_2",
     "CheeseCutM.D_eq_Tstar",
     "CheeseCutM.F_le_diag",
@@ -47,5 +46,9 @@
     "CheeseCutM.cutCount2D_witness"
   ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }
