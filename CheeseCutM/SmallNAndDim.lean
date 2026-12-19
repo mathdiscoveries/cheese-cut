@@ -7,7 +7,16 @@ module
 
 public import CheeseCutM.Main
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # Small-`n` Sharpness, Pure-Kernel `3 ≤ n ≤ 32` Closure, 2D Law, Arithmetic Planes, and 4D Surprise
@@ -37,11 +46,13 @@ Strengthens the `CheeseCutM` formalization across dimensions `d = 2, 3, 4` and s
 * **Reveillès–Andres standard arithmetic plane equivalence (`Andres 2003, Props. 3 & 5(b)`):**
   - `stdArithPlaneZ_iff_andresVoxel`, `cutSet_subset_stdArithPlaneZ`,
     `cutSet_eq_stdArithPlaneZ_half`, and `stdArithPlane_card_le_F_uncond`.
-* **4D real-geometry definitions (`Fin 4 → ℝ`) & the `n = 3` surprise (`63 > 62 > 61`):**
+* **4D real-geometry definitions (`Fin 4 → ℝ`) & exact `n = 3` optimum (`N⁴(3) = 63`):**
   - `meets4D_iff_nonneg`, `cutCount4D_diag_three_max` (`≤ 61` for all `t`, `61` at `t = 13/2`,
     `51` at unperturbed `t = 6`), `cutCount4D_bf_three_max` (`≤ 62` for all `t`, `62` at `t = 25/2`
-    and `t = 29/2`), and `cutCount4D_tilted_surprise_three` (`x₁ + 2x₂ + 2x₃ + 2x₄ = 21/2` cuts
-    `63` open 4-cubes, so `63 ≤ maxCutCount4D 3`).
+    and `t = 29/2`), `cutCount4D_tilted_surprise_three` (`x₁ + 2x₂ + 2x₃ + 2x₄ = 21/2` cuts
+    `63` open 4-cubes, so `63 ≤ maxCutCount4D 3`), `cutCount4D_three_le_sixtythree` (arbitrary
+    nonzero real hyperplane cuts at most `63` open 4-cubes), and `maxCutCount4D_three`
+    (`maxCutCount4D 3 = 63`).
 -/
 
 @[expose] public section
@@ -857,20 +868,7 @@ theorem cutSet_eq_stdArithPlaneZ_half (n a b c : ℕ) (hS : 0 < a + b + c) (m : 
     push_cast at h2r ⊢
     constructor <;> linarith
 
-/-! ### Section 5: 4D Real Geometry (`Fin 4 → ℝ`) & the `n = 3` Surprise (`63 > 62 > 61`, `ZO02`) -/
-
-/-- A point in `ℝ⁴`. -/
-abbrev Pt4D := Fin 4 → ℝ
-
-/-- A 4D grid cell indexed by its lower corner `z : Fin 4 → ℕ`. -/
-abbrev Cell4D := Fin 4 → ℕ
-
-/-- Explicit constructor for a 4-vector `Fin 4 → α`. -/
-def vec4 {α : Type*} (a b c d : α) : Fin 4 → α
-  | ⟨0, _⟩ => a
-  | ⟨1, _⟩ => b
-  | ⟨2, _⟩ => c
-  | ⟨3, _⟩ => d
+/-! ### Section 5: 4D Real Geometry (`Fin 4 → ℝ`) & the Exact `n = 3` Optimum (`N⁴(3) = 63`) -/
 
 private lemma sum_fin4 (f : Fin 4 → ℝ) :
     (∑ i : Fin 4, f i) = f 0 + f 1 + f 2 + f 3 := by
@@ -880,39 +878,8 @@ private lemma sum_fin4 (f : Fin 4 → ℝ) :
     Finset.sum_insert, Finset.sum_singleton]
   ring
 
-/-- The hyperplane `∑ᵢ vᵢ pᵢ = t` in `ℝ⁴`. -/
-def hyperplane4D (v : Pt4D) (t : ℝ) : Set Pt4D :=
-  {p | (∑ i : Fin 4, v i * p i) = t}
-
-/-- The open unit 4-cube `∏ᵢ (zᵢ, zᵢ + 1)` in `ℝ⁴`. -/
-def OpenCube4D (z : Cell4D) : Set Pt4D :=
-  {p | ∀ i : Fin 4, (z i : ℝ) < p i ∧ p i < (z i : ℝ) + 1}
-
-/-- The hyperplane `v · x = t` cuts (meets the interior of) `OpenCube4D z`. -/
-def Meets4D (v : Pt4D) (t : ℝ) (z : Cell4D) : Prop :=
-  (hyperplane4D v t ∩ OpenCube4D z).Nonempty
-
-/-- `v` is a nonzero normal vector in `ℝ⁴`. -/
-def IsNormal4D (v : Pt4D) : Prop := v ≠ 0
-
-/-- Embedding of `ℕ × ℕ × ℕ × ℕ` onto `Fin 4 → ℕ`. -/
-def tupleToCell4D : (ℕ × ℕ × ℕ × ℕ) ↪ Cell4D where
-  toFun q := vec4 q.1 q.2.1 q.2.2.1 q.2.2.2
-  inj' := by
-    intro q1 q2 heq
-    have h0 := congrFun heq 0
-    have h1 := congrFun heq 1
-    have h2 := congrFun heq 2
-    have h3 := congrFun heq 3
-    dsimp [vec4] at h0 h1 h2 h3
-    exact Prod.ext h0 (Prod.ext h1 (Prod.ext h2 h3))
-
 @[simp] private lemma tupleToCell4D_apply (q : ℕ × ℕ × ℕ × ℕ) :
     tupleToCell4D q = vec4 q.1 q.2.1 q.2.2.1 q.2.2.2 := rfl
-
-/-- The `n⁴` open unit 4-cube indices `{0, …, n - 1}⁴` as `Fin 4 → ℕ`. -/
-def cells4D (n : ℕ) : Finset Cell4D :=
-  (range n ×ˢ range n ×ˢ range n ×ˢ range n).map tupleToCell4D
 
 lemma mem_cells4D {n : ℕ} {z : Cell4D} :
     z ∈ cells4D n ↔ ∀ i : Fin 4, z i < n := by
@@ -921,7 +888,8 @@ lemma mem_cells4D {n : ℕ} {z : Cell4D} :
   constructor
   · rintro ⟨q, hq, rfl⟩ i
     simp only [Finset.mem_product, Finset.mem_range] at hq
-    fin_cases i <;> dsimp [tupleToCell4D, vec4] <;> omega
+    rw [tupleToCell4D_apply]
+    fin_cases i <;> dsimp [vec4] <;> omega
   · intro hz
     refine ⟨(z 0, z 1, z 2, z 3), ?_, ?_⟩
     · simp only [Finset.mem_product, Finset.mem_range]
@@ -934,18 +902,6 @@ lemma card_cells4D (n : ℕ) : (cells4D n).card = n ^ 4 := by
   rw [Finset.card_map, Finset.card_product, Finset.card_product, Finset.card_product,
     Finset.card_range]
   ring
-
-open Classical in
-/-- Finite set of open unit 4-cubes of `[0, n]⁴` cut by `v · x = t`. -/
-def cutSet4D (n : ℕ) (v : Pt4D) (t : ℝ) : Finset Cell4D :=
-  (cells4D n).filter (Meets4D v t)
-
-/-- Number of open unit 4-cubes of `[0, n]⁴` cut by `v · x = t`. -/
-def cutCount4D (n : ℕ) (v : Pt4D) (t : ℝ) : ℕ := (cutSet4D n v t).card
-
-/-- `N⁴(n)`: maximum number of open unit 4-cubes of `[0, n]⁴` cut by one hyperplane in `ℝ⁴`. -/
-def maxCutCount4D (n : ℕ) : ℕ :=
-  sSup {k | ∃ (v : Pt4D) (t : ℝ), IsNormal4D v ∧ cutCount4D n v t = k}
 
 /-- **4D Open-Interval Criterion (`meets4D_iff_nonneg`):** For `v ≥ 0` in `ℝ⁴` with `∑ᵢ vᵢ > 0`,
 `hyperplane4D v t` meets `OpenCube4D z` iff `∑ᵢ vᵢ zᵢ < t < ∑ᵢ vᵢ zᵢ + ∑ᵢ vᵢ`. -/
@@ -1173,7 +1129,7 @@ theorem cutCount4D_bf_three_max :
         omega
       · interval_cases m <;> exact le_trans hle (by decide)
 
-/-- **The 4D `n = 3` Surprise (`63 > 62 > 61`, `ZO02`):**
+/-- **The 4D `n = 3` Tilted Plane (`63 > 62 > 61`):**
 In `[0, 3]⁴`, the downward-tilted hyperplane `x₁ + 2x₂ + 2x₃ + 2x₄ = 21/2` cuts **63** open
 unit 4-cubes, strictly beating EVERY shift of the main diagonal `(1, 1, 1, 1)` (`≤ 61`) and
 EVERY shift of the Bárány–Frankl 4D analogue `(2, 2, 2, 3)` (`≤ 62`), hence `63 ≤ maxCutCount4D 3`. -/
@@ -1195,6 +1151,475 @@ theorem cutCount4D_tilted_surprise_three :
     have : vec4 (1 : ℝ) 2 2 2 0 = 0 := congrFun h0 0
     norm_num [vec4] at this
   exact le_csSup hbdd ⟨vec4 1 2 2 2, 21 / 2, hnorm, h63⟩
+
+private lemma mem_cutSet4D {n : ℕ} {v : Pt4D} {t : ℝ} {z : Cell4D} :
+    z ∈ cutSet4D n v t ↔ z ∈ cells4D n ∧ Meets4D v t z := by
+  unfold cutSet4D
+  classical exact Finset.mem_filter
+
+private lemma cutCount4D_eq_of_maps {n : ℕ} {v v' : Pt4D} {t t' : ℝ}
+    (f g : Cell4D → Cell4D)
+    (hf : ∀ z ∈ cells4D n, f z ∈ cells4D n) (hg : ∀ z ∈ cells4D n, g z ∈ cells4D n)
+    (hgf : ∀ z ∈ cells4D n, g (f z) = z) (hfg : ∀ z ∈ cells4D n, f (g z) = z)
+    (h1 : ∀ z ∈ cells4D n, Meets4D v t z → Meets4D v' t' (f z))
+    (h2 : ∀ z ∈ cells4D n, Meets4D v' t' z → Meets4D v t (g z)) :
+    cutCount4D n v t = cutCount4D n v' t' := by
+  unfold cutCount4D
+  apply Finset.card_nbij' f g
+  · intro z hz
+    have hz' := mem_cutSet4D.1 (Finset.mem_coe.1 hz)
+    exact Finset.mem_coe.2 (mem_cutSet4D.2 ⟨hf z hz'.1, h1 z hz'.1 hz'.2⟩)
+  · intro z hz
+    have hz' := mem_cutSet4D.1 (Finset.mem_coe.1 hz)
+    exact Finset.mem_coe.2 (mem_cutSet4D.2 ⟨hg z hz'.1, h2 z hz'.1 hz'.2⟩)
+  · intro z hz
+    exact hgf z (mem_cutSet4D.1 (Finset.mem_coe.1 hz)).1
+  · intro z hz
+    exact hfg z (mem_cutSet4D.1 (Finset.mem_coe.1 hz)).1
+
+private def flip4Cell (n : ℕ) (k : Fin 4) (z : Cell4D) : Cell4D :=
+  fun i => if i = k then n - 1 - z i else z i
+
+private def flip4Vec (k : Fin 4) (v : Pt4D) : Pt4D :=
+  fun i => if i = k then -v i else v i
+
+private def flip4Pt (n : ℕ) (k : Fin 4) (p : Pt4D) : Pt4D :=
+  fun i => if i = k then (n : ℝ) - p i else p i
+
+private lemma fin4_cases (i : Fin 4) : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by
+  match i with
+  | ⟨0, _⟩ => exact Or.inl rfl
+  | ⟨1, _⟩ => exact Or.inr (Or.inl rfl)
+  | ⟨2, _⟩ => exact Or.inr (Or.inr (Or.inl rfl))
+  | ⟨3, _⟩ => exact Or.inr (Or.inr (Or.inr rfl))
+
+private lemma meets4D_flip {n : ℕ} (k : Fin 4) {v : Pt4D} {t : ℝ} {z : Cell4D}
+    (hz : z k < n) (h : Meets4D v t z) :
+    Meets4D (flip4Vec k v) (t - (n : ℝ) * v k) (flip4Cell n k z) := by
+  obtain ⟨p, hp, hq⟩ := h
+  simp only [hyperplane4D, OpenCube4D, Set.mem_ofPred_eq] at hp hq
+  refine ⟨flip4Pt n k p, Set.mem_inter ?_ ?_⟩
+  · simp only [hyperplane4D, Set.mem_ofPred_eq, sum_fin4] at hp ⊢
+    rcases fin4_cases k with rfl | rfl | rfl | rfl <;>
+      simp only [flip4Vec, flip4Pt, Fin.reduceEq, ↓reduceIte] at hp ⊢ <;> linarith
+  · simp only [OpenCube4D, Set.mem_ofPred_eq]
+    intro i
+    by_cases hik : i = k
+    · subst hik
+      have hi := hq i
+      have hc : ((n - 1 - z i : ℕ) : ℝ) + (z i : ℝ) + 1 = (n : ℝ) := by
+        exact_mod_cast (show n - 1 - z i + z i + 1 = n by omega)
+      simp only [flip4Pt, flip4Cell, ↓reduceIte]
+      exact ⟨by linarith, by linarith⟩
+    · simp only [flip4Pt, flip4Cell, hik, ↓reduceIte]
+      exact hq i
+
+private lemma cutCount4D_flip (n : ℕ) (k : Fin 4) (v : Pt4D) (t : ℝ) :
+    cutCount4D n v t = cutCount4D n (flip4Vec k v) (t - (n : ℝ) * v k) := by
+  apply cutCount4D_eq_of_maps (flip4Cell n k) (flip4Cell n k)
+  · intro z hz
+    rw [mem_cells4D] at hz ⊢
+    intro i; dsimp [flip4Cell]; split_ifs <;> have := hz i <;> omega
+  · intro z hz
+    rw [mem_cells4D] at hz ⊢
+    intro i; dsimp [flip4Cell]; split_ifs <;> have := hz i <;> omega
+  · intro z hz
+    rw [mem_cells4D] at hz
+    funext i; dsimp [flip4Cell]; split_ifs with h
+    · have := hz i; omega
+    · rfl
+  · intro z hz
+    rw [mem_cells4D] at hz
+    funext i; dsimp [flip4Cell]; split_ifs with h
+    · have := hz i; omega
+    · rfl
+  · intro z hz hm
+    exact meets4D_flip k ((mem_cells4D.1 hz) k) hm
+  · intro z hz hm
+    have hback := meets4D_flip k ((mem_cells4D.1 hz) k) hm
+    have hvv : flip4Vec k (flip4Vec k v) = v := by
+      funext i; dsimp [flip4Vec]; split_ifs <;> ring
+    have htt : t - (n : ℝ) * v k - (n : ℝ) * flip4Vec k v k = t := by
+      dsimp [flip4Vec]; simp only [↓reduceIte]; ring
+    rwa [hvv, htt] at hback
+
+private lemma flip4_nonneg_step (n : ℕ) (k : Fin 4) (v : Pt4D) (t : ℝ) :
+    ∃ (v' : Pt4D) (t' : ℝ),
+      0 ≤ v' k ∧ (∀ i, i ≠ k → v' i = v i) ∧ (v' k = v k ∨ v' k = -v k) ∧
+      cutCount4D n v t = cutCount4D n v' t' := by
+  by_cases hk : 0 ≤ v k
+  · exact ⟨v, t, hk, fun _ _ => rfl, Or.inl rfl, rfl⟩
+  · refine ⟨flip4Vec k v, t - (n : ℝ) * v k, ?_, ?_, ?_, cutCount4D_flip n k v t⟩
+    · dsimp [flip4Vec]; simp only [↓reduceIte]; linarith
+    · intro i hi; dsimp [flip4Vec]; simp only [hi, ↓reduceIte]
+    · right; dsimp [flip4Vec]; simp only [↓reduceIte]
+
+private def perm4 (a b i : Fin 4) : Fin 4 :=
+  if i = a then b else if i = b then a else i
+
+private lemma perm4_invol (a b i : Fin 4) : perm4 a b (perm4 a b i) = i := by
+  dsimp [perm4]
+  by_cases hia : i = a
+  · subst hia
+    by_cases hab : i = b
+    · subst hab; simp
+    · simp [Ne.symm hab]
+  · by_cases hib : i = b
+    · subst hib; simp [hia]
+    · simp [hia, hib]
+
+private def swap4 {α : Type*} (a b : Fin 4) (x : Fin 4 → α) : Fin 4 → α :=
+  fun i => x (perm4 a b i)
+
+private lemma swap4_invol {α : Type*} (a b : Fin 4) (x : Fin 4 → α) :
+    swap4 a b (swap4 a b x) = x := by
+  funext i; exact congrArg x (perm4_invol a b i)
+
+private lemma sum_fin4_perm4 (a b : Fin 4) (f : Fin 4 → ℝ) :
+    (∑ i : Fin 4, f (perm4 a b i)) = ∑ i : Fin 4, f i :=
+  Finset.sum_nbij' (perm4 a b) (perm4 a b)
+    (fun _ _ => Finset.mem_univ _) (fun _ _ => Finset.mem_univ _)
+    (fun i _ => perm4_invol a b i) (fun i _ => perm4_invol a b i) (fun _ _ => rfl)
+
+private lemma meets4D_swap (a b : Fin 4) {v : Pt4D} {t : ℝ} {z : Cell4D}
+    (h : Meets4D v t z) :
+    Meets4D (swap4 a b v) t (swap4 a b z) := by
+  obtain ⟨p, hp, hq⟩ := h
+  simp only [hyperplane4D, OpenCube4D, Set.mem_ofPred_eq] at hp hq
+  refine ⟨swap4 a b p, Set.mem_inter ?_ ?_⟩
+  · simp only [hyperplane4D, Set.mem_ofPred_eq]
+    calc (∑ i : Fin 4, swap4 a b v i * swap4 a b p i)
+        = ∑ i : Fin 4, (fun k => v k * p k) (perm4 a b i) := rfl
+      _ = ∑ i : Fin 4, v i * p i := sum_fin4_perm4 a b (fun k => v k * p k)
+      _ = t := hp
+  · simp only [OpenCube4D, Set.mem_ofPred_eq]
+    intro i; exact hq (perm4 a b i)
+
+private lemma cutCount4D_swap (n : ℕ) (a b : Fin 4) (v : Pt4D) (t : ℝ) :
+    cutCount4D n v t = cutCount4D n (swap4 a b v) t := by
+  apply cutCount4D_eq_of_maps (swap4 a b) (swap4 a b)
+  · intro z hz; rw [mem_cells4D] at hz ⊢; intro i; exact hz (perm4 a b i)
+  · intro z hz; rw [mem_cells4D] at hz ⊢; intro i; exact hz (perm4 a b i)
+  · intro z _; exact swap4_invol a b z
+  · intro z _; exact swap4_invol a b z
+  · intro z _ hm; exact meets4D_swap a b hm
+  · intro z _ hm
+    have hback := meets4D_swap a b hm
+    rwa [swap4_invol a b v] at hback
+
+private lemma swap4_sum (a b : Fin 4) (v : Pt4D) :
+    (∑ i : Fin 4, swap4 a b v i) = ∑ i : Fin 4, v i :=
+  sum_fin4_perm4 a b v
+
+private lemma sort2_step (n : ℕ) (a b : Fin 4) (hab : a ≠ b) (v : Pt4D) (t : ℝ)
+    (hnn : ∀ i : Fin 4, 0 ≤ v i) :
+    ∃ v' : Pt4D,
+      v' a = min (v a) (v b) ∧ v' b = max (v a) (v b) ∧
+      (∀ i, i ≠ a → i ≠ b → v' i = v i) ∧
+      (∀ i : Fin 4, 0 ≤ v' i) ∧
+      (∑ i : Fin 4, v' i) = ∑ i : Fin 4, v i ∧
+      cutCount4D n v t = cutCount4D n v' t := by
+  by_cases h : v a ≤ v b
+  · exact ⟨v, (min_eq_left h).symm, (max_eq_right h).symm, fun _ _ _ => rfl, hnn, rfl, rfl⟩
+  · have hlt : v b ≤ v a := le_of_not_ge h
+    refine ⟨swap4 a b v, ?_, ?_, ?_, ?_, swap4_sum a b v, cutCount4D_swap n a b v t⟩
+    · dsimp [swap4, perm4]; simp [min_eq_right hlt]
+    · dsimp [swap4, perm4]; simp [Ne.symm hab, max_eq_left hlt]
+    · intro i hia hib; dsimp [swap4, perm4]; simp [hia, hib]
+    · intro i; exact hnn (perm4 a b i)
+
+private lemma wlog_ordered_nonneg_4D (n : ℕ) (v : Pt4D) (t : ℝ) (hv : IsNormal4D v) :
+    ∃ (v' : Pt4D) (t' : ℝ),
+      0 ≤ v' 0 ∧ v' 0 ≤ v' 1 ∧ v' 1 ≤ v' 2 ∧ v' 2 ≤ v' 3 ∧
+      0 < ∑ i : Fin 4, v' i ∧
+      cutCount4D n v t = cutCount4D n v' t' := by
+  obtain ⟨v0, t0, h0_nn, h0_eq, h0_pm, hc0⟩ := flip4_nonneg_step n 0 v t
+  obtain ⟨v1, t1, h1_nn, h1_eq, h1_pm, hc1⟩ := flip4_nonneg_step n 1 v0 t0
+  obtain ⟨v2, t2, h2_nn, h2_eq, h2_pm, hc2⟩ := flip4_nonneg_step n 2 v1 t1
+  obtain ⟨v3, t3, h3_nn, h3_eq, h3_pm, hc3⟩ := flip4_nonneg_step n 3 v2 t2
+  have hnn : ∀ i : Fin 4, 0 ≤ v3 i := by
+    intro i
+    rcases fin4_cases i with rfl | rfl | rfl | rfl
+    · rw [h3_eq 0 (by decide), h2_eq 0 (by decide), h1_eq 0 (by decide)]; exact h0_nn
+    · rw [h3_eq 1 (by decide), h2_eq 1 (by decide)]; exact h1_nn
+    · rw [h3_eq 2 (by decide)]; exact h2_nn
+    · exact h3_nn
+  have hpm : ∀ i : Fin 4, v3 i = v i ∨ v3 i = -v i := by
+    intro i
+    rcases fin4_cases i with rfl | rfl | rfl | rfl
+    · rw [h3_eq 0 (by decide), h2_eq 0 (by decide), h1_eq 0 (by decide)]; exact h0_pm
+    · rw [h3_eq 1 (by decide), h2_eq 1 (by decide)]
+      rcases h1_pm with h | h
+      · rw [h, h0_eq 1 (by decide)]; exact Or.inl rfl
+      · rw [h, h0_eq 1 (by decide)]; exact Or.inr rfl
+    · rw [h3_eq 2 (by decide)]; rcases h2_pm with h | h
+      · rw [h, h1_eq 2 (by decide), h0_eq 2 (by decide)]; exact Or.inl rfl
+      · rw [h, h1_eq 2 (by decide), h0_eq 2 (by decide)]; exact Or.inr rfl
+    · rcases h3_pm with h | h
+      · rw [h, h2_eq 3 (by decide), h1_eq 3 (by decide), h0_eq 3 (by decide)]; exact Or.inl rfl
+      · rw [h, h2_eq 3 (by decide), h1_eq 3 (by decide), h0_eq 3 (by decide)]; exact Or.inr rfl
+  have hW3 : 0 < ∑ i : Fin 4, v3 i := by
+    have hne : v3 ≠ 0 := by
+      intro hz
+      apply hv
+      funext i
+      have hi : v3 i = 0 := by simpa using congrFun hz i
+      change v i = 0
+      rcases hpm i with h | h <;> linarith
+    have hex : ∃ i : Fin 4, v3 i ≠ 0 := by
+      by_contra hall
+      push Not at hall
+      exact hne (funext hall)
+    obtain ⟨j, hj⟩ := hex
+    have hj_pos : 0 < v3 j := lt_of_le_of_ne (hnn j) (Ne.symm hj)
+    rw [sum_fin4]
+    have c0 := hnn 0; have c1 := hnn 1; have c2 := hnn 2; have c3 := hnn 3
+    rcases fin4_cases j with rfl | rfl | rfl | rfl <;> linarith
+  -- 5-comparator sorting network on Fin 4: (0,1), (2,3), (0,2), (1,3), (1,2)
+  obtain ⟨s1, hs1_0, hs1_1, hs1_rest, hs1_nn, hs1_sum, hcs1⟩ :=
+    sort2_step n 0 1 (by decide) v3 t3 hnn
+  obtain ⟨s2, hs2_2, hs2_3, hs2_rest, hs2_nn, hs2_sum, hcs2⟩ :=
+    sort2_step n 2 3 (by decide) s1 t3 hs1_nn
+  obtain ⟨s3, hs3_0, hs3_2, hs3_rest, hs3_nn, hs3_sum, hcs3⟩ :=
+    sort2_step n 0 2 (by decide) s2 t3 hs2_nn
+  obtain ⟨s4, hs4_1, hs4_3, hs4_rest, hs4_nn, hs4_sum, hcs4⟩ :=
+    sort2_step n 1 3 (by decide) s3 t3 hs3_nn
+  obtain ⟨s5, hs5_1, hs5_2, hs5_rest, hs5_nn, hs5_sum, hcs5⟩ :=
+    sort2_step n 1 2 (by decide) s4 t3 hs4_nn
+  have h_s2_01 : s2 0 ≤ s2 1 := by
+    rw [hs2_rest 0 (by decide) (by decide), hs2_rest 1 (by decide) (by decide), hs1_0, hs1_1]
+    exact min_le_max
+  have h_s2_23 : s2 2 ≤ s2 3 := by
+    rw [hs2_2, hs2_3]; exact min_le_max
+  have h_s3_01 : s3 0 ≤ s3 1 := by
+    rw [hs3_0, hs3_rest 1 (by decide) (by decide)]
+    exact le_trans (min_le_left _ _) h_s2_01
+  have h_s3_02 : s3 0 ≤ s3 2 := by
+    rw [hs3_0, hs3_2]; exact min_le_max
+  have h_s3_03 : s3 0 ≤ s3 3 := by
+    rw [hs3_0, hs3_rest 3 (by decide) (by decide)]
+    exact le_trans (min_le_right _ _) h_s2_23
+  have h_s3_2max : s3 2 ≤ max (s3 1) (s3 3) := by
+    rw [hs3_2, hs3_rest 1 (by decide) (by decide), hs3_rest 3 (by decide) (by decide)]
+    exact max_le (le_trans h_s2_01 (le_max_left _ _)) (le_trans h_s2_23 (le_max_right _ _))
+  have h_s4_01 : s4 0 ≤ s4 1 := by
+    rw [hs4_rest 0 (by decide) (by decide), hs4_1]; exact le_min h_s3_01 h_s3_03
+  have h_s4_02 : s4 0 ≤ s4 2 := by
+    rw [hs4_rest 0 (by decide) (by decide), hs4_rest 2 (by decide) (by decide)]; exact h_s3_02
+  have h_s4_13 : s4 1 ≤ s4 3 := by
+    rw [hs4_1, hs4_3]; exact min_le_max
+  have h_s4_23 : s4 2 ≤ s4 3 := by
+    rw [hs4_rest 2 (by decide) (by decide), hs4_3]; exact h_s3_2max
+  refine ⟨s5, t3, hs5_nn 0, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [hs5_rest 0 (by decide) (by decide), hs5_1]; exact le_min h_s4_01 h_s4_02
+  · rw [hs5_1, hs5_2]; exact min_le_max
+  · rw [hs5_2, hs5_rest 3 (by decide) (by decide)]; exact max_le h_s4_13 h_s4_23
+  · linarith
+  · linarith
+
+private def starts4D3 : Finset Cell4D :=
+  (cells4D 3).filter (fun z : Cell4D => z 0 = 0 ∨ z 1 = 0 ∨ z 2 = 0 ∨ z 3 = 0)
+
+private lemma mem_starts4D3 {z : Cell4D} :
+    z ∈ starts4D3 ↔ (∀ i : Fin 4, z i < 3) ∧ (z 0 = 0 ∨ z 1 = 0 ∨ z 2 = 0 ∨ z 3 = 0) := by
+  unfold starts4D3
+  rw [Finset.mem_filter, mem_cells4D]
+
+private lemma card_starts4D3 : starts4D3.card = 65 := by
+  have hdisj : starts4D3.card +
+      ((cells4D 3).filter (fun z : Cell4D => ¬(z 0 = 0 ∨ z 1 = 0 ∨ z 2 = 0 ∨ z 3 = 0))).card =
+      (cells4D 3).card :=
+    Finset.card_filter_add_card_filter_not _
+  have hcomp :
+      ((cells4D 3).filter (fun z : Cell4D => ¬(z 0 = 0 ∨ z 1 = 0 ∨ z 2 = 0 ∨ z 3 = 0))).card =
+      (cells4D 2).card := by
+    apply Finset.card_nbij' (fun z : Cell4D => fun i => z i - 1)
+      (fun z : Cell4D => fun i => z i + 1)
+    · intro z hz
+      rw [Finset.mem_coe, Finset.mem_filter, mem_cells4D] at hz
+      rw [Finset.mem_coe, mem_cells4D]
+      intro i; dsimp only; have h1 := hz.1 i; have h2 := hz.2
+      rcases fin4_cases i with rfl | rfl | rfl | rfl <;> omega
+    · intro z hz
+      rw [Finset.mem_coe, mem_cells4D] at hz
+      rw [Finset.mem_coe, Finset.mem_filter, mem_cells4D]
+      exact ⟨fun i => by dsimp only; have := hz i; omega, by dsimp only; omega⟩
+    · intro z hz
+      rw [Finset.mem_coe, Finset.mem_filter] at hz
+      funext i; dsimp only; have h2 := hz.2
+      rcases fin4_cases i with rfl | rfl | rfl | rfl <;> omega
+    · intro z _
+      funext i; dsimp only; omega
+  have c3 := card_cells4D 3
+  have c2 := card_cells4D 2
+  omega
+
+private def mn4 (z : Cell4D) : ℕ :=
+  min (min (z 0) (z 1)) (min (z 2) (z 3))
+
+private def lineStart4 (z : Cell4D) : Cell4D :=
+  fun i => z i - mn4 z
+
+private lemma mn4_le (z : Cell4D) (i : Fin 4) : mn4 z ≤ z i := by
+  unfold mn4
+  rcases fin4_cases i with rfl | rfl | rfl | rfl <;> omega
+
+private lemma lineStart4_mem_starts4D3 {z : Cell4D} (hz : z ∈ cells4D 3) :
+    lineStart4 z ∈ starts4D3 := by
+  rw [mem_cells4D] at hz
+  rw [mem_starts4D3]
+  refine ⟨fun i => ?_, ?_⟩
+  · have := hz i; dsimp [lineStart4]; omega
+  · dsimp [lineStart4, mn4]; omega
+
+private lemma dot4_lineStart4 (v : Pt4D) (z : Cell4D) :
+    (∑ i : Fin 4, v i * (lineStart4 z i : ℝ)) + (mn4 z : ℝ) * (∑ i : Fin 4, v i) =
+      ∑ i : Fin 4, v i * (z i : ℝ) := by
+  rw [sum_fin4, sum_fin4, sum_fin4]
+  have h0 := mn4_le z 0; have h1 := mn4_le z 1; have h2 := mn4_le z 2; have h3 := mn4_le z 3
+  dsimp [lineStart4]
+  rw [Nat.cast_sub h0, Nat.cast_sub h1, Nat.cast_sub h2, Nat.cast_sub h3]
+  ring
+
+private lemma lineStart4_injOn_cutSet4D {v : Pt4D} {t : ℝ}
+    (hv : ∀ i : Fin 4, 0 ≤ v i) (hW : 0 < ∑ i : Fin 4, v i) :
+    Set.InjOn lineStart4 (cutSet4D 3 v t : Set Cell4D) := by
+  intro z1 hz1 z2 hz2 hls
+  have h1 := (meets4D_iff_nonneg hv hW z1).1 (mem_cutSet4D.1 (Finset.mem_coe.1 hz1)).2
+  have h2 := (meets4D_iff_nonneg hv hW z2).1 (mem_cutSet4D.1 (Finset.mem_coe.1 hz2)).2
+  have hd1 := dot4_lineStart4 v z1
+  have hd2 := dot4_lineStart4 v z2
+  rw [hls] at hd1
+  have hmn_eq : mn4 z1 = mn4 z2 := by
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with hlt | hgt
+    · have hstep : (mn4 z1 : ℝ) + 1 ≤ (mn4 z2 : ℝ) := by exact_mod_cast hlt
+      nlinarith
+    · have hstep : (mn4 z2 : ℝ) + 1 ≤ (mn4 z1 : ℝ) := by exact_mod_cast hgt
+      nlinarith
+  funext i
+  have hi := congrFun hls i
+  dsimp [lineStart4] at hi
+  have hle1 := mn4_le z1 i
+  have hle2 := mn4_le z2 i
+  omega
+
+private lemma eq_of_lineStart4_eq_of_coord_two {z x : Cell4D}
+    (hz : z ∈ cells4D 3) (h : lineStart4 z = x) (j : Fin 4) (hj : x j = 2) : z = x := by
+  have hzj : z j < 3 := (mem_cells4D.1 hz) j
+  have heqj : z j - mn4 z = 2 := by
+    have := congrFun h j
+    dsimp [lineStart4] at this
+    omega
+  have hmn0 : mn4 z = 0 := by omega
+  funext i
+  have hi := congrFun h i
+  dsimp [lineStart4] at hi
+  rw [hmn0, Nat.sub_zero] at hi
+  exact hi
+
+private lemma singleton_pair_miss {v : Pt4D} {t : ℝ}
+    (hv : ∀ i : Fin 4, 0 ≤ v i) (hW : 0 < ∑ i : Fin 4, v i)
+    (P Q : Cell4D)
+    (hgap : (∑ i : Fin 4, v i * (P i : ℝ)) + (∑ i : Fin 4, v i) ≤
+      ∑ i : Fin 4, v i * (Q i : ℝ))
+    (jP : Fin 4) (hP2 : P jP = 2) (jQ : Fin 4) (hQ2 : Q jQ = 2) :
+    P ∉ (cutSet4D 3 v t).image lineStart4 ∨ Q ∉ (cutSet4D 3 v t).image lineStart4 := by
+  classical
+  by_cases hP : P ∈ (cutSet4D 3 v t).image lineStart4
+  · right
+    intro hQ
+    rw [Finset.mem_image] at hP hQ
+    obtain ⟨zP, hzP, hlsP⟩ := hP
+    obtain ⟨zQ, hzQ, hlsQ⟩ := hQ
+    have hzP' := mem_cutSet4D.1 hzP
+    have hzQ' := mem_cutSet4D.1 hzQ
+    have heqP : zP = P := eq_of_lineStart4_eq_of_coord_two hzP'.1 hlsP jP hP2
+    have heqQ : zQ = Q := eq_of_lineStart4_eq_of_coord_two hzQ'.1 hlsQ jQ hQ2
+    rw [heqP] at hzP'
+    rw [heqQ] at hzQ'
+    have hmP := (meets4D_iff_nonneg hv hW P).1 hzP'.2
+    have hmQ := (meets4D_iff_nonneg hv hW Q).1 hzQ'.2
+    linarith
+  · exact Or.inl hP
+
+/-- **Arbitrary-Normal 4D Upper Bound at `n = 3` (`cutCount4D_three_le_sixtythree`):**
+Every nonzero real hyperplane `v · x = t` in `ℝ⁴` cuts at most `63` open unit 4-cubes of
+`[0, 3]⁴`. Proved by reflection/permutation reduction to `0 ≤ v₀ ≤ v₁ ≤ v₂ ≤ v₃`,
+partitioning the `81` cells into `3⁴ - 2⁴ = 65` diagonal chains along `+(1, 1, 1, 1)`, and
+exhibiting two disjoint pairs of singleton chains `{vec4 2 0 0 0, vec4 2 0 2 2}` and
+`{vec4 0 2 0 0, vec4 0 2 2 2}` each of which must miss at least one chain. -/
+theorem cutCount4D_three_le_sixtythree (v : Pt4D) (t : ℝ) (hv : IsNormal4D v) :
+    cutCount4D 3 v t ≤ 63 := by
+  classical
+  obtain ⟨v', t', h0, h01, h12, h23, hW, heq⟩ := wlog_ordered_nonneg_4D 3 v t hv
+  rw [heq]
+  have hnn : ∀ i : Fin 4, 0 ≤ v' i := by
+    intro i; rcases fin4_cases i with rfl | rfl | rfl | rfl <;> linarith
+  let P1 : Cell4D := vec4 2 0 0 0
+  let Q1 : Cell4D := vec4 2 0 2 2
+  let P2 : Cell4D := vec4 0 2 0 0
+  let Q2 : Cell4D := vec4 0 2 2 2
+  have hgap1 : (∑ i : Fin 4, v' i * (P1 i : ℝ)) + (∑ i : Fin 4, v' i) ≤
+      ∑ i : Fin 4, v' i * (Q1 i : ℝ) := by
+    rw [sum_fin4, sum_fin4, sum_fin4]
+    dsimp [P1, Q1, vec4]
+    push_cast
+    linarith
+  have hgap2 : (∑ i : Fin 4, v' i * (P2 i : ℝ)) + (∑ i : Fin 4, v' i) ≤
+      ∑ i : Fin 4, v' i * (Q2 i : ℝ) := by
+    rw [sum_fin4, sum_fin4, sum_fin4]
+    dsimp [P2, Q2, vec4]
+    push_cast
+    linarith
+  have hmiss1 := singleton_pair_miss (t := t') hnn hW P1 Q1 hgap1 0 rfl 0 rfl
+  have hmiss2 := singleton_pair_miss (t := t') hnn hW P2 Q2 hgap2 1 rfl 1 rfl
+  obtain ⟨m1, hm1_mem, hm1_not, hm1_0⟩ :
+      ∃ m1 ∈ starts4D3, m1 ∉ (cutSet4D 3 v' t').image lineStart4 ∧ m1 0 = 2 := by
+    rcases hmiss1 with hP1 | hQ1
+    · refine ⟨P1, mem_starts4D3.2 ⟨fun i => by fin_cases i <;> decide, Or.inr (Or.inl rfl)⟩,
+        hP1, rfl⟩
+    · refine ⟨Q1, mem_starts4D3.2 ⟨fun i => by fin_cases i <;> decide, Or.inr (Or.inl rfl)⟩,
+        hQ1, rfl⟩
+  obtain ⟨m2, hm2_mem, hm2_not, hm2_0⟩ :
+      ∃ m2 ∈ starts4D3, m2 ∉ (cutSet4D 3 v' t').image lineStart4 ∧ m2 0 = 0 := by
+    rcases hmiss2 with hP2 | hQ2
+    · refine ⟨P2, mem_starts4D3.2 ⟨fun i => by fin_cases i <;> decide, Or.inl rfl⟩,
+        hP2, rfl⟩
+    · refine ⟨Q2, mem_starts4D3.2 ⟨fun i => by fin_cases i <;> decide, Or.inl rfl⟩,
+        hQ2, rfl⟩
+  have hne : m1 ≠ m2 := by
+    intro h
+    have := congrFun h 0
+    omega
+  have hsub : (cutSet4D 3 v' t').image lineStart4 ⊆ (starts4D3.erase m1).erase m2 := by
+    intro x hx
+    rw [Finset.mem_erase, Finset.mem_erase]
+    refine ⟨fun h => hm2_not (h ▸ hx), fun h => hm1_not (h ▸ hx), ?_⟩
+    rw [Finset.mem_image] at hx
+    obtain ⟨z, hz, rfl⟩ := hx
+    exact lineStart4_mem_starts4D3 (mem_cutSet4D.1 hz).1
+  have hcard_eq : ((cutSet4D 3 v' t').image lineStart4).card = cutCount4D 3 v' t' := by
+    unfold cutCount4D
+    exact Finset.card_image_of_injOn (lineStart4_injOn_cutSet4D hnn hW)
+  have hcard_le := Finset.card_le_card hsub
+  have hm2_in : m2 ∈ starts4D3.erase m1 := Finset.mem_erase.2 ⟨Ne.symm hne, hm2_mem⟩
+  rw [Finset.card_erase_of_mem hm2_in, Finset.card_erase_of_mem hm1_mem, card_starts4D3] at hcard_le
+  omega
+
+/-- **Exact 4D Optimum at `n = 3` (`maxCutCount4D_three`):**
+Over all nonzero real hyperplanes in `ℝ⁴`, the maximum number of open unit 4-cubes of
+`[0, 3]⁴` cut by a single hyperplane is `maxCutCount4D 3 = 63` (Proposition 11). -/
+theorem maxCutCount4D_three : maxCutCount4D 3 = 63 := by
+  apply Nat.le_antisymm
+  · apply csSup_le
+    · refine ⟨63, vec4 1 2 2 2, 21 / 2, ?_, cutCount4D_tilted_surprise_three.1⟩
+      intro h0
+      have : vec4 (1 : ℝ) 2 2 2 0 = 0 := congrFun h0 0
+      norm_num [vec4] at this
+    · rintro k ⟨v, t, hv, rfl⟩
+      exact cutCount4D_three_le_sixtythree v t hv
+  · exact cutCount4D_tilted_surprise_three.2
 
 end
 
@@ -2051,7 +2476,7 @@ theorem maxCutCount_five_and_six : maxCutCount 5 = 57 ∧ maxCutCount 6 = 82 := 
   decide
 
 /-- **Exact Resolution of Bárány–Frankl's Open `n = 10` Case (`maxCutCount 10 = 230`):**
-Bárány and Frankl (2021, p. 119) wrote for `n = 10` (`230` cubes): *"The exact number is unknown."*
+Bárány and Frankl (2021) wrote for `n = 10` (`230` cubes): *"The exact number is unknown."*
 We prove unconditionally in pure Lean 4 kernel that `m(10) = 230`. -/
 theorem maxCutCount_ten : maxCutCount 10 = 230 := by
   rw [maxCutCount_eq_F_3_to_32 10 (by omega) (by omega)]

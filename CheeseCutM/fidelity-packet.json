@@ -1,0 +1,1424 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "CheeseCutM.AffForm",
+      "type": "Type",
+      "value": "ℝ × ℝ × ℝ"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "R1",
+              "type": "ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "slo",
+              "type": "Fin 3 → ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "shi",
+              "type": "Fin 3 → ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "Fp",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "TUP",
+              "type": "ℕ"
+            }
+          ],
+          "name": "CheeseCutM.ArrVerifyCfg.mk",
+          "type": "ℝ → (Fin 3 → ℕ) → (Fin 3 → ℕ) → ℕ → ℕ → CheeseCutM.ArrVerifyCfg"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "R1",
+          "projection": "CheeseCutM.ArrVerifyCfg.R1",
+          "type": "ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "slo",
+          "projection": "CheeseCutM.ArrVerifyCfg.slo",
+          "type": "Fin 3 → ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "shi",
+          "projection": "CheeseCutM.ArrVerifyCfg.shi",
+          "type": "Fin 3 → ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "Fp",
+          "projection": "CheeseCutM.ArrVerifyCfg.Fp",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "TUP",
+          "projection": "CheeseCutM.ArrVerifyCfg.TUP",
+          "type": "ℕ"
+        }
+      ],
+      "kind": "structure",
+      "name": "CheeseCutM.ArrVerifyCfg",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.ArrVerifyPass",
+      "type": "ℕ → CheeseCutM.ArrVerifyCfg → Prop",
+      "value": "fun (n : ℕ) (cfg : CheeseCutM.ArrVerifyCfg) =>\n  3 * CheeseCutM.rad n ≤ cfg.R1 ∧\n    (∀ (k : Fin 3), cfg.slo k ≤ cfg.shi k) ∧\n      ∀ (v : ℝ × ℝ),\n        CheeseCutM.IsVertex cfg.R1 (CheeseCutM.arrLines n cfg) v →\n          v ≠ (0, 0) → CheeseCutM.D n ≤ CheeseCutM.arrVal n cfg v"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.B1",
+      "type": "ℕ → ℝ → ℝ → ℕ",
+      "value": "fun (n : ℕ) (u w : ℝ) => sSup {m : ℕ | ∃ (S : ℕ), CheeseCutM.G1 n u w S = m}"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.B2",
+      "type": "ℕ → ℝ → ℝ → ℕ",
+      "value": "fun (n : ℕ) (u w : ℝ) => sSup {m : ℕ | ∃ (S : ℕ), CheeseCutM.G2 n u w S = m}"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.B3",
+      "type": "ℕ → ℝ → ℝ → ℕ",
+      "value": "fun (n : ℕ) (u w : ℝ) => sSup {m : ℕ | ∃ (S : ℕ), CheeseCutM.G3 n u w S = m}"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.Cell",
+      "type": "Type",
+      "value": "ℕ × ℕ × ℕ"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.Cell2D",
+      "type": "Type",
+      "value": "ℕ × ℕ"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.Cell4D",
+      "type": "Type",
+      "value": "Fin 4 → ℕ"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.D",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => 3 * n ^ 2 - 3 * n + 1 - CheeseCutM.F n"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.Delta",
+      "type": "ℝ → ℝ → ℝ → ℕ",
+      "value": "fun (p q c : ℝ) => (CheeseCutM.triNat p q c).card"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.F",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => (9 * n ^ 2 + 4 * n - 17) / 4"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.G1",
+      "type": "ℕ → ℝ → ℝ → ℕ → ℕ",
+      "value": "fun (n : ℕ) (u w : ℝ) (S : ℕ) => CheeseCutM.Gval (CheeseCutM.x2 u w) (CheeseCutM.x3 u w) (CheeseCutM.gamma1 n u w) S"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.G2",
+      "type": "ℕ → ℝ → ℝ → ℕ → ℕ",
+      "value": "fun (n : ℕ) (u w : ℝ) (S : ℕ) => CheeseCutM.Gval (CheeseCutM.x1 u w) (CheeseCutM.x3 u w) (CheeseCutM.gamma2 n u w) S"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.G3",
+      "type": "ℕ → ℝ → ℝ → ℕ → ℕ",
+      "value": "fun (n : ℕ) (u w : ℝ) (S : ℕ) => CheeseCutM.Gval (CheeseCutM.x1 u w) (CheeseCutM.x2 u w) (CheeseCutM.gamma3 n u w) S"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.Gtrunc",
+      "type": "Fin 3 → ℕ → ℕ → ℕ → ℝ × ℝ → ℕ",
+      "value": "fun (k : Fin 3) (n Fp S : ℕ) (p : ℝ × ℝ) =>\n  CheeseCutM.T2 (↑S + 1) - CheeseCutM.T2 (↑S + 1 - 2 * ↑(CheeseCutM.Ltrunc k n Fp S p))",
+      "value_typed": "fun (k : Fin 3) (n Fp S : ℕ) (p : ℝ × ℝ) =>\n  CheeseCutM.T2 ((↑S : ℤ) + 1) - CheeseCutM.T2 ((↑S : ℤ) + 1 - 2 * (↑(CheeseCutM.Ltrunc k n Fp S p) : ℤ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.Gval",
+      "type": "ℝ → ℝ → ℝ → ℕ → ℕ",
+      "value": "fun (p q g : ℝ) (S : ℕ) => CheeseCutM.T2 (↑S + 1) - CheeseCutM.T2 (↑S + 1 - 2 * ↑(CheeseCutM.Lval p q g S))",
+      "value_typed": "fun (p q g : ℝ) (S : ℕ) =>\n  CheeseCutM.T2 ((↑S : ℤ) + 1) - CheeseCutM.T2 ((↑S : ℤ) + 1 - 2 * (↑(CheeseCutM.Lval p q g S) : ℤ))"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.IsNormal",
+      "type": "ℝ → ℝ → ℝ → Prop",
+      "value": "fun (a b c : ℝ) => (a, b, c) ≠ (0, 0, 0)"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.IsNormal2D",
+      "type": "ℝ → ℝ → Prop",
+      "value": "fun (a b : ℝ) => (a, b) ≠ (0, 0)"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.IsNormal4D",
+      "type": "CheeseCutM.Pt4D → Prop",
+      "value": "fun (v : CheeseCutM.Pt4D) => v ≠ 0"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.IsVertex",
+      "type": "ℝ → Finset CheeseCutM.AffForm → ℝ × ℝ → Prop",
+      "value": "fun (R1 : ℝ) (A : Finset CheeseCutM.AffForm) (v : ℝ × ℝ) =>\n  CheeseCutM.inZone R1 v ∧\n    ∃ ℓ₁ ∈ A, ∃ ℓ₂ ∈ A, CheeseCutM.detForm ℓ₁ ℓ₂ ≠ 0 ∧ CheeseCutM.evalForm ℓ₁ v = 0 ∧ CheeseCutM.evalForm ℓ₂ v = 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.KForm1",
+      "type": "ℕ → CheeseCutM.AffForm",
+      "value": "fun (c : ℕ) => (-(3 * ↑c + 8), 3 * ↑c + 5, 1)",
+      "value_typed": "fun (c : ℕ) => (-(3 * (↑c : ℝ) + 8), 3 * (↑c : ℝ) + 5, 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.KForm2",
+      "type": "ℕ → CheeseCutM.AffForm",
+      "value": "fun (c : ℕ) => (-(3 * ↑c + 5), -(6 * ↑c + 13), 1)",
+      "value_typed": "fun (c : ℕ) => (-(3 * (↑c : ℝ) + 5), -(6 * (↑c : ℝ) + 13), 1)"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.Ltrunc",
+      "type": "Fin 3 → ℕ → ℕ → ℕ → ℝ × ℝ → ℕ",
+      "value": "fun (k : Fin 3) (n Fp S : ℕ) (p : ℝ × ℝ) =>\n  have lo := max 1 (CheeseCutM.cap S - Fp);\n  if 0 < CheeseCutM.evalForm (CheeseCutM.hpForm k n S lo) p then\n    lo - 1 + {L' ∈ Finset.Icc lo (CheeseCutM.cap S) | 0 < CheeseCutM.evalForm (CheeseCutM.hpForm k n S L') p}.card\n  else 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.Lval",
+      "type": "ℝ → ℝ → ℝ → ℕ → ℕ",
+      "value": "fun (p q g : ℝ) (S : ℕ) =>\n  if p < q then min (CheeseCutM.cap S) ⌈(g - p * ↑S) / (q - p)⌉₊ else if p * ↑S < g then CheeseCutM.cap S else 0",
+      "value_typed": "fun (p q g : ℝ) (S : ℕ) =>\n  if p < q then min (CheeseCutM.cap S) ⌈(g - p * (↑S : ℝ)) / (q - p)⌉₊\n  else if p * (↑S : ℝ) < g then CheeseCutM.cap S else 0"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.Meets",
+      "type": "ℝ → ℝ → ℝ → ℝ → CheeseCutM.Cell → Prop",
+      "value": "fun (a b c t : ℝ) (z : CheeseCutM.Cell) => (CheeseCutM.plane a b c t ∩ CheeseCutM.OpenCube z).Nonempty"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.Meets2D",
+      "type": "ℝ → ℝ → ℝ → CheeseCutM.Cell2D → Prop",
+      "value": "fun (a b t : ℝ) (z : CheeseCutM.Cell2D) => (CheeseCutM.line2D a b t ∩ CheeseCutM.OpenSquare z).Nonempty"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.Meets4D",
+      "type": "CheeseCutM.Pt4D → ℝ → CheeseCutM.Cell4D → Prop",
+      "value": "fun (v : CheeseCutM.Pt4D) (t : ℝ) (z : CheeseCutM.Cell4D) =>\n  (CheeseCutM.hyperplane4D v t ∩ CheeseCutM.OpenCube4D z).Nonempty"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.NonDegen",
+      "type": "CheeseCutM.AffForm → Prop",
+      "value": "fun (ℓ : CheeseCutM.AffForm) => (ℓ.1, ℓ.2.1) ≠ (0, 0)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.OpenCube",
+      "type": "CheeseCutM.Cell → Set (ℝ × ℝ × ℝ)",
+      "value": "fun (z : CheeseCutM.Cell) =>\n  {p : ℝ × ℝ × ℝ |\n    ↑z.1 < p.1 ∧ p.1 < ↑z.1 + 1 ∧ ↑z.2.1 < p.2.1 ∧ p.2.1 < ↑z.2.1 + 1 ∧ ↑z.2.2 < p.2.2 ∧ p.2.2 < ↑z.2.2 + 1}",
+      "value_typed": "fun (z : CheeseCutM.Cell) =>\n  {p : ℝ × ℝ × ℝ |\n    (↑z.1 : ℝ) < p.1 ∧\n      p.1 < (↑z.1 : ℝ) + 1 ∧\n        (↑z.2.1 : ℝ) < p.2.1 ∧ p.2.1 < (↑z.2.1 : ℝ) + 1 ∧ (↑z.2.2 : ℝ) < p.2.2 ∧ p.2.2 < (↑z.2.2 : ℝ) + 1}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.OpenCube4D",
+      "type": "CheeseCutM.Cell4D → Set CheeseCutM.Pt4D",
+      "value": "fun (z : CheeseCutM.Cell4D) => {p : CheeseCutM.Pt4D | ∀ (i : Fin 4), ↑(z i) < p i ∧ p i < ↑(z i) + 1}",
+      "value_typed": "fun (z : CheeseCutM.Cell4D) => {p : CheeseCutM.Pt4D | ∀ (i : Fin 4), (↑(z i) : ℝ) < p i ∧ p i < (↑(z i) : ℝ) + 1}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.OpenSquare",
+      "type": "CheeseCutM.Cell2D → Set (ℝ × ℝ)",
+      "value": "fun (z : CheeseCutM.Cell2D) => {p : ℝ × ℝ | ↑z.1 < p.1 ∧ p.1 < ↑z.1 + 1 ∧ ↑z.2 < p.2 ∧ p.2 < ↑z.2 + 1}",
+      "value_typed": "fun (z : CheeseCutM.Cell2D) =>\n  {p : ℝ × ℝ | (↑z.1 : ℝ) < p.1 ∧ p.1 < (↑z.1 : ℝ) + 1 ∧ (↑z.2 : ℝ) < p.2 ∧ p.2 < (↑z.2 : ℝ) + 1}"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.Pt4D",
+      "type": "Type",
+      "value": "Fin 4 → ℝ"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.T2",
+      "type": "ℤ → ℕ",
+      "value": "fun (m : ℤ) => if m ≤ 0 then 0 else (m + 1).toNat ^ 2 / 4"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.Tstar",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => CheeseCutM.T2 (↑n - 3) + 2 * CheeseCutM.T2 (↑n - 4)",
+      "value_typed": "fun (n : ℕ) => CheeseCutM.T2 ((↑n : ℤ) - 3) + 2 * CheeseCutM.T2 ((↑n : ℤ) - 4)"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.Ubound",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => (9 * n ^ 2 + 6 * n - 20) / 4"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.alpha1",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (u w t : ℝ) => CheeseCutM.s1 u w * ↑(n - 1) - t",
+      "value_typed": "fun (n : ℕ) (u w t : ℝ) => CheeseCutM.s1 u w * (↑(n - 1) : ℝ) - t"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.alpha2",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (u w t : ℝ) => CheeseCutM.s2 u w * ↑(n - 1) - t",
+      "value_typed": "fun (n : ℕ) (u w t : ℝ) => CheeseCutM.s2 u w * (↑(n - 1) : ℝ) - t"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.alpha3",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (u w t : ℝ) => CheeseCutM.s3 u w * ↑(n - 1) - t",
+      "value_typed": "fun (n : ℕ) (u w t : ℝ) => CheeseCutM.s3 u w * (↑(n - 1) : ℝ) - t"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.andresVoxelPlane",
+      "type": "ℝ → ℝ → ℝ → ℝ → CheeseCutM.Cell → Prop",
+      "value": "fun (a b c B : ℝ) (z : CheeseCutM.Cell) =>\n  B - (a + b + c) / 2 ≤ a * (↑z.1 + 1 / 2) + b * (↑z.2.1 + 1 / 2) + c * (↑z.2.2 + 1 / 2) ∧\n    a * (↑z.1 + 1 / 2) + b * (↑z.2.1 + 1 / 2) + c * (↑z.2.2 + 1 / 2) < B + (a + b + c) / 2",
+      "value_typed": "fun (a b c B : ℝ) (z : CheeseCutM.Cell) =>\n  B - (a + b + c) / 2 ≤ a * ((↑z.1 : ℝ) + 1 / 2) + b * ((↑z.2.1 : ℝ) + 1 / 2) + c * ((↑z.2.2 : ℝ) + 1 / 2) ∧\n    a * ((↑z.1 : ℝ) + 1 / 2) + b * ((↑z.2.1 : ℝ) + 1 / 2) + c * ((↑z.2.2 : ℝ) + 1 / 2) < B + (a + b + c) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.arrLines",
+      "type": "ℕ → CheeseCutM.ArrVerifyCfg → Finset CheeseCutM.AffForm",
+      "value": "fun (n : ℕ) (cfg : CheeseCutM.ArrVerifyCfg) =>\n  have hpAll :=\n    Finset.univ.biUnion fun (k : Fin 3) =>\n      (Finset.Icc (cfg.slo k) (cfg.shi k)).biUnion fun (S : ℕ) =>\n        Finset.image (fun (L' : ℕ) => CheeseCutM.hpForm k n S L')\n          (Finset.Icc (max 1 (CheeseCutM.cap S - cfg.Fp)) (CheeseCutM.cap S));\n  have base := {CheeseCutM.sideU, CheeseCutM.sideW, CheeseCutM.sideTop cfg.R1} ∪ {ℓ ∈ hpAll | CheeseCutM.NonDegen ℓ};\n  if Even n then base ∪ {CheeseCutM.KForm1 ((n - 4) / 2), CheeseCutM.KForm2 ((n - 4) / 2)} else base"
+    },
+    {
+      "equations": [
+        {
+          "name": "CheeseCutM.arrVal.eq_1",
+          "statement": "∀ (n : ℕ) (cfg : CheeseCutM.ArrVerifyCfg) (p : ℝ × ℝ),\n  CheeseCutM.arrVal n cfg p =\n    if CheeseCutM.isFullHp 0 n (cfg.slo 0) p ∧ CheeseCutM.isFullHp 1 n (cfg.slo 1) p ∧ CheeseCutM.isFullHp 2 n (cfg.slo 2) p then\n      have s := CheeseCutM.btPair 0 n cfg p + CheeseCutM.btPair 1 n cfg p + CheeseCutM.btPair 2 n cfg p;\n      if Even n then max s (if CheeseCutM.inK ((n - 4) / 2) p.1 p.2 then CheeseCutM.Tstar n + 1 else 0) else s\n    else 0"
+        }
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.arrVal",
+      "type": "ℕ → CheeseCutM.ArrVerifyCfg → ℝ × ℝ → ℕ",
+      "value": "fun (n : ℕ) (cfg : CheeseCutM.ArrVerifyCfg) (p : ℝ × ℝ) =>\n  if\n      CheeseCutM.isFullHp 0 n (cfg.slo 0) p ∧\n        CheeseCutM.isFullHp 1 n (cfg.slo 1) p ∧ CheeseCutM.isFullHp 2 n (cfg.slo 2) p then\n    have s := CheeseCutM.btPair 0 n cfg p + CheeseCutM.btPair 1 n cfg p + CheeseCutM.btPair 2 n cfg p;\n    if Even n then max s (if CheeseCutM.inK ((n - 4) / 2) p.1 p.2 then CheeseCutM.Tstar n + 1 else 0) else s\n  else 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.beta1",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (u w t : ℝ) => t - ↑(n - 1) * CheeseCutM.x1 u w - 1",
+      "value_typed": "fun (n : ℕ) (u w t : ℝ) => t - (↑(n - 1) : ℝ) * CheeseCutM.x1 u w - 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.beta2",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (u w t : ℝ) => t - ↑(n - 1) * CheeseCutM.x2 u w - 1",
+      "value_typed": "fun (n : ℕ) (u w t : ℝ) => t - (↑(n - 1) : ℝ) * CheeseCutM.x2 u w - 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.beta3",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (u w t : ℝ) => t - ↑(n - 1) * CheeseCutM.x3 u w - 1",
+      "value_typed": "fun (n : ℕ) (u w t : ℝ) => t - (↑(n - 1) : ℝ) * CheeseCutM.x3 u w - 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.btPair",
+      "type": "Fin 3 → ℕ → CheeseCutM.ArrVerifyCfg → ℝ × ℝ → ℕ",
+      "value": "fun (k : Fin 3) (n : ℕ) (cfg : CheeseCutM.ArrVerifyCfg) (p : ℝ × ℝ) =>\n  if CheeseCutM.isFullHp k n (cfg.slo k) p then\n    have Sk := CheeseCutM.lastFull k n (cfg.slo k) (cfg.shi k) p;\n    max (CheeseCutM.T2 (↑Sk + 1))\n      ((Finset.Ioc Sk (min (cfg.shi k) (Sk + 1 + cfg.TUP))).sup fun (S : ℕ) => CheeseCutM.Gtrunc k n cfg.Fp S p)\n  else 0",
+      "value_typed": "fun (k : Fin 3) (n : ℕ) (cfg : CheeseCutM.ArrVerifyCfg) (p : ℝ × ℝ) =>\n  if CheeseCutM.isFullHp k n (cfg.slo k) p then\n    have Sk := CheeseCutM.lastFull k n (cfg.slo k) (cfg.shi k) p;\n    max (CheeseCutM.T2 ((↑Sk : ℤ) + 1))\n      ((Finset.Ioc Sk (min (cfg.shi k) (Sk + 1 + cfg.TUP))).sup fun (S : ℕ) => CheeseCutM.Gtrunc k n cfg.Fp S p)\n  else 0"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.cap",
+      "type": "ℕ → ℕ",
+      "value": "fun (S : ℕ) => S / 2 + 1"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.cells",
+      "type": "ℕ → Finset CheeseCutM.Cell",
+      "value": "fun (n : ℕ) => Finset.range n ×ˢ Finset.range n ×ˢ Finset.range n"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.cells2D",
+      "type": "ℕ → Finset CheeseCutM.Cell2D",
+      "value": "fun (n : ℕ) => Finset.range n ×ˢ Finset.range n"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.cells4D",
+      "type": "ℕ → Finset CheeseCutM.Cell4D",
+      "value": "fun (n : ℕ) =>\n  Finset.map CheeseCutM.tupleToCell4D (Finset.range n ×ˢ Finset.range n ×ˢ Finset.range n ×ˢ Finset.range n)"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.cutCount",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ → ℕ",
+      "value": "fun (n : ℕ) (a b c t : ℝ) => (CheeseCutM.cutSet n a b c t).card"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.cutCount2D",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℕ",
+      "value": "fun (n : ℕ) (a b t : ℝ) => (CheeseCutM.cutSet2D n a b t).card"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.cutCount4D",
+      "type": "ℕ → CheeseCutM.Pt4D → ℝ → ℕ",
+      "value": "fun (n : ℕ) (v : CheeseCutM.Pt4D) (t : ℝ) => (CheeseCutM.cutSet4D n v t).card"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.cutSet",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ → Finset CheeseCutM.Cell",
+      "value": "fun (n : ℕ) (a b c t : ℝ) => Finset.filter (CheeseCutM.Meets a b c t) (CheeseCutM.cells n)"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.cutSet2D",
+      "type": "ℕ → ℝ → ℝ → ℝ → Finset CheeseCutM.Cell2D",
+      "value": "fun (n : ℕ) (a b t : ℝ) => Finset.filter (CheeseCutM.Meets2D a b t) (CheeseCutM.cells2D n)"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.cutSet4D",
+      "type": "ℕ → CheeseCutM.Pt4D → ℝ → Finset CheeseCutM.Cell4D",
+      "value": "fun (n : ℕ) (v : CheeseCutM.Pt4D) (t : ℝ) => Finset.filter (CheeseCutM.Meets4D v t) (CheeseCutM.cells4D n)"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.detForm",
+      "type": "CheeseCutM.AffForm → CheeseCutM.AffForm → ℝ",
+      "value": "fun (ℓ₁ ℓ₂ : CheeseCutM.AffForm) => ℓ₁.1 * ℓ₂.2.1 - ℓ₁.2.1 * ℓ₂.1"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.evalForm",
+      "type": "CheeseCutM.AffForm → ℝ × ℝ → ℝ",
+      "value": "fun (ℓ : CheeseCutM.AffForm) (p : ℝ × ℝ) => ℓ.1 * p.1 + ℓ.2.1 * p.2 + ℓ.2.2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.gamma1",
+      "type": "ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (u w : ℝ) => 2 * ↑(n - 1) * CheeseCutM.s1 u w - ↑n",
+      "value_typed": "fun (n : ℕ) (u w : ℝ) => 2 * (↑(n - 1) : ℝ) * CheeseCutM.s1 u w - (↑n : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.gamma2",
+      "type": "ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (u w : ℝ) => 2 * ↑(n - 1) * CheeseCutM.s2 u w - ↑n",
+      "value_typed": "fun (n : ℕ) (u w : ℝ) => 2 * (↑(n - 1) : ℝ) * CheeseCutM.s2 u w - (↑n : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.gamma3",
+      "type": "ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (u w : ℝ) => 2 * ↑(n - 1) * CheeseCutM.s3 u w - ↑n",
+      "value_typed": "fun (n : ℕ) (u w : ℝ) => 2 * (↑(n - 1) : ℝ) * CheeseCutM.s3 u w - (↑n : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "CheeseCutM.hpForm.eq_1",
+          "statement": "∀ (n S L' : ℕ) (isLt : 0 < 3), CheeseCutM.hpForm ⟨0, isLt⟩ n S L' = (4 * (↑(n - 1) : ℝ) - (↑S : ℝ), 2 * (↑(n - 1) : ℝ) + (↑S : ℝ) - 3 * (↑(L' - 1) : ℝ), (↑(n - 1) : ℝ) - 3 - (↑S : ℝ))"
+        },
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "CheeseCutM.hpForm.eq_2",
+          "statement": "∀ (n S L' : ℕ) (isLt : 1 < 3), CheeseCutM.hpForm ⟨1, isLt⟩ n S L' = (2 * (↑S : ℝ) - 2 * (↑(n - 1) : ℝ) - 3 * (↑(L' - 1) : ℝ), 2 * (↑(n - 1) : ℝ) + (↑S : ℝ) - 3 * (↑(L' - 1) : ℝ), (↑(n - 1) : ℝ) - 3 - (↑S : ℝ))"
+        },
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "CheeseCutM.hpForm.eq_3",
+          "statement": "∀ (n S L' : ℕ) (isLt : 2 < 3), CheeseCutM.hpForm ⟨2, isLt⟩ n S L' = (2 * (↑S : ℝ) - 2 * (↑(n - 1) : ℝ) - 3 * (↑(L' - 1) : ℝ), (↑S : ℝ) - 4 * (↑(n - 1) : ℝ), (↑(n - 1) : ℝ) - 3 - (↑S : ℝ))"
+        }
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.hpForm",
+      "type": "Fin 3 → ℕ → ℕ → ℕ → CheeseCutM.AffForm",
+      "value": "fun (k : Fin 3) (n S L' : ℕ) =>\n  have h := ↑(n - 1);\n  have Sr := ↑S;\n  have Lm := ↑(L' - 1);\n  match k with\n  | ⟨0, isLt⟩ => (4 * h - Sr, 2 * h + Sr - 3 * Lm, h - 3 - Sr)\n  | ⟨1, isLt⟩ => (2 * Sr - 2 * h - 3 * Lm, 2 * h + Sr - 3 * Lm, h - 3 - Sr)\n  | ⟨2, isLt⟩ => (2 * Sr - 2 * h - 3 * Lm, Sr - 4 * h, h - 3 - Sr)",
+      "value_typed": "fun (k : Fin 3) (n S L' : ℕ) =>\n  have h := (↑(n - 1) : ℝ);\n  have Sr := (↑S : ℝ);\n  have Lm := (↑(L' - 1) : ℝ);\n  match k with\n  | ⟨0, isLt⟩ => (4 * h - Sr, 2 * h + Sr - 3 * Lm, h - 3 - Sr)\n  | ⟨1, isLt⟩ => (2 * Sr - 2 * h - 3 * Lm, 2 * h + Sr - 3 * Lm, h - 3 - Sr)\n  | ⟨2, isLt⟩ => (2 * Sr - 2 * h - 3 * Lm, Sr - 4 * h, h - 3 - Sr)"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.hyperplane4D",
+      "type": "CheeseCutM.Pt4D → ℝ → Set CheeseCutM.Pt4D",
+      "value": "fun (v : CheeseCutM.Pt4D) (t : ℝ) => {p : CheeseCutM.Pt4D | ∑ i : Fin 4, v i * p i = t}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "CheeseCutM.inK.eq_1",
+          "statement": "∀ (c : ℕ) (u w : ℝ), CheeseCutM.inK c u w = ((3 * (↑c : ℝ) + 8) * u - (3 * (↑c : ℝ) + 5) * w < 1 ∧ (3 * (↑c : ℝ) + 5) * u + (6 * (↑c : ℝ) + 13) * w < 1)"
+        }
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.inK",
+      "type": "ℕ → ℝ → ℝ → Prop",
+      "value": "fun (c : ℕ) (u w : ℝ) => (3 * ↑c + 8) * u - (3 * ↑c + 5) * w < 1 ∧ (3 * ↑c + 5) * u + (6 * ↑c + 13) * w < 1",
+      "value_typed": "fun (c : ℕ) (u w : ℝ) =>\n  (3 * (↑c : ℝ) + 8) * u - (3 * (↑c : ℝ) + 5) * w < 1 ∧ (3 * (↑c : ℝ) + 5) * u + (6 * (↑c : ℝ) + 13) * w < 1"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.inZone",
+      "type": "ℝ → ℝ × ℝ → Prop",
+      "value": "fun (R1 : ℝ) (p : ℝ × ℝ) => 0 ≤ p.1 ∧ 0 ≤ p.2 ∧ p.1 + 2 * p.2 ≤ R1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℤ"
+          ],
+          "name": "CheeseCutM.instDecidablePredStdArithPlaneZ.eq_1",
+          "statement": "∀ (a b c : ℕ) (m : ℤ) (x : CheeseCutM.Cell), CheeseCutM.instDecidablePredStdArithPlaneZ a b c m x = { decide := decide (m ≤ (↑(a * x.1 + b * x.2.1 + c * x.2.2) : ℤ)) && decide ((↑(a * x.1 + b * x.2.1 + c * x.2.2) : ℤ) < m + (↑(a + b + c) : ℤ)), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "CheeseCutM.instDecidablePredStdArithPlaneZ",
+      "type": "(a b c : ℕ) → (m : ℤ) → DecidablePred (CheeseCutM.stdArithPlaneZ a b c m)",
+      "value": "fun (a b c : ℕ) (m : ℤ) (x : CheeseCutM.Cell) =>\n  {\n    decide :=\n      decide (m ≤ ↑(a * x.1 + b * x.2.1 + c * x.2.2)) && decide (↑(a * x.1 + b * x.2.1 + c * x.2.2) < m + ↑(a + b + c)),\n    reflects_decide := ⋯ }",
+      "value_typed": "fun (a b c : ℕ) (m : ℤ) (x : CheeseCutM.Cell) =>\n  {\n    decide :=\n      decide (m ≤ (↑(a * x.1 + b * x.2.1 + c * x.2.2) : ℤ)) &&\n        decide ((↑(a * x.1 + b * x.2.1 + c * x.2.2) : ℤ) < m + (↑(a + b + c) : ℤ)),\n    reflects_decide := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.isFullHp",
+      "type": "Fin 3 → ℕ → ℕ → ℝ × ℝ → Prop",
+      "value": "fun (k : Fin 3) (n S : ℕ) (p : ℝ × ℝ) => 0 < CheeseCutM.evalForm (CheeseCutM.hpForm k n S (CheeseCutM.cap S)) p"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.lastFull",
+      "type": "Fin 3 → ℕ → ℕ → ℕ → ℝ × ℝ → ℕ",
+      "value": "fun (k : Fin 3) (n slo shi : ℕ) (p : ℝ × ℝ) => {S ∈ Finset.Icc slo shi | CheeseCutM.isFullHp k n S p}.sup id"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.line2D",
+      "type": "ℝ → ℝ → ℝ → Set (ℝ × ℝ)",
+      "value": "fun (a b t : ℝ) => {p : ℝ × ℝ | a * p.1 + b * p.2 = t}"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.mDiagFormula",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => if n = 1 then 1 else (9 * n ^ 2 - if n % 2 = 0 then 8 else 5) / 4"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.maxCutCount",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) =>\n  sSup {k : ℕ | ∃ (a : ℝ) (b : ℝ) (c : ℝ) (t : ℝ), CheeseCutM.IsNormal a b c ∧ CheeseCutM.cutCount n a b c t = k}"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.maxCutCount2D",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => sSup {k : ℕ | ∃ (a : ℝ) (b : ℝ) (t : ℝ), CheeseCutM.IsNormal2D a b ∧ CheeseCutM.cutCount2D n a b t = k}"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.maxCutCount4D",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => sSup {k : ℕ | ∃ (v : CheeseCutM.Pt4D) (t : ℝ), CheeseCutM.IsNormal4D v ∧ CheeseCutM.cutCount4D n v t = k}"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.missedCount",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℕ",
+      "value": "fun (n : ℕ) (u w t : ℝ) =>\n  CheeseCutM.Delta (CheeseCutM.x2 u w) (CheeseCutM.x3 u w) (CheeseCutM.alpha1 n u w t) +\n        CheeseCutM.Delta (CheeseCutM.x2 u w) (CheeseCutM.x3 u w) (CheeseCutM.beta1 n u w t) +\n      (CheeseCutM.Delta (CheeseCutM.x1 u w) (CheeseCutM.x3 u w) (CheeseCutM.alpha2 n u w t) +\n        CheeseCutM.Delta (CheeseCutM.x1 u w) (CheeseCutM.x3 u w) (CheeseCutM.beta2 n u w t)) +\n    (CheeseCutM.Delta (CheeseCutM.x1 u w) (CheeseCutM.x2 u w) (CheeseCutM.alpha3 n u w t) +\n      CheeseCutM.Delta (CheeseCutM.x1 u w) (CheeseCutM.x2 u w) (CheeseCutM.beta3 n u w t))"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.plane",
+      "type": "ℝ → ℝ → ℝ → ℝ → Set (ℝ × ℝ × ℝ)",
+      "value": "fun (a b c t : ℝ) => {p : ℝ × ℝ × ℝ | a * p.1 + b * p.2.1 + c * p.2.2 = t}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "CheeseCutM.rad.eq_1",
+          "statement": "∀ (n : ℕ), CheeseCutM.rad n = √(8 / (27 * ((↑n : ℝ) + 6)))"
+        }
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.rad",
+      "type": "ℕ → ℝ",
+      "value": "fun (n : ℕ) => √(8 / (27 * (↑n + 6)))",
+      "value_typed": "fun (n : ℕ) => √(8 / (27 * ((↑n : ℝ) + 6)))"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.s1",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (u w : ℝ) => 1 - CheeseCutM.x1 u w"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.s2",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (u w : ℝ) => 1 - CheeseCutM.x2 u w"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.s3",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (u w : ℝ) => 1 - CheeseCutM.x3 u w"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.sideTop",
+      "type": "ℝ → CheeseCutM.AffForm",
+      "value": "fun (R1 : ℝ) => (1, 2, -R1)"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.sideU",
+      "type": "CheeseCutM.AffForm",
+      "value": "(-1, 0, 0)"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.sideW",
+      "type": "CheeseCutM.AffForm",
+      "value": "(0, -1, 0)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.stdArithPlaneZ",
+      "type": "ℕ → ℕ → ℕ → ℤ → CheeseCutM.Cell → Prop",
+      "value": "fun (a b c : ℕ) (m : ℤ) (z : CheeseCutM.Cell) =>\n  m ≤ ↑(a * z.1 + b * z.2.1 + c * z.2.2) ∧ ↑(a * z.1 + b * z.2.1 + c * z.2.2) < m + ↑(a + b + c)",
+      "value_typed": "fun (a b c : ℕ) (m : ℤ) (z : CheeseCutM.Cell) =>\n  m ≤ (↑(a * z.1 + b * z.2.1 + c * z.2.2) : ℤ) ∧ (↑(a * z.1 + b * z.2.1 + c * z.2.2) : ℤ) < m + (↑(a + b + c) : ℤ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.triNat",
+      "type": "ℝ → ℝ → ℝ → Finset (ℕ × ℕ)",
+      "value": "fun (p q c : ℝ) => {ab ∈ Finset.range ⌈c / p⌉₊ ×ˢ Finset.range ⌈c / q⌉₊ | p * ↑ab.1 + q * ↑ab.2 < c}",
+      "value_typed": "fun (p q c : ℝ) => {ab ∈ Finset.range ⌈c / p⌉₊ ×ˢ Finset.range ⌈c / q⌉₊ | p * (↑ab.1 : ℝ) + q * (↑ab.2 : ℝ) < c}"
+    },
+    {
+      "equations": [
+        {
+          "name": "CheeseCutM.tupleToCell4D.eq_1",
+          "statement": "CheeseCutM.tupleToCell4D = { toFun := fun (q : ℕ × ℕ × ℕ × ℕ) => CheeseCutM.vec4 q.1 q.2.1 q.2.2.1 q.2.2.2, inj' := CheeseCutM.tupleToCell4D._proof_1 }"
+        }
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.tupleToCell4D",
+      "type": "ℕ × ℕ × ℕ × ℕ ↪ CheeseCutM.Cell4D",
+      "value": "{ toFun := fun (q : ℕ × ℕ × ℕ × ℕ) => CheeseCutM.vec4 q.1 q.2.1 q.2.2.1 q.2.2.2,\n  inj' := CheeseCutM.tupleToCell4D._proof_1 }"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.vec4",
+      "type": "{α : Type u_1} → α → α → α → α → Fin 4 → α",
+      "value": "fun {α : Type u_1} (a b c d : α) (x : Fin 4) =>\n  match x with\n  | ⟨0, isLt⟩ => a\n  | ⟨1, isLt⟩ => b\n  | ⟨2, isLt⟩ => c\n  | ⟨3, isLt⟩ => d"
+    },
+    {
+      "equations": [
+        {
+          "name": "CheeseCutM.x1.eq_1",
+          "statement": "∀ (u w : ℝ), CheeseCutM.x1 u w = (1 - 2 * u - w) / 3"
+        }
+      ],
+      "kind": "def",
+      "name": "CheeseCutM.x1",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (u w : ℝ) => (1 - 2 * u - w) / 3"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.x2",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (u w : ℝ) => (1 + u - w) / 3"
+    },
+    {
+      "kind": "def",
+      "name": "CheeseCutM.x3",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (u w : ℝ) => (1 + u + 2 * w) / 3"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "CheeseCutM.B1",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CheeseCutM.B2",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CheeseCutM.B3",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CheeseCutM.D",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.D_even",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.D_odd",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.F",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CheeseCutM.F",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.F_eq_mDiag_add_sub_three",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.F_even",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.F_le_diag",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.F_odd",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.Gtrunc",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.Gval",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.Ltrunc",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.Lval",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CheeseCutM.T2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CheeseCutM.T2",
+      "details": [
+        "Int.toNat",
+        "Int.toNat at HAdd.hAdd"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.Ubound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CheeseCutM.Ubound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.alpha1",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.alpha2",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.alpha3",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.andresVoxelPlane",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CheeseCutM.arrLines",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CheeseCutM.arrLines",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.arrVal",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CheeseCutM.arrVal",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.beta1",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.beta2",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.beta3",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.btPair",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CheeseCutM.cap",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CheeseCutM.cutCount2D_witness",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.cutSet_eq_stdArithPlaneZ_half",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CheeseCutM.gamma1",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.gamma2",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.gamma3",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.hpForm",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.lastFull",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CheeseCutM.mDiagFormula",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CheeseCutM.mDiagFormula",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CheeseCutM.mDiagFormula",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.maxCutCount",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CheeseCutM.maxCutCount2D",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CheeseCutM.maxCutCount2D_eq",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.maxCutCount4D",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CheeseCutM.rad",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CheeseCutM.rad",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CheeseCutM.theorem_A_ge_33",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CheeseCutM.theorem_A_ge_33",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.theorem_A_ge_700",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CheeseCutM.theorem_A_ge_700",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CheeseCutM.triNat",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CheeseCutM.x1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CheeseCutM.x2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CheeseCutM.x3",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "CheeseCutM.D_eq_Tstar",
+      "statement": "∀ (n : ℕ), 3 ≤ n → CheeseCutM.D n = CheeseCutM.Tstar n + if Even n then 1 else 0",
+      "statement_sha256": "7b4d7fd20ae64c99e5ae6de8ff717665ab6b8f4551c147b852fd6454983d9141"
+    },
+    {
+      "name": "CheeseCutM.D_even",
+      "statement": "∀ (k : ℕ), 2 ≤ k → CheeseCutM.D (2 * k) = 3 * k ^ 2 + 6 - 8 * k",
+      "statement_sha256": "514f3234348f2485373fa4b940f20c174240a4639dd09713271aa5573710670c"
+    },
+    {
+      "name": "CheeseCutM.D_odd",
+      "statement": "∀ (k : ℕ), 1 ≤ k → CheeseCutM.D (2 * k + 1) = 3 * k ^ 2 + 2 - 5 * k",
+      "statement_sha256": "e71d8176ed4913cb9208f2121464082884b960a9e895b45beeebdd05a2450d33"
+    },
+    {
+      "name": "CheeseCutM.F_eq_mDiag_add_sub_three",
+      "statement": "CheeseCutM.mDiagFormula 2 = CheeseCutM.F 2 + 1 ∧ ∀ (n : ℕ), 3 ≤ n → CheeseCutM.F n = CheeseCutM.mDiagFormula n + (n - 3)",
+      "statement_sha256": "b622ffa58d383bc32da44c4299e490f6abb822478201546731d661eb78da9c83"
+    },
+    {
+      "name": "CheeseCutM.F_even",
+      "statement": "∀ (k : ℕ), 2 ≤ k → CheeseCutM.F (2 * k) = 9 * k ^ 2 + 2 * k - 5",
+      "statement_sha256": "94f62bc641be9ec367e05581dff76cb424ef34c540eeecc462b533a00ab48f83"
+    },
+    {
+      "name": "CheeseCutM.F_le_diag",
+      "statement": "∀ (n : ℕ), 3 ≤ n → CheeseCutM.F n ≤ 3 * n ^ 2 - 3 * n + 1",
+      "statement_sha256": "72703a0676894cb11a696a3451aaf0f9f8fac5710f8507d2112c2fbd303ac456"
+    },
+    {
+      "name": "CheeseCutM.F_le_maxCutCount",
+      "statement": "∀ (n : ℕ), 3 ≤ n → CheeseCutM.F n ≤ CheeseCutM.maxCutCount n",
+      "statement_sha256": "9228fcc837a234c69bcf307596e74d91f0eeb9572148612723d3513943fbf276"
+    },
+    {
+      "name": "CheeseCutM.F_odd",
+      "statement": "∀ (k : ℕ), 1 ≤ k → CheeseCutM.F (2 * k + 1) = 9 * k ^ 2 + 11 * k - 1",
+      "statement_sha256": "81992adc21d539baffee9d4b2e3609ad359ac735c97fc4a45fab8a5866db99af"
+    },
+    {
+      "name": "CheeseCutM.barany_frankl_lower_bound",
+      "statement": "∀ (n : ℕ), 3 ≤ n → ∃ (a : ℝ) (b : ℝ) (c : ℝ) (t : ℝ), CheeseCutM.IsNormal a b c ∧ CheeseCutM.cutCount n a b c t = CheeseCutM.F n",
+      "statement_sha256": "6a8ca6b93409c79949dfe4a924e26d03bdd01a337124d253e920f7fdf621b8d2"
+    },
+    {
+      "name": "CheeseCutM.barany_frankl_plus_two_refuted_all_n_unconditional",
+      "statement": "∀ (n : ℕ), 3 ≤ n → CheeseCutM.maxCutCount n < CheeseCutM.F n + 2",
+      "statement_sha256": "f69f39b7a2adac8a140afe489d866c5886073538de504dbcc494cd886abd9c6e"
+    },
+    {
+      "name": "CheeseCutM.barany_frankl_plus_two_refuted_ge_700",
+      "statement": "∀ (n : ℕ), 700 ≤ n → CheeseCutM.maxCutCount n < CheeseCutM.F n + 2",
+      "statement_sha256": "608c255b5a8d52ed9a883cd6703b50f92bc5191a057d1f82f8f8210af1c704e7"
+    },
+    {
+      "name": "CheeseCutM.cutCount2D_witness",
+      "statement": "∀ (n : ℕ), 1 ≤ n → ∃ (a : ℝ) (b : ℝ) (t : ℝ), CheeseCutM.IsNormal2D a b ∧ CheeseCutM.cutCount2D n a b t = 2 * n - 1",
+      "statement_sha256": "e2541ff2be773dbe4226b386af0c590d92e857727ff2472426e9b5e8e779e15a"
+    },
+    {
+      "name": "CheeseCutM.cutCount_le_F_3_to_32",
+      "statement": "∀ (n : ℕ), 3 ≤ n → n ≤ 32 → ∀ (a b c t : ℝ), CheeseCutM.IsNormal a b c → CheeseCutM.cutCount n a b c t ≤ CheeseCutM.F n",
+      "statement_sha256": "3a62106b761b3af57f19c6547f82692b28a41fd66716e79c07fdcab1a4dc62c4"
+    },
+    {
+      "name": "CheeseCutM.cutCount_le_F_all_n_isNormal",
+      "statement": "∀ (n : ℕ), 3 ≤ n → ∀ (a b c t : ℝ), CheeseCutM.IsNormal a b c → CheeseCutM.cutCount n a b c t ≤ CheeseCutM.F n",
+      "statement_sha256": "3dbf0015754ab2125a477e79d623a1908ddda8b7128fc76e31f12584c8a0d01d"
+    },
+    {
+      "name": "CheeseCutM.cutCount_le_F_all_n_unconditional",
+      "statement": "∀ (n : ℕ), 3 ≤ n → ∀ (a b c t : ℝ), a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0 → CheeseCutM.cutCount n a b c t ≤ CheeseCutM.F n",
+      "statement_sha256": "2aa92a29c6ffe15374a727fce8e38f16463d79ea60fffe7c83349fb581c5960e"
+    },
+    {
+      "name": "CheeseCutM.cutCount_two_unperturbed_central",
+      "statement": "CheeseCutM.cutCount 2 1 1 1 3 = 6",
+      "statement_sha256": "0ca7d47059b7865de1164792e69be294419d41b2610eebdc3c428a65f35ccac2"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CheeseCutM.cutSet_eq_stdArithPlaneZ_half",
+      "statement": "∀ (n a b c : ℕ), 0 < a + b + c → ∀ (m : ℤ), CheeseCutM.cutSet n (↑a) (↑b) (↑c) (↑m + ↑(a + b + c) - 1 / 2) = Finset.filter (CheeseCutM.stdArithPlaneZ a b c m) (CheeseCutM.cells n)",
+      "statement_sha256": "fcd68515214a8644f4222d4361c9dac4abde9ffe8b8827e358fc16dba3564a70",
+      "statement_typed": "∀ (n a b c : ℕ), 0 < a + b + c → ∀ (m : ℤ), CheeseCutM.cutSet n (↑a : ℝ) (↑b : ℝ) (↑c : ℝ) ((↑m : ℝ) + (↑(a + b + c) : ℝ) - 1 / 2) = Finset.filter (CheeseCutM.stdArithPlaneZ a b c m) (CheeseCutM.cells n)"
+    },
+    {
+      "name": "CheeseCutM.lemma_C_coupling",
+      "statement": "∀ (c : ℕ), 1 ≤ c → ∀ (u w t : ℝ), 0 ≤ u → 0 ≤ w → (u, w) ≠ (0, 0) → CheeseCutM.inK c u w → CheeseCutM.D (2 * c + 4) ≤ CheeseCutM.missedCount (2 * c + 4) u w t",
+      "statement_sha256": "85fa2bf76239466c0bdc79bef6b1fc0f763272b4f0d0d12da60d23f0618f41b6"
+    },
+    {
+      "name": "CheeseCutM.lemma_H_vertex_principle",
+      "statement": "∀ (R1 : ℝ) (A : Finset CheeseCutM.AffForm), (∀ ℓ ∈ A, CheeseCutM.NonDegen ℓ) → CheeseCutM.sideU ∈ A → CheeseCutM.sideW ∈ A → CheeseCutM.sideTop R1 ∈ A → ∀ (f : ℝ × ℝ → ℕ), (∀ (q₁ q₂ : ℝ × ℝ), CheeseCutM.inZone R1 q₁ → CheeseCutM.inZone R1 q₂ → (∀ ℓ ∈ A, 0 < CheeseCutM.evalForm ℓ q₁ → 0 < CheeseCutM.evalForm ℓ q₂) → f q₁ ≤ f q₂) → ∀ {p : ℝ × ℝ}, CheeseCutM.inZone R1 p → p ≠ (0, 0) → ∃ (v : ℝ × ℝ), CheeseCutM.IsVertex R1 A v ∧ v ≠ (0, 0) ∧ f v ≤ f p",
+      "statement_sha256": "bfe75636bf46e1d4c9c0c1e703f3c225c7e1c6cf69aba071438625d6840206c1"
+    },
+    {
+      "name": "CheeseCutM.lemma_P_pairing_bound",
+      "statement": "∀ {p q : ℝ}, 0 < p → p ≤ q → ∀ (α β : ℝ) (S : ℕ), CheeseCutM.Gval p q (α + β) S ≤ CheeseCutM.Delta p q α + CheeseCutM.Delta p q β",
+      "statement_sha256": "6de48ea209dc89b201c27facf034f581c9875d626a54aa096facfb8ebef18811"
+    },
+    {
+      "name": "CheeseCutM.maxCutCount2D_eq",
+      "statement": "∀ (n : ℕ), 1 ≤ n → CheeseCutM.maxCutCount2D n = 2 * n - 1",
+      "statement_sha256": "3da72cbdf1e0d49e9579a3f987702889118ccfc122718547d495dabe3b708d3e"
+    },
+    {
+      "name": "CheeseCutM.maxCutCount4D_three",
+      "statement": "CheeseCutM.maxCutCount4D 3 = 63",
+      "statement_sha256": "0372d57f028fdfe038122091b035025a2877450cc7b8829ff77dc0c95753fc48"
+    },
+    {
+      "name": "CheeseCutM.maxCutCount_eq_F_3_to_32",
+      "statement": "∀ (n : ℕ), 3 ≤ n → n ≤ 32 → CheeseCutM.maxCutCount n = CheeseCutM.F n",
+      "statement_sha256": "2d326f8680bfe9f2ede58c74ae33b16d6f216d32b0e24a5409705ec533ad4c58"
+    },
+    {
+      "name": "CheeseCutM.maxCutCount_eq_F_ge_700",
+      "statement": "∀ (n : ℕ), 700 ≤ n → CheeseCutM.maxCutCount n = CheeseCutM.F n",
+      "statement_sha256": "05df1d1c1428e60a578bd3238bddb20f8b90a2ebc9c2d63c0c8dfd4fc4f1db85"
+    },
+    {
+      "name": "CheeseCutM.maxCutCount_five_and_six",
+      "statement": "CheeseCutM.maxCutCount 5 = 57 ∧ CheeseCutM.maxCutCount 6 = 82",
+      "statement_sha256": "e866fee1ade9f3cd96d026212824582c94a3c03ea75697a6dc1ff1c84af33489"
+    },
+    {
+      "name": "CheeseCutM.maxCutCount_four",
+      "statement": "CheeseCutM.maxCutCount 4 = 35 ∧ CheeseCutM.maxCutCount 4 = CheeseCutM.F 4",
+      "statement_sha256": "ebfda84c569ed59d47da27ea80e8ebe33d4b84be2c27c4f806964da01f88a5bd"
+    },
+    {
+      "name": "CheeseCutM.maxCutCount_one",
+      "statement": "CheeseCutM.maxCutCount 1 = 1",
+      "statement_sha256": "0889855fee167b31602e37302b0f059558ea349e42496d7bc027e5eeec90c80d"
+    },
+    {
+      "name": "CheeseCutM.maxCutCount_one_ne_F",
+      "statement": "CheeseCutM.maxCutCount 1 ≠ CheeseCutM.F 1",
+      "statement_sha256": "1e587da9547b656ca444f5919d97f9a23a58e0a58e79bc650e05358394470a22"
+    },
+    {
+      "name": "CheeseCutM.maxCutCount_ten",
+      "statement": "CheeseCutM.maxCutCount 10 = 230",
+      "statement_sha256": "7f377ece2c5648ff8b1ecb629275bfd9fa794cb11d888e81006eae7e47960f4a"
+    },
+    {
+      "name": "CheeseCutM.maxCutCount_three",
+      "statement": "CheeseCutM.maxCutCount 3 = 19 ∧ CheeseCutM.maxCutCount 3 = CheeseCutM.F 3",
+      "statement_sha256": "9da76b5fc24ed3fc512a9f93256ad2f38ea14fecf11e336b758ed243d3d08e89"
+    },
+    {
+      "name": "CheeseCutM.maxCutCount_two",
+      "statement": "CheeseCutM.maxCutCount 2 = 7",
+      "statement_sha256": "26f27cd41a1a910be13b29ed56dcd59b238348859dc5639ac2abef48fbaa2bb6"
+    },
+    {
+      "name": "CheeseCutM.maxCutCount_two_ne_F",
+      "statement": "CheeseCutM.maxCutCount 2 ≠ CheeseCutM.F 2",
+      "statement_sha256": "bbae256f48f804fc450afe1dc391fb56ce8b6a9a0cea178364a84b7012f2bc25"
+    },
+    {
+      "name": "CheeseCutM.prop_V_arr_verify_sound",
+      "statement": "∀ (n : ℕ), 16 ≤ n → ∀ (cfg : CheeseCutM.ArrVerifyCfg), CheeseCutM.ArrVerifyPass n cfg → ∀ (a b c t : ℝ), CheeseCutM.IsNormal a b c → CheeseCutM.cutCount n a b c t ≤ CheeseCutM.F n",
+      "statement_sha256": "4586f7ad6a43c7fff7cd1e436e7aab29d7a779d27f9642694363f7413b474fc4"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CheeseCutM.stdArithPlaneZ_iff_andresVoxel",
+      "statement": "∀ (a b c : ℕ) (m : ℤ) (z : CheeseCutM.Cell), CheeseCutM.stdArithPlaneZ a b c m z ↔ CheeseCutM.andresVoxelPlane (↑a) (↑b) (↑c) (↑m + ↑(a + b + c)) z",
+      "statement_sha256": "17c620dfc164b676a38b38f8cb6b7413781904c2388a399dd2a745f646ef8bd6",
+      "statement_typed": "∀ (a b c : ℕ) (m : ℤ) (z : CheeseCutM.Cell), CheeseCutM.stdArithPlaneZ a b c m z ↔ CheeseCutM.andresVoxelPlane (↑a : ℝ) (↑b : ℝ) (↑c : ℝ) ((↑m : ℝ) + (↑(a + b + c) : ℝ)) z"
+    },
+    {
+      "name": "CheeseCutM.stdArithPlane_card_le_F_all_n_unconditional",
+      "statement": "∀ (n : ℕ), 3 ≤ n → ∀ (a b c : ℕ), 0 < a + b + c → ∀ (μ : ℤ), (Finset.filter (CheeseCutM.stdArithPlaneZ a b c μ) (CheeseCutM.cells n)).card ≤ CheeseCutM.F n",
+      "statement_sha256": "a1bc5546ed7438228f55e2bf7774a227cd26022329737d8b3d8e26908548e5f6"
+    },
+    {
+      "name": "CheeseCutM.theoremM_all_n_full_unconditional",
+      "statement": "∀ (n : ℕ), 3 ≤ n → (∀ (a b c t : ℝ), CheeseCutM.IsNormal a b c → CheeseCutM.cutCount n a b c t ≤ CheeseCutM.F n) ∧ ∃ (a : ℝ) (b : ℝ) (c : ℝ) (t : ℝ), CheeseCutM.IsNormal a b c ∧ CheeseCutM.cutCount n a b c t = CheeseCutM.F n",
+      "statement_sha256": "0dbd8413a6aa703347097bc9390fc3f06477fa89b168e1b7652261215a3fb725"
+    },
+    {
+      "name": "CheeseCutM.theoremM_all_n_unconditional",
+      "statement": "∀ (n : ℕ), 3 ≤ n → CheeseCutM.maxCutCount n = CheeseCutM.F n",
+      "statement_sha256": "e4a171d4b33ec7ff7c2cfbafd8769b85fc4e670cc53a15c37dd5c95fc97b50dc"
+    },
+    {
+      "name": "CheeseCutM.theoremM_ge_700",
+      "statement": "∀ (n : ℕ), 700 ≤ n → (∀ (a b c t : ℝ), CheeseCutM.IsNormal a b c → CheeseCutM.cutCount n a b c t ≤ CheeseCutM.F n) ∧ ∃ (a : ℝ) (b : ℝ) (c : ℝ) (t : ℝ), CheeseCutM.IsNormal a b c ∧ CheeseCutM.cutCount n a b c t = CheeseCutM.F n",
+      "statement_sha256": "5bf30fe638f64c56449fdc407da22d43c7b4186f59897fcaf2c60c57ede0470f"
+    },
+    {
+      "name": "CheeseCutM.theoremU_bound_all_ge_2",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∀ (a b c t : ℝ), CheeseCutM.IsNormal a b c → CheeseCutM.cutCount n a b c t ≤ CheeseCutM.Ubound n",
+      "statement_sha256": "98dbf9bd690019b786d803dc7ee6fe415b167fa5f8a5ee02d4816989abd808ad"
+    },
+    {
+      "name": "CheeseCutM.theorem_A_ge_33",
+      "statement": "∀ (n : ℕ), 33 ≤ n → ∀ (u w : ℝ), 0 < u → 0 < w → u + 2 * w ≤ 3 * CheeseCutM.rad n → CheeseCutM.D n ≤ CheeseCutM.B1 n u w + CheeseCutM.B2 n u w + CheeseCutM.B3 n u w ∨ Even n ∧ CheeseCutM.inK ((n - 4) / 2) u w",
+      "statement_sha256": "7b71e66f0d334a8c6a97cf1019a63d46948dc0f748547e925094b6c771c5168b"
+    },
+    {
+      "name": "CheeseCutM.theorem_A_ge_700",
+      "statement": "∀ (n : ℕ), 700 ≤ n → ∀ (u w : ℝ), 0 < u → 0 < w → u + 2 * w ≤ 3 * CheeseCutM.rad n → CheeseCutM.D n ≤ CheeseCutM.B1 n u w + CheeseCutM.B2 n u w + CheeseCutM.B3 n u w ∨ Even n ∧ CheeseCutM.inK ((n - 4) / 2) u w",
+      "statement_sha256": "190a4dd0ff2b8b9b72a335d2175e6aa281af84bb0b164f831da011f218f57b81"
+    },
+    {
+      "name": "CheeseCutM.theorem_A_upper_bound_ge_33",
+      "statement": "∀ (n : ℕ), 33 ≤ n → ∀ (a b c t : ℝ), CheeseCutM.IsNormal a b c → CheeseCutM.cutCount n a b c t ≤ CheeseCutM.F n",
+      "statement_sha256": "deeae91a5d56162210d76332823b34c636722560b2ce273e56e202c21d34ee1f"
+    },
+    {
+      "name": "CheeseCutM.theorem_A_upper_bound_ge_700",
+      "statement": "∀ (n : ℕ), 700 ≤ n → ∀ (a b c t : ℝ), CheeseCutM.IsNormal a b c → CheeseCutM.cutCount n a b c t ≤ CheeseCutM.F n",
+      "statement_sha256": "0f687d5272f30aa2ee0a1875a8574e6f18a39dadbe3224f34a7eccb359853006"
+    }
+  ]
+}

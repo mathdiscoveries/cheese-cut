@@ -15,7 +15,7 @@ public import Mathlib.Order.Interval.Finset.Nat
 /-!
 # Shared Specification Definitions for `CheeseCutM`
 
-Contains all 77 specification definitions used by the 43 compared theorems in
+Contains all 89 specification definitions used by the 43 compared theorems in
 `Challenge.lean` and `Solution.lean`, in identical declaration order so that
 `Solution` and `Challenge` share exact bit-for-bit Lean 4 kernel terms.
 -/
@@ -307,6 +307,59 @@ def andresVoxelPlane (a b c : ℝ) (B : ℝ) (z : Cell) : Prop :=
     c * ((z.2.2 : ℝ) + 1 / 2) ∧
   a * ((z.1 : ℝ) + 1 / 2) + b * ((z.2.1 : ℝ) + 1 / 2) + c * ((z.2.2 : ℝ) + 1 / 2) <
     B + (a + b + c) / 2
+
+/-! ### 4D grid and hyperplane definitions -/
+
+/-- A point in `ℝ⁴`. -/
+abbrev Pt4D := Fin 4 → ℝ
+
+/-- A 4D grid cell indexed by its lower corner `z : Fin 4 → ℕ`. -/
+abbrev Cell4D := Fin 4 → ℕ
+
+/-- Explicit constructor for a 4-vector `Fin 4 → α`. -/
+def vec4 {α : Type*} (a b c d : α) : Fin 4 → α
+  | ⟨0, _⟩ => a
+  | ⟨1, _⟩ => b
+  | ⟨2, _⟩ => c
+  | ⟨3, _⟩ => d
+
+/-- The hyperplane `∑ᵢ vᵢ pᵢ = t` in `ℝ⁴`. -/
+def hyperplane4D (v : Pt4D) (t : ℝ) : Set Pt4D :=
+  {p | (∑ i : Fin 4, v i * p i) = t}
+
+/-- The open unit 4-cube `∏ᵢ (zᵢ, zᵢ + 1)` in `ℝ⁴`. -/
+def OpenCube4D (z : Cell4D) : Set Pt4D :=
+  {p | ∀ i : Fin 4, (z i : ℝ) < p i ∧ p i < (z i : ℝ) + 1}
+
+/-- The hyperplane `v · x = t` cuts (meets the interior of) `OpenCube4D z`. -/
+def Meets4D (v : Pt4D) (t : ℝ) (z : Cell4D) : Prop :=
+  (hyperplane4D v t ∩ OpenCube4D z).Nonempty
+
+/-- `v` is a nonzero normal vector in `ℝ⁴`. -/
+def IsNormal4D (v : Pt4D) : Prop := v ≠ 0
+
+/-- Embedding of `ℕ × ℕ × ℕ × ℕ` onto `Fin 4 → ℕ`. -/
+def tupleToCell4D : (ℕ × ℕ × ℕ × ℕ) ↪ Cell4D where
+  toFun q := vec4 q.1 q.2.1 q.2.2.1 q.2.2.2
+  inj' _ _ heq :=
+    Prod.ext (congrFun heq 0)
+      (Prod.ext (congrFun heq 1) (Prod.ext (congrFun heq 2) (congrFun heq 3)))
+
+/-- The `n⁴` open unit 4-cube indices `{0, …, n - 1}⁴` as `Fin 4 → ℕ`. -/
+def cells4D (n : ℕ) : Finset Cell4D :=
+  (range n ×ˢ range n ×ˢ range n ×ˢ range n).map tupleToCell4D
+
+open Classical in
+/-- Finite set of open unit 4-cubes of `[0, n]⁴` cut by `v · x = t`. -/
+def cutSet4D (n : ℕ) (v : Pt4D) (t : ℝ) : Finset Cell4D :=
+  (cells4D n).filter (Meets4D v t)
+
+/-- Number of open unit 4-cubes of `[0, n]⁴` cut by `v · x = t`. -/
+def cutCount4D (n : ℕ) (v : Pt4D) (t : ℝ) : ℕ := (cutSet4D n v t).card
+
+/-- `N⁴(n)`: maximum number of open unit 4-cubes of `[0, n]⁴` cut by one hyperplane in `ℝ⁴`. -/
+def maxCutCount4D (n : ℕ) : ℕ :=
+  sSup {k | ∃ (v : Pt4D) (t : ℝ), IsNormal4D v ∧ cutCount4D n v t = k}
 
 end
 

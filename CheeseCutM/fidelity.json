@@ -1,0 +1,800 @@
+{
+  "schema_version": 2,
+  "target": "CheeseCutM",
+  "spec_module": "Challenge",
+  "sources_sha256": "4b6dce00c47189c5e47e3be315e2180ca7fa4a68674fb39a25b65a954148b269",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "discipline": "pure-math",
+  "open_problems": [],
+  "external_hypotheses": [],
+  "scope": {
+    "axiom_reports": 202,
+    "specification_definitions": 89,
+    "compared_theorems": 43,
+    "supporting": 159
+  },
+  "out_of_scope_note": "The README includes the 4D optimum at n=3. Draft 6 still calls that upper bound written only. General 4D optimal normals and values for n≥4, classification of all 3D maximizing planes and the question whether each maximizer for n≥5 cuts three full consecutive diagonal layers are outside these comparisons. The paper also puts its alternative 2D diagonal construction outside Lean.",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "informal_statement": "For every integer `n >= 3`, `maxCutCount n = F n`, where `F n = (9 * n^2 + 4 * n - 17) / 4`.",
+      "lean_theorem": "CheeseCutM.theoremM_all_n_unconditional",
+      "lean_statement_sha256": "e4a171d4b33ec7ff7c2cfbafd8769b85fc4e670cc53a15c37dd5c95fc97b50dc",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.theoremM_all_n_unconditional_nonvacuous"
+    },
+    {
+      "claim_id": "C2",
+      "informal_statement": "For every integer `n >= 3`, `maxCutCount n < F n + 2`.",
+      "lean_theorem": "CheeseCutM.barany_frankl_plus_two_refuted_all_n_unconditional",
+      "lean_statement_sha256": "f69f39b7a2adac8a140afe489d866c5886073538de504dbcc494cd886abd9c6e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.barany_frankl_plus_two_refuted_all_n_unconditional_nonvacuous"
+    },
+    {
+      "claim_id": "C3",
+      "informal_statement": "For every integer `n >= 3` and every nonzero real normal `(a, b, c)` (`IsNormal a b c`) and offset `t : R`, `cutCount n a b c t <= F n`.",
+      "lean_theorem": "CheeseCutM.cutCount_le_F_all_n_isNormal",
+      "lean_statement_sha256": "3dbf0015754ab2125a477e79d623a1908ddda8b7128fc76e31f12584c8a0d01d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.cutCount_le_F_all_n_isNormal_nonvacuous"
+    },
+    {
+      "claim_id": "C4",
+      "informal_statement": "For every integer `n >= 3` and every real `(a, b, c, t)` with `a != 0` or `b != 0` or `c != 0`, `cutCount n a b c t <= F n`.",
+      "lean_theorem": "CheeseCutM.cutCount_le_F_all_n_unconditional",
+      "lean_statement_sha256": "2aa92a29c6ffe15374a727fce8e38f16463d79ea60fffe7c83349fb581c5960e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.cutCount_le_F_all_n_unconditional_nonvacuous"
+    },
+    {
+      "claim_id": "C5",
+      "informal_statement": "For every integer `n >= 3`, every nonzero real plane cuts at most `F n` open unit cubes of `[0, n]^3`, and there exists a nonzero real plane cutting exactly `F n` open unit cubes.",
+      "lean_theorem": "CheeseCutM.theoremM_all_n_full_unconditional",
+      "lean_statement_sha256": "0dbd8413a6aa703347097bc9390fc3f06477fa89b168e1b7652261215a3fb725",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.theoremM_all_n_full_unconditional_nonvacuous"
+    },
+    {
+      "claim_id": "C6",
+      "informal_statement": "For every integer `n >= 33` and every nonzero real plane `(a, b, c, t)` with `IsNormal a b c`, `cutCount n a b c t <= F n`.",
+      "lean_theorem": "CheeseCutM.theorem_A_upper_bound_ge_33",
+      "lean_statement_sha256": "deeae91a5d56162210d76332823b34c636722560b2ce273e56e202c21d34ee1f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.theorem_A_upper_bound_ge_33_nonvacuous"
+    },
+    {
+      "claim_id": "C7",
+      "informal_statement": "For every integer `n >= 33` and real `u > 0`, `w > 0` with `u + 2 * w <= 3 * rad n`, either `D n <= B1 n u w + B2 n u w + B3 n u w` or (`Even n` and `inK ((n - 4) / 2) u w`).",
+      "lean_theorem": "CheeseCutM.theorem_A_ge_33",
+      "lean_statement_sha256": "7b71e66f0d334a8c6a97cf1019a63d46948dc0f748547e925094b6c771c5168b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.theorem_A_ge_33_nonvacuous"
+    },
+    {
+      "claim_id": "C8",
+      "informal_statement": "For every integer `n >= 700`, `maxCutCount n = F n`.",
+      "lean_theorem": "CheeseCutM.maxCutCount_eq_F_ge_700",
+      "lean_statement_sha256": "05df1d1c1428e60a578bd3238bddb20f8b90a2ebc9c2d63c0c8dfd4fc4f1db85",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.maxCutCount_eq_F_ge_700_nonvacuous"
+    },
+    {
+      "claim_id": "C9",
+      "informal_statement": "For every integer `n >= 700`, `maxCutCount n < F n + 2`.",
+      "lean_theorem": "CheeseCutM.barany_frankl_plus_two_refuted_ge_700",
+      "lean_statement_sha256": "608c255b5a8d52ed9a883cd6703b50f92bc5191a057d1f82f8f8210af1c704e7",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.barany_frankl_plus_two_refuted_ge_700_nonvacuous"
+    },
+    {
+      "claim_id": "C10",
+      "informal_statement": "For every integer `n >= 700`, every nonzero real plane cuts at most `F n` open unit cubes and there exists a nonzero real plane cutting exactly `F n` open unit cubes.",
+      "lean_theorem": "CheeseCutM.theoremM_ge_700",
+      "lean_statement_sha256": "5bf30fe638f64c56449fdc407da22d43c7b4186f59897fcaf2c60c57ede0470f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.theoremM_ge_700_nonvacuous"
+    },
+    {
+      "claim_id": "C11",
+      "informal_statement": "For every integer `n >= 700` and every nonzero real plane `(a, b, c, t)` with `IsNormal a b c`, `cutCount n a b c t <= F n`.",
+      "lean_theorem": "CheeseCutM.theorem_A_upper_bound_ge_700",
+      "lean_statement_sha256": "0f687d5272f30aa2ee0a1875a8574e6f18a39dadbe3224f34a7eccb359853006",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.theorem_A_upper_bound_ge_700_nonvacuous"
+    },
+    {
+      "claim_id": "C12",
+      "informal_statement": "For every integer `n >= 700` and real `u > 0`, `w > 0` with `u + 2 * w <= 3 * rad n`, either `D n <= B1 n u w + B2 n u w + B3 n u w` or (`Even n` and `inK ((n - 4) / 2) u w`).",
+      "lean_theorem": "CheeseCutM.theorem_A_ge_700",
+      "lean_statement_sha256": "190a4dd0ff2b8b9b72a335d2175e6aa281af84bb0b164f831da011f218f57b81",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.theorem_A_ge_700_nonvacuous"
+    },
+    {
+      "claim_id": "C13",
+      "informal_statement": "For every integer `n` with `3 <= n <= 32`, `maxCutCount n = F n`.",
+      "lean_theorem": "CheeseCutM.maxCutCount_eq_F_3_to_32",
+      "lean_statement_sha256": "2d326f8680bfe9f2ede58c74ae33b16d6f216d32b0e24a5409705ec533ad4c58",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.maxCutCount_eq_F_3_to_32_nonvacuous"
+    },
+    {
+      "claim_id": "C14",
+      "informal_statement": "For every integer `n` with `3 <= n <= 32` and every nonzero real plane `(a, b, c, t)` with `IsNormal a b c`, `cutCount n a b c t <= F n`.",
+      "lean_theorem": "CheeseCutM.cutCount_le_F_3_to_32",
+      "lean_statement_sha256": "3a62106b761b3af57f19c6547f82692b28a41fd66716e79c07fdcab1a4dc62c4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.cutCount_le_F_3_to_32_nonvacuous"
+    },
+    {
+      "claim_id": "C15",
+      "informal_statement": "At `n = 10`, `maxCutCount 10 = 230`.",
+      "lean_theorem": "CheeseCutM.maxCutCount_ten",
+      "lean_statement_sha256": "7f377ece2c5648ff8b1ecb629275bfd9fa794cb11d888e81006eae7e47960f4a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C16",
+      "informal_statement": "At `n = 5` and `n = 6`, `maxCutCount 5 = 57` and `maxCutCount 6 = 82`.",
+      "lean_theorem": "CheeseCutM.maxCutCount_five_and_six",
+      "lean_statement_sha256": "e866fee1ade9f3cd96d026212824582c94a3c03ea75697a6dc1ff1c84af33489",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C17",
+      "informal_statement": "At `n = 1`, `maxCutCount 1 = 1`.",
+      "lean_theorem": "CheeseCutM.maxCutCount_one",
+      "lean_statement_sha256": "0889855fee167b31602e37302b0f059558ea349e42496d7bc027e5eeec90c80d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C18",
+      "informal_statement": "At `n = 1`, `maxCutCount 1 != F 1`.",
+      "lean_theorem": "CheeseCutM.maxCutCount_one_ne_F",
+      "lean_statement_sha256": "1e587da9547b656ca444f5919d97f9a23a58e0a58e79bc650e05358394470a22",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C19",
+      "informal_statement": "At `n = 2`, `maxCutCount 2 = 7`.",
+      "lean_theorem": "CheeseCutM.maxCutCount_two",
+      "lean_statement_sha256": "26f27cd41a1a910be13b29ed56dcd59b238348859dc5639ac2abef48fbaa2bb6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C20",
+      "informal_statement": "At `n = 2`, `maxCutCount 2 != F 2`.",
+      "lean_theorem": "CheeseCutM.maxCutCount_two_ne_F",
+      "lean_statement_sha256": "bbae256f48f804fc450afe1dc391fb56ce8b6a9a0cea178364a84b7012f2bc25",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C21",
+      "informal_statement": "At `n = 2`, the unperturbed central plane `x + y + z = 3` cuts exactly `6` open unit cubes (`cutCount 2 1 1 1 3 = 6`).",
+      "lean_theorem": "CheeseCutM.cutCount_two_unperturbed_central",
+      "lean_statement_sha256": "0ca7d47059b7865de1164792e69be294419d41b2610eebdc3c428a65f35ccac2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C22",
+      "informal_statement": "At `n = 3`, `maxCutCount 3 = 19` and `maxCutCount 3 = F 3`.",
+      "lean_theorem": "CheeseCutM.maxCutCount_three",
+      "lean_statement_sha256": "9da76b5fc24ed3fc512a9f93256ad2f38ea14fecf11e336b758ed243d3d08e89",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C23",
+      "informal_statement": "At `n = 4`, `maxCutCount 4 = 35` and `maxCutCount 4 = F 4`.",
+      "lean_theorem": "CheeseCutM.maxCutCount_four",
+      "lean_statement_sha256": "ebfda84c569ed59d47da27ea80e8ebe33d4b84be2c27c4f806964da01f88a5bd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C24",
+      "informal_statement": "For every integer `n >= 3`, there exists a nonzero real plane `(a, b, c, t)` with `IsNormal a b c` and `cutCount n a b c t = F n`.",
+      "lean_theorem": "CheeseCutM.barany_frankl_lower_bound",
+      "lean_statement_sha256": "6a8ca6b93409c79949dfe4a924e26d03bdd01a337124d253e920f7fdf621b8d2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.barany_frankl_lower_bound_nonvacuous"
+    },
+    {
+      "claim_id": "C25",
+      "informal_statement": "For every integer `n >= 3`, `F n <= maxCutCount n`.",
+      "lean_theorem": "CheeseCutM.F_le_maxCutCount",
+      "lean_statement_sha256": "9228fcc837a234c69bcf307596e74d91f0eeb9572148612723d3513943fbf276",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.F_le_maxCutCount_nonvacuous"
+    },
+    {
+      "claim_id": "C26",
+      "informal_statement": "For every integer `n >= 2` and every nonzero real plane `(a, b, c, t)` with `IsNormal a b c`, `cutCount n a b c t <= Ubound n`.",
+      "lean_theorem": "CheeseCutM.theoremU_bound_all_ge_2",
+      "lean_statement_sha256": "98dbf9bd690019b786d803dc7ee6fe415b167fa5f8a5ee02d4816989abd808ad",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.theoremU_bound_all_ge_2_nonvacuous"
+    },
+    {
+      "claim_id": "C27",
+      "informal_statement": "For every integer `n >= 3`, `D n = Tstar n + (if Even n then 1 else 0)`.",
+      "lean_theorem": "CheeseCutM.D_eq_Tstar",
+      "lean_statement_sha256": "7b4d7fd20ae64c99e5ae6de8ff717665ab6b8f4551c147b852fd6454983d9141",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.D_eq_Tstar_nonvacuous"
+    },
+    {
+      "claim_id": "C28",
+      "informal_statement": "For every integer `n >= 3`, `F n <= 3 * n^2 - 3 * n + 1`.",
+      "lean_theorem": "CheeseCutM.F_le_diag",
+      "lean_statement_sha256": "72703a0676894cb11a696a3451aaf0f9f8fac5710f8507d2112c2fbd303ac456",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.F_le_diag_nonvacuous"
+    },
+    {
+      "claim_id": "C29",
+      "informal_statement": "For every integer `k >= 2`, `F (2 * k) = 9 * k^2 + 2 * k - 5`.",
+      "lean_theorem": "CheeseCutM.F_even",
+      "lean_statement_sha256": "94f62bc641be9ec367e05581dff76cb424ef34c540eeecc462b533a00ab48f83",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.F_even_nonvacuous"
+    },
+    {
+      "claim_id": "C30",
+      "informal_statement": "For every integer `k >= 1`, `F (2 * k + 1) = 9 * k^2 + 11 * k - 1`.",
+      "lean_theorem": "CheeseCutM.F_odd",
+      "lean_statement_sha256": "81992adc21d539baffee9d4b2e3609ad359ac735c97fc4a45fab8a5866db99af",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.F_odd_nonvacuous"
+    },
+    {
+      "claim_id": "C31",
+      "informal_statement": "For every integer `k >= 2`, `D (2 * k) = 3 * k^2 + 6 - 8 * k`.",
+      "lean_theorem": "CheeseCutM.D_even",
+      "lean_statement_sha256": "514f3234348f2485373fa4b940f20c174240a4639dd09713271aa5573710670c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.D_even_nonvacuous"
+    },
+    {
+      "claim_id": "C32",
+      "informal_statement": "For every integer `k >= 1`, `D (2 * k + 1) = 3 * k^2 + 2 - 5 * k`.",
+      "lean_theorem": "CheeseCutM.D_odd",
+      "lean_statement_sha256": "e71d8176ed4913cb9208f2121464082884b960a9e895b45beeebdd05a2450d33",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.D_odd_nonvacuous"
+    },
+    {
+      "claim_id": "C33",
+      "informal_statement": "`mDiagFormula 2 = F 2 + 1`, and for every integer `n >= 3`, `F n = mDiagFormula n + (n - 3)`.",
+      "lean_theorem": "CheeseCutM.F_eq_mDiag_add_sub_three",
+      "lean_statement_sha256": "b622ffa58d383bc32da44c4299e490f6abb822478201546731d661eb78da9c83",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C34",
+      "informal_statement": "For all real `p, q, alpha, beta` with `0 < p <= q` and every `S : Nat`, `Gval p q (alpha + beta) S <= Delta p q alpha + Delta p q beta`.",
+      "lean_theorem": "CheeseCutM.lemma_P_pairing_bound",
+      "lean_statement_sha256": "6de48ea209dc89b201c27facf034f581c9875d626a54aa096facfb8ebef18811",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.lemma_P_pairing_bound_nonvacuous"
+    },
+    {
+      "claim_id": "C35",
+      "informal_statement": "For every integer `c >= 1` and real `u, w, t` with `0 <= u`, `0 <= w`, `(u, w) != (0, 0)`, and `inK c u w`, `D (2 * c + 4) <= missedCount (2 * c + 4) u w t`.",
+      "lean_theorem": "CheeseCutM.lemma_C_coupling",
+      "lean_statement_sha256": "85fa2bf76239466c0bdc79bef6b1fc0f763272b4f0d0d12da60d23f0618f41b6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.lemma_C_coupling_nonvacuous"
+    },
+    {
+      "claim_id": "C36",
+      "informal_statement": "For any real `R1`, any finite set `A` of non-degenerate affine forms containing `sideU`, `sideW`, and `sideTop R1`, any valuation `f : R x R -> Nat` monotone in the positive half-planes of `A` on `inZone R1`, and any nonzero `p` in `inZone R1`, there exists a nonzero arrangement vertex `v` of `A` in `inZone R1` with `f v <= f p`.",
+      "lean_theorem": "CheeseCutM.lemma_H_vertex_principle",
+      "lean_statement_sha256": "bfe75636bf46e1d4c9c0c1e703f3c225c7e1c6cf69aba071438625d6840206c1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.lemma_H_vertex_principle_nonvacuous"
+    },
+    {
+      "claim_id": "C37",
+      "informal_statement": "For every integer `n >= 16` and every arrangement verification configuration `cfg : ArrVerifyCfg` satisfying `ArrVerifyPass n cfg`, every nonzero real plane `(a, b, c, t)` with `IsNormal a b c` cuts at most `F n` open unit cubes (`cutCount n a b c t <= F n`).",
+      "lean_theorem": "CheeseCutM.prop_V_arr_verify_sound",
+      "lean_statement_sha256": "4586f7ad6a43c7fff7cd1e436e7aab29d7a779d27f9642694363f7413b474fc4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.prop_V_arr_verify_sound_nonvacuous"
+    },
+    {
+      "claim_id": "C38",
+      "informal_statement": "For every integer `n >= 3`, every `a, b, c : Nat` with `0 < a + b + c`, and every `mu : Int`, the number of cells in `cells n` satisfying `stdArithPlaneZ a b c mu` is at most `F n`.",
+      "lean_theorem": "CheeseCutM.stdArithPlane_card_le_F_all_n_unconditional",
+      "lean_statement_sha256": "a1bc5546ed7438228f55e2bf7774a227cd26022329737d8b3d8e26908548e5f6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.stdArithPlane_card_le_F_all_n_unconditional_nonvacuous"
+    },
+    {
+      "claim_id": "C39",
+      "informal_statement": "For all `n, a, b, c : Nat` with `0 < a + b + c` and every `m : Int`, `cutSet n a b c (m + (a + b + c) - 1/2) = (cells n).filter (stdArithPlaneZ a b c m)`.",
+      "lean_theorem": "CheeseCutM.cutSet_eq_stdArithPlaneZ_half",
+      "lean_statement_sha256": "fcd68515214a8644f4222d4361c9dac4abde9ffe8b8827e358fc16dba3564a70",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.cutSet_eq_stdArithPlaneZ_half_nonvacuous"
+    },
+    {
+      "claim_id": "C40",
+      "informal_statement": "For all `a, b, c : Nat`, `m : Int`, and `z : Cell`, `stdArithPlaneZ a b c m z` holds if and only if `andresVoxelPlane a b c (m + (a + b + c)) z`.",
+      "lean_theorem": "CheeseCutM.stdArithPlaneZ_iff_andresVoxel",
+      "lean_statement_sha256": "17c620dfc164b676a38b38f8cb6b7413781904c2388a399dd2a745f646ef8bd6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.stdArithPlaneZ_iff_andresVoxel_nonvacuous"
+    },
+    {
+      "claim_id": "C41",
+      "informal_statement": "For every integer `n >= 1`, `maxCutCount2D n = 2 * n - 1`.",
+      "lean_theorem": "CheeseCutM.maxCutCount2D_eq",
+      "lean_statement_sha256": "3da72cbdf1e0d49e9579a3f987702889118ccfc122718547d495dabe3b708d3e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.maxCutCount2D_eq_nonvacuous"
+    },
+    {
+      "claim_id": "C42",
+      "informal_statement": "For every integer `n >= 1`, there exist real `a, b, t` with `IsNormal2D a b` and `cutCount2D n a b t = 2 * n - 1`.",
+      "lean_theorem": "CheeseCutM.cutCount2D_witness",
+      "lean_statement_sha256": "e2541ff2be773dbe4226b386af0c590d92e857727ff2472426e9b5e8e779e15a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CheeseCutM.cutCount2D_witness_nonvacuous"
+    },
+    {
+      "claim_id": "C43",
+      "informal_statement": "At `n = 3`, `maxCutCount4D 3 = 63` (the maximum number of open unit 4-cubes of `[0, 3]^4` cut by a single nonzero real hyperplane in `\\mathbb{R}^4`).",
+      "lean_theorem": "CheeseCutM.maxCutCount4D_three",
+      "lean_statement_sha256": "0372d57f028fdfe038122091b035025a2877450cc7b8829ff77dc0c95753fc48",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "CheeseCutM.B1",
+      "kind": "junk_value_api",
+      "justification": "S=0 supplies a value. In C7 and C12, 2u+w≤6 rad(n)<1 at n≥33, hence x2 is positive and the weights are ordered. Eventually pS≥gamma so L and G vanish. This range has a maximum."
+    },
+    {
+      "declaration": "CheeseCutM.B2",
+      "kind": "junk_value_api",
+      "justification": "S=0 supplies a value. In C7 and C12, 2u+w≤6 rad(n)<1 at n≥33, hence x1 is positive and the weights are ordered. Eventually pS≥gamma so L and G vanish. This range has a maximum."
+    },
+    {
+      "declaration": "CheeseCutM.B3",
+      "kind": "junk_value_api",
+      "justification": "S=0 supplies a value. In C7 and C12, 2u+w≤6 rad(n)<1 at n≥33, hence x1 is positive and the weights are ordered. Eventually pS≥gamma so L and G vanish. This range has a maximum."
+    },
+    {
+      "declaration": "CheeseCutM.D",
+      "kind": "nat_truncating_sub",
+      "justification": "3n²≥3n. For n≥2 the gap before flooring F, multiplied by 4, is 3n²−16n+21=(3n−7)(n−3)≥0 for integral n. At 0,1 F vanishes."
+    },
+    {
+      "declaration": "CheeseCutM.D_even",
+      "kind": "nat_truncating_sub",
+      "justification": "Writing k=2+j gives 3j²+4j+2≥0."
+    },
+    {
+      "declaration": "CheeseCutM.D_odd",
+      "kind": "nat_truncating_sub",
+      "justification": "The difference factors as (3k−2)(k−1)≥0 at k≥1."
+    },
+    {
+      "declaration": "CheeseCutM.F",
+      "kind": "division_operator",
+      "justification": "Natural floor division by 4 on a natural numerator implements the stated floor."
+    },
+    {
+      "declaration": "CheeseCutM.F",
+      "kind": "nat_truncating_sub",
+      "justification": "No clipping for n≥2. At n=1 clipping gives zero instead of signed floor −1. C18 tests inequality with M(1)=1, true either way. At zero no law is claimed."
+    },
+    {
+      "declaration": "CheeseCutM.F_eq_mDiag_add_sub_three",
+      "kind": "nat_truncating_sub",
+      "justification": "The n−3 term appears only under n≥3."
+    },
+    {
+      "declaration": "CheeseCutM.F_even",
+      "kind": "nat_truncating_sub",
+      "justification": "9k²+2k≥40 for k≥2, before subtracting 5."
+    },
+    {
+      "declaration": "CheeseCutM.F_le_diag",
+      "kind": "nat_truncating_sub",
+      "justification": "3n²≥3n for n≥3, before adding one."
+    },
+    {
+      "declaration": "CheeseCutM.F_odd",
+      "kind": "nat_truncating_sub",
+      "justification": "9k²+11k≥20 for k≥1, before subtracting 1."
+    },
+    {
+      "declaration": "CheeseCutM.Gtrunc",
+      "kind": "nat_truncating_sub",
+      "justification": "Inner subtraction is signed. Because L≥0 and T2 is nondecreasing, the outer natural difference cannot underflow."
+    },
+    {
+      "declaration": "CheeseCutM.Gval",
+      "kind": "nat_truncating_sub",
+      "justification": "Inner subtraction is signed. Because L≥0 and T2 is nondecreasing, the outer natural difference cannot underflow."
+    },
+    {
+      "declaration": "CheeseCutM.Ltrunc",
+      "kind": "nat_truncating_sub",
+      "justification": "max with 1 absorbs clipping of cap−Fp and ensures lo−1≥0."
+    },
+    {
+      "declaration": "CheeseCutM.Lval",
+      "kind": "division_operator",
+      "justification": "Only p<q evaluates the quotient, hence q−p>0. The tie uses the strict threshold test."
+    },
+    {
+      "declaration": "CheeseCutM.Lval",
+      "kind": "nat_truncating_sub",
+      "justification": "Static only. Both g−pS and q−p are real. The natural ceiling deliberately discards nonpositive ratios."
+    },
+    {
+      "declaration": "CheeseCutM.T2",
+      "kind": "division_operator",
+      "justification": "Natural floor division by 4 on a natural numerator implements the stated floor."
+    },
+    {
+      "declaration": "CheeseCutM.T2",
+      "kind": "nat_truncating_sub",
+      "justification": "Int.toNat acts on m+1 only for positive m. Other inputs return zero by definition."
+    },
+    {
+      "declaration": "CheeseCutM.Tstar",
+      "kind": "nat_truncating_sub",
+      "justification": "Static only. Both shifts occur after the integer cast, so n=3 retains −1 in the second term."
+    },
+    {
+      "declaration": "CheeseCutM.Ubound",
+      "kind": "division_operator",
+      "justification": "Natural floor division by 4 on a natural numerator implements the stated floor."
+    },
+    {
+      "declaration": "CheeseCutM.Ubound",
+      "kind": "nat_truncating_sub",
+      "justification": "At n≥2 the numerator before subtracting 20 is at least 48."
+    },
+    {
+      "declaration": "CheeseCutM.alpha1",
+      "kind": "nat_truncating_sub",
+      "justification": "n−1 is exact in C35 where n=2c+4≥6. Remaining differences are real."
+    },
+    {
+      "declaration": "CheeseCutM.alpha2",
+      "kind": "nat_truncating_sub",
+      "justification": "n−1 is exact in C35 where n=2c+4≥6. Remaining differences are real."
+    },
+    {
+      "declaration": "CheeseCutM.alpha3",
+      "kind": "nat_truncating_sub",
+      "justification": "n−1 is exact in C35 where n=2c+4≥6. Remaining differences are real."
+    },
+    {
+      "declaration": "CheeseCutM.andresVoxelPlane",
+      "kind": "division_operator",
+      "justification": "Real division by 2 gives exact halves, including for odd coefficient sums or negative offsets."
+    },
+    {
+      "declaration": "CheeseCutM.arrLines",
+      "kind": "division_operator",
+      "justification": "Only the even case uses c. Then n−4 is divisible by 2, and n≥16 in all compared uses."
+    },
+    {
+      "declaration": "CheeseCutM.arrLines",
+      "kind": "nat_truncating_sub",
+      "justification": "n≥16 ensures n−4≥0. The lower index max(1,cap−Fp) is unchanged by clipping."
+    },
+    {
+      "declaration": "CheeseCutM.arrVal",
+      "kind": "division_operator",
+      "justification": "Only the even case uses c. Then n−4 is divisible by 2, and n≥16 in all compared uses."
+    },
+    {
+      "declaration": "CheeseCutM.arrVal",
+      "kind": "nat_truncating_sub",
+      "justification": "n≥16 ensures n−4≥0."
+    },
+    {
+      "declaration": "CheeseCutM.beta1",
+      "kind": "nat_truncating_sub",
+      "justification": "n−1 is exact in C35 where n=2c+4≥6. Remaining differences are real."
+    },
+    {
+      "declaration": "CheeseCutM.beta2",
+      "kind": "nat_truncating_sub",
+      "justification": "n−1 is exact in C35 where n=2c+4≥6. Remaining differences are real."
+    },
+    {
+      "declaration": "CheeseCutM.beta3",
+      "kind": "nat_truncating_sub",
+      "justification": "n−1 is exact in C35 where n=2c+4≥6. Remaining differences are real."
+    },
+    {
+      "declaration": "CheeseCutM.btPair",
+      "kind": "junk_value_api",
+      "justification": "The finite tail may be empty. Its natural sup is then zero and the explicit T2 baseline remains in the max."
+    },
+    {
+      "declaration": "CheeseCutM.cap",
+      "kind": "division_operator",
+      "justification": "Natural floor division by 2 for the half-level before adding one."
+    },
+    {
+      "declaration": "CheeseCutM.cutCount2D_witness",
+      "kind": "nat_truncating_sub",
+      "justification": "n≥1 gives 2n≥2 so 2n−1 is positive."
+    },
+    {
+      "declaration": "CheeseCutM.cutSet_eq_stdArithPlaneZ_half",
+      "kind": "division_operator",
+      "justification": "Real division by 2 gives exact halves, including for odd coefficient sums or negative offsets."
+    },
+    {
+      "declaration": "CheeseCutM.cutSet_eq_stdArithPlaneZ_half",
+      "kind": "nat_truncating_sub",
+      "justification": "Static only. The level subtracts a real half after real casts, preserving negative levels."
+    },
+    {
+      "declaration": "CheeseCutM.gamma1",
+      "kind": "nat_truncating_sub",
+      "justification": "n−1 is exact in C7 and C12 where n≥33. Remaining differences are real."
+    },
+    {
+      "declaration": "CheeseCutM.gamma2",
+      "kind": "nat_truncating_sub",
+      "justification": "n−1 is exact in C7 and C12 where n≥33. Remaining differences are real."
+    },
+    {
+      "declaration": "CheeseCutM.gamma3",
+      "kind": "nat_truncating_sub",
+      "justification": "n−1 is exact in C7 and C12 where n≥33. Remaining differences are real."
+    },
+    {
+      "declaration": "CheeseCutM.hpForm",
+      "kind": "nat_truncating_sub",
+      "justification": "C37 has n≥16. Every retained index, including cap, is at least 1, so both predecessor operations are exact."
+    },
+    {
+      "declaration": "CheeseCutM.inK",
+      "kind": "nat_truncating_sub",
+      "justification": "Static only. The first left side subtracts in ℝ after casting c and may be negative."
+    },
+    {
+      "declaration": "CheeseCutM.lastFull",
+      "kind": "junk_value_api",
+      "justification": "Passing orders the inclusive limits and btPair checks fullness at the lower limit before use. Thus the filtered finite set contains that limit."
+    },
+    {
+      "declaration": "CheeseCutM.mDiagFormula",
+      "kind": "division_operator",
+      "justification": "Natural floor division by 4 on a natural numerator implements the stated floor."
+    },
+    {
+      "declaration": "CheeseCutM.mDiagFormula",
+      "kind": "modulo_operator",
+      "justification": "Natural remainder modulo 2 distinguishes even and odd, with a separate n=1 branch."
+    },
+    {
+      "declaration": "CheeseCutM.mDiagFormula",
+      "kind": "nat_truncating_sub",
+      "justification": "At n≥2, 9n²≥36 covers either correction. One has a separate branch and zero lies outside C33."
+    },
+    {
+      "declaration": "CheeseCutM.maxCutCount",
+      "kind": "junk_value_api",
+      "justification": "The first coordinate unit normal at t=0 realizes zero. Filtering bounds every count by n³. A nonempty bounded subset of ℕ attains its supremum."
+    },
+    {
+      "declaration": "CheeseCutM.maxCutCount2D",
+      "kind": "junk_value_api",
+      "justification": "The first coordinate unit normal at t=0 realizes zero. Filtering bounds every count by n². A nonempty bounded subset of ℕ attains its supremum."
+    },
+    {
+      "declaration": "CheeseCutM.maxCutCount2D_eq",
+      "kind": "nat_truncating_sub",
+      "justification": "n≥1 gives 2n≥2 so 2n−1 is positive."
+    },
+    {
+      "declaration": "CheeseCutM.maxCutCount4D",
+      "kind": "junk_value_api",
+      "justification": "The first coordinate unit normal at t=0 realizes zero. Filtering bounds every count by n⁴ (81 here). A nonempty bounded subset of ℕ attains its supremum."
+    },
+    {
+      "declaration": "CheeseCutM.rad",
+      "kind": "division_operator",
+      "justification": "27(n+6)≥162 in ℝ for natural n."
+    },
+    {
+      "declaration": "CheeseCutM.rad",
+      "kind": "junk_value_api",
+      "justification": "The numerator 8 and denominator 27(n+6) are positive, so the square root is strictly positive."
+    },
+    {
+      "declaration": "CheeseCutM.theorem_A_ge_33",
+      "kind": "division_operator",
+      "justification": "Only the even case uses c. Then n−4 is divisible by 2, and n≥16 in all compared uses."
+    },
+    {
+      "declaration": "CheeseCutM.theorem_A_ge_33",
+      "kind": "nat_truncating_sub",
+      "justification": "n≥33 ensures n−4≥0."
+    },
+    {
+      "declaration": "CheeseCutM.theorem_A_ge_700",
+      "kind": "division_operator",
+      "justification": "Only the even case uses c. Then n−4 is divisible by 2, and n≥16 in all compared uses."
+    },
+    {
+      "declaration": "CheeseCutM.theorem_A_ge_700",
+      "kind": "nat_truncating_sub",
+      "justification": "n≥700 ensures n−4≥0."
+    },
+    {
+      "declaration": "CheeseCutM.triNat",
+      "kind": "division_operator",
+      "justification": "C34 requires 0<p≤q. In C35 the second K inequality yields 8u+19w<1 so 2u+w<1 and all weights are positive. Nonpositive thresholds deliberately give empty ranges."
+    },
+    {
+      "declaration": "CheeseCutM.x1",
+      "kind": "division_operator",
+      "justification": "Real normalization by constant 3 preserves fractional coordinates."
+    },
+    {
+      "declaration": "CheeseCutM.x2",
+      "kind": "division_operator",
+      "justification": "Real normalization by constant 3 preserves fractional coordinates."
+    },
+    {
+      "declaration": "CheeseCutM.x3",
+      "kind": "division_operator",
+      "justification": "Real normalization by constant 3 preserves fractional coordinates."
+    }
+  ]
+}

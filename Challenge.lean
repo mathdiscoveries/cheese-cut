@@ -21,11 +21,14 @@ number `m(n)` of open unit cubes `(i, i + 1) × (j, j + 1) × (k, k + 1)` inside
 proving `m(n) = F(n) = ⌊(9n² + 4n - 17)/4⌋` and `m(n) < F(n) + 2` for EVERY
 `n ≥ 3` with zero external certificates.
 
-This module states 43 unconditional theorems over `ℝ` covering all 8 main results,
-both core structural lemmas (`lemma_P_pairing_bound`, `lemma_C_coupling`), the
-vertex-arrangement principle (`lemma_H_vertex_principle`, `prop_V_arr_verify_sound`),
-boundary cases (`n = 1, 2, 3, 4, 5, 6, 10`), parity identities, the Reveillès–Andres
-standard arithmetic plane bound for all `n ≥ 3`, and the 2D law `m₂(n) = 2n - 1`.
+This module states 43 unconditional compared declarations over `ℝ`, comprising
+the core headline results (exact law `m(n) = F(n)` for `n ≥ 3`, `+2` refutation,
+`3 ≤ n ≤ 32` closure, `n ≥ 33` analytic upper bound, lower-bound construction,
+universal upper bound, 4D optimum `maxCutCount4D 3 = 63`, digital-plane bound,
+and 2D law `m₂(n) = 2n - 1`) together with supporting structural lemmas
+(`lemma_P_pairing_bound`, `lemma_C_coupling`, `lemma_H_vertex_principle`,
+`prop_V_arr_verify_sound`), boundary instances (`n = 1, 2, 3, 4, 5, 6, 10`),
+parity identities, equivalent formulations, and retained `n ≥ 700` statements.
 -/
 
 @[expose] public section
@@ -316,6 +319,59 @@ def andresVoxelPlane (a b c : ℝ) (B : ℝ) (z : Cell) : Prop :=
   a * ((z.1 : ℝ) + 1 / 2) + b * ((z.2.1 : ℝ) + 1 / 2) + c * ((z.2.2 : ℝ) + 1 / 2) <
     B + (a + b + c) / 2
 
+/-! ### 4D grid and hyperplane definitions -/
+
+/-- A point in `ℝ⁴`. -/
+abbrev Pt4D := Fin 4 → ℝ
+
+/-- A 4D grid cell indexed by its lower corner `z : Fin 4 → ℕ`. -/
+abbrev Cell4D := Fin 4 → ℕ
+
+/-- Explicit constructor for a 4-vector `Fin 4 → α`. -/
+def vec4 {α : Type*} (a b c d : α) : Fin 4 → α
+  | ⟨0, _⟩ => a
+  | ⟨1, _⟩ => b
+  | ⟨2, _⟩ => c
+  | ⟨3, _⟩ => d
+
+/-- The hyperplane `∑ᵢ vᵢ pᵢ = t` in `ℝ⁴`. -/
+def hyperplane4D (v : Pt4D) (t : ℝ) : Set Pt4D :=
+  {p | (∑ i : Fin 4, v i * p i) = t}
+
+/-- The open unit 4-cube `∏ᵢ (zᵢ, zᵢ + 1)` in `ℝ⁴`. -/
+def OpenCube4D (z : Cell4D) : Set Pt4D :=
+  {p | ∀ i : Fin 4, (z i : ℝ) < p i ∧ p i < (z i : ℝ) + 1}
+
+/-- The hyperplane `v · x = t` cuts (meets the interior of) `OpenCube4D z`. -/
+def Meets4D (v : Pt4D) (t : ℝ) (z : Cell4D) : Prop :=
+  (hyperplane4D v t ∩ OpenCube4D z).Nonempty
+
+/-- `v` is a nonzero normal vector in `ℝ⁴`. -/
+def IsNormal4D (v : Pt4D) : Prop := v ≠ 0
+
+/-- Embedding of `ℕ × ℕ × ℕ × ℕ` onto `Fin 4 → ℕ`. -/
+def tupleToCell4D : (ℕ × ℕ × ℕ × ℕ) ↪ Cell4D where
+  toFun q := vec4 q.1 q.2.1 q.2.2.1 q.2.2.2
+  inj' _ _ heq :=
+    Prod.ext (congrFun heq 0)
+      (Prod.ext (congrFun heq 1) (Prod.ext (congrFun heq 2) (congrFun heq 3)))
+
+/-- The `n⁴` open unit 4-cube indices `{0, …, n - 1}⁴` as `Fin 4 → ℕ`. -/
+def cells4D (n : ℕ) : Finset Cell4D :=
+  (range n ×ˢ range n ×ˢ range n ×ˢ range n).map tupleToCell4D
+
+open Classical in
+/-- Finite set of open unit 4-cubes of `[0, n]⁴` cut by `v · x = t`. -/
+def cutSet4D (n : ℕ) (v : Pt4D) (t : ℝ) : Finset Cell4D :=
+  (cells4D n).filter (Meets4D v t)
+
+/-- Number of open unit 4-cubes of `[0, n]⁴` cut by `v · x = t`. -/
+def cutCount4D (n : ℕ) (v : Pt4D) (t : ℝ) : ℕ := (cutSet4D n v t).card
+
+/-- `N⁴(n)`: maximum number of open unit 4-cubes of `[0, n]⁴` cut by one hyperplane in `ℝ⁴`. -/
+def maxCutCount4D (n : ℕ) : ℕ :=
+  sSup {k | ∃ (v : Pt4D) (t : ℝ), IsNormal4D v ∧ cutCount4D n v t = k}
+
 /-! ### Compared Theorems (43 total) -/
 
 -- 1. Unconditional all-n ≥ 3 headline theorems (zero external certificates)
@@ -457,6 +513,10 @@ theorem maxCutCount2D_eq (n : ℕ) (hn : 1 ≤ n) : maxCutCount2D n = 2 * n - 1 
 
 theorem cutCount2D_witness (n : ℕ) (hn : 1 ≤ n) :
     ∃ a b t : ℝ, IsNormal2D a b ∧ cutCount2D n a b t = 2 * n - 1 := by sorry
+
+-- 7. Four-dimensional exact optimum at n = 3
+
+theorem maxCutCount4D_three : maxCutCount4D 3 = 63 := by sorry
 
 end
 

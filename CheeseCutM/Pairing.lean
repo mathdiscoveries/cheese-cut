@@ -7,7 +7,14 @@ module
 
 public import CheeseCutM.Phase4
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # Pairing Lemma (Lemma P), Corollary P1, and Coupling Lemma (Lemma C)

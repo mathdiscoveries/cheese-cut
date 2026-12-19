@@ -7,7 +7,7 @@ module
 
 public import CheeseCutM.TheoremA
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Common
 
 /-!
 # Headline Results: Bárány–Frankl (2021) Cheese-Cutting Theorem M

@@ -10,9 +10,9 @@ public import CheeseCutM.MaxLean
 /-!
 # Pure-Kernel Axiom Verification Audit for `CheeseCutM.MaxLean`
 
-Prints the Lean 4 kernel axioms used by every single public `theorem` and `lemma` in
-the transitive import closure of `CheeseCutM.MaxLean` (200/200 = 100% coverage across
-all 16 proof modules over `CheeseCutM.Spec`). A clean audit must show ONLY
+Prints the Lean 4 kernel axioms for the 202 explicitly listed public `theorem` and
+`lemma` declarations in the transitive import closure of `CheeseCutM.MaxLean` across
+the 16 proof modules over `CheeseCutM.Spec`. A clean audit must show ONLY
 Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`,
 `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 -/
@@ -146,7 +146,7 @@ Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `
 #print axioms CheeseCutM.barany_frankl_plus_two_refuted_ge_700
 #print axioms CheeseCutM.theoremM_all_n
 
--- Small-n closure, 2D law, arithmetic planes, and 4D n=3 surprise (SmallNAndDim.lean — 49 public declarations)
+-- Small-n closure, 2D law, arithmetic planes, and 4D n=3 exact optimum (SmallNAndDim.lean — 51 public declarations)
 #print axioms CheeseCutM.cutCount_one_witness
 #print axioms CheeseCutM.maxCutCount_one
 #print axioms CheeseCutM.maxCutCount_one_ne_F
@@ -184,6 +184,8 @@ Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `
 #print axioms CheeseCutM.cutCount4D_diag_three_max
 #print axioms CheeseCutM.cutCount4D_bf_three_max
 #print axioms CheeseCutM.cutCount4D_tilted_surprise_three
+#print axioms CheeseCutM.cutCount4D_three_le_sixtythree
+#print axioms CheeseCutM.maxCutCount4D_three
 #print axioms CheeseCutM.perturb_strict_ordered_ne
 #print axioms CheeseCutM.reduction_R_general
 #print axioms CheeseCutM.checkCertN_sound

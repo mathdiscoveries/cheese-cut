@@ -7,7 +7,13 @@ module
 
 public import CheeseCutM.Pairing
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # Half-Plane Form, Lemma H (Vertex Principle), and Proposition V (`arr_verify` Soundness)

@@ -8,7 +8,15 @@ module
 public import Mathlib.Analysis.Real.Sqrt
 public import CheeseCutM.Defs
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # Foundation: Diagonal Lines, Lemma T, Theorem U, Corollary U2, and Reduction R

@@ -43,7 +43,8 @@
     "CheeseCutM.cutSet_eq_stdArithPlaneZ_half",
     "CheeseCutM.stdArithPlaneZ_iff_andresVoxel",
     "CheeseCutM.maxCutCount2D_eq",
-    "CheeseCutM.cutCount2D_witness"
+    "CheeseCutM.cutCount2D_witness",
+    "CheeseCutM.maxCutCount4D_three"
   ],
   "definition_names": [],
   "permitted_axioms": [
