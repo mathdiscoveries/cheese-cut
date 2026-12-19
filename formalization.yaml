@@ -1,368 +1,276 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Maximum Unit Cubes Cut by a Plane in [0, n]^3 (Cheese-Cutting Theorem M)"
-  description: >-
-    Proves unconditionally over R that the maximum number m(n) of open unit cubes
-    of [0, n]^3 met by one nonzero real plane equals F(n) = floor((9n^2 + 4n - 17)/4)
-    for every integer n >= 3 (with m(1) = 1 and m(2) = 7), settling Barany and
-    Frankl's (2021) open case m(10) = 230 and refuting their Section 5 "+2"
-    remark (m(n) < F(n) + 2) for all n >= 3. The pure-kernel Lean 4.35 + Mathlib
-    proof joins exact Farkas-BSP trees (3 <= n <= 32) directly to a uniform
-    real-analytic bound (n >= 33) with zero external certificates, and also proves
-    the tilted-plane lower bound (n >= 3), the universal bound
-    U(n) = floor((9n^2 + 6n - 20)/4) (n >= 2), vertex-arrangement soundness
-    (n >= 16), the Reveillès-Andres arithmetic plane bound (n >= 3), the 2D
-    law m_2(n) = 2n - 1, and the 4D exact optimum m_4(3) = 63. Unrefereed
-    AI-assisted formalization; companion preprint and verification archive:
-    https://mathdiscoveries.org/results/cheese-cut
+  name: Maximum Unit Cubes Cut by a Plane in [0, n]^3 (Cheese-Cutting Theorem M)
+  description: Unconditional pure-kernel Lean 4 + Mathlib formalization over R of the exact maximum
+    number m(n) of open unit cubes of the n x n x n cube [0, n]^3 met by a single plane, proving m(n)
+    = floor((9n^2 + 4n - 17)/4) and refuting Barany and Frankl's Section 5 "+2" remark for every n
+    >= 3 with zero external certificates (settling the open case m(10) = 230 from Barany and Frankl,
+    2021), plus the universal upper bound m(n) <= floor((9n^2 + 6n - 20)/4) for all n >= 2, the Reveilles-Andres
+    standard arithmetic plane bound for all n >= 3, the 2D exact law m_2(n) = 2n - 1, and the 4D exact
+    optimum N^4(3) = 63. https://mathdiscoveries.org/results/cheese-cut
   authors:
-    - "Tyler B. Hughes"
-  license: "Apache-2.0"
+  - Tyler B. Hughes
+  license: Apache-2.0
   responsible_maintainers:
-    - "Tyler B. Hughes"
-
+  - Tyler B. Hughes
 classification:
-  arxiv: ["math.CO", "math.MG"]
-  msc2020: ["52C07", "52C35", "11H06"]
-
+  arxiv:
+  - math.CO
+  - math.MG
+  msc2020:
+  - 52C07
+  - 52C35
 sources:
-  - title: "The Most Unit Cubes a Plane Can Cut: Exact Three-Dimensional Law"
-    authors:
-      - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/cheese-cut"
-    type: paper
-    location: "https://mathdiscoveries.org/results/cheese-cut"
-    relationship: formalizes
-    author_endorsement: participated
-    note: >-
-      Companion preprint (version 6). Covers all 8 of 8 main 3D results (100%),
-      all 8 of 8 abstract claims (100%), and all 11 of 11 numbered proved results
-      (including the 4D exact optimum m_4(3) = 63) unconditionally in pure-kernel
-      Lean 4 (43 compared declarations in this repository; 202 audited declarations
-      across 16 proof/certificate modules plus Spec.lean and root in
-      CheeseCutM/Verify.lean and the companion verification archive), with zero
-      external certificates. Generated and checked by AI systems built and directed
-      by Tyler B. Hughes. No human mathematician has yet refereed the proof.
-  - title: "How (not) to cut your cheese"
-    authors:
-      - "Imre Barany"
-      - "Peter Frankl"
-    id: "https://doi.org/10.1080/00029890.2021.1901463"
-    type: paper
-    location: "American Mathematical Monthly 128 (2021), 543-552"
-    relationship: formalizes
-    note: >-
-      Poses the problem, constructs the tilted-plane lower bound
-      F(n) = floor((9n^2 + 4n - 17)/4) for even n >= 4 (odd n >= 5 left to the
-      reader; used as the explicit witness in Defs.lean to prove the existential
-      compared theorem CheeseCutM.barany_frankl_lower_bound for all n >= 3),
-      states the open interval 230 <= m(10) <= 246 (settled unconditionally by
-      CheeseCutM.maxCutCount_ten), and remarks in Section 5 that F(n) can be
-      improved by 2 for large n (refuted for all n >= 3 by
-      CheeseCutM.barany_frankl_plus_two_refuted_all_n_unconditional).
-  - title: "Cells in the box and a hyperplane"
-    authors:
-      - "Imre Barany"
-      - "Peter Frankl"
-    id: "https://doi.org/10.4171/JEMS/1252"
-    type: paper
-    location: "Journal of the European Mathematical Society 25 (2023), 2863-2877"
-    relationship: background
-    note: "Asymptotic d-dimensional hyperplane cell-cutting theorem."
-  - title: "Discrete linear objects in dimension n: the standard model"
-    authors:
-      - "Eric Andres"
-    id: "https://doi.org/10.1016/S1524-0703(03)00004-3"
-    type: paper
-    location: "Graphical Models 65 (2003), 92-111"
-    relationship: background
-    note: "Standard arithmetic plane model formalized unconditionally for all n >= 3 in CheeseCutM."
-  - title: "On the volume of hyperplane sections of a d-cube"
-    authors:
-      - "I. Aliev"
-    id: "https://doi.org/10.1007/s10474-020-01057-y"
-    type: paper
-    location: "Acta Math. Hungar. 163 (2021), no. 2, 547-551"
-    relationship: background
-    note: "Full text read (arXiv:2004.00873v2). Proves Barany-Frankl's normalized section-volume conjecture, cited as background in Section 6 of the companion paper."
-  - title: "Piercing the chessboard"
-    authors:
-      - "G. Ambrus"
-      - "I. Barany"
-      - "P. Frankl"
-      - "D. Varga"
-    id: "https://doi.org/10.1137/21M146048X"
-    type: paper
-    location: "SIAM J. Discrete Math. 37 (2023), no. 3, 1457-1471"
-    relationship: background
-    note: "Full text read (arXiv:2111.09702v3). Follow-up on the distinct 2D chessboard-piercing question cited as background in Section 6 of the companion paper."
-  - title: "Cells in the box and a hyperplane"
-    authors:
-      - "I. Barany"
-      - "P. Frankl"
-    id: "https://doi.org/10.4171/OWR/2020/30"
-    type: paper
-    location: "Discrete Geometry, Oberwolfach Rep. 17 (2020), no. 2, Report No. 30/2020, 1477-1480"
-    relationship: background
-    note: "Full text read (EMS Open Access PDF). Oberwolfach report summarizing Barany and Frankl (2021/2023), cited as background in Section 6 of the companion paper."
-  - title: "Convexity properties of sections of 1-symmetric bodies and Rademacher sums"
-    authors:
-      - "J. Kalarickal"
-      - "D. Rotunno"
-      - "S. Singh"
-      - "T. Tkocz"
-    id: "https://arxiv.org/abs/2312.13922"
-    type: paper
-    location: "Proc. Amer. Math. Soc. Ser. B 12 (2025), 187-196; arXiv:2312.13922"
-    relationship: background
-    note: "Full text of arXiv v3 read. Background reference on sections of 1-symmetric bodies restating the 2021 3D bounds on m(n), cited in Section 6 of the companion paper."
-  - title: "Slices, slabs, and sections of the unit hypercube"
-    authors:
-      - "J.-L. Marichal"
-      - "M. J. Mossinghoff"
-    id: "https://arxiv.org/abs/math/0607715"
-    type: paper
-    location: "Online J. Anal. Comb. 3 (2008), Art. 1, 11 pp.; arXiv:math/0607715"
-    relationship: background
-    note: "Full text read. Eulerian-number formulas for hypercube diagonal slabs cited as background in Section 6 of the companion paper."
-  - title: "Extremal sections and projections of certain convex bodies: a survey"
-    authors:
-      - "P. Nayar"
-      - "T. Tkocz"
-    id: "https://doi.org/10.1515/9783110775389-008"
-    type: paper
-    location: "Harmonic Analysis and Convexity, Adv. Anal. Geom. 9, De Gruyter, Berlin, 2023, pp. 343-390"
-    relationship: background
-    note: "Full text read (arXiv:2210.00885). Survey of cube-section problems cited as background in Section 6 of the companion paper."
-
+- title: How (not) to cut your cheese
+  authors:
+  - Imre Barany
+  - Peter Frankl
+  id: https://doi.org/10.1080/00029890.2021.1901463
+  type: paper
+  location: American Mathematical Monthly 128 (2021), 543-552
+  relationship: background
+  note: Poses the problem, constructs the tilted-plane lower bound F(n) = floor((9n^2 + 4n - 17)/4)
+    for even n >= 4 (odd n >= 5 left to the reader; used as the explicit witness in Defs.lean to
+    prove the existential compared theorem CheeseCutM.barany_frankl_lower_bound for all n >= 3),
+    states the open interval 230 <= m(10) <= 246, and remarks in Section 5 that m(n) >= F(n) + 2
+    for large n.
+- title: 'The most unit cubes a plane can cut: exact law for all n >= 3'
+  id: https://mathdiscoveries.org/results/cheese-cut
+  type: paper
+  location: https://mathdiscoveries.org/results/cheese-cut
+  relationship: formalizes
+  note: Original unconditional upper-bound and exact-maximum theorems for all n >= 3 (including m(10)
+    = 230, refutation of Barany and Frankl's Section 5 "+2" remark for all n >= 3, universal upper
+    bound for all n >= 2, and Reveilles-Andres digital plane bound) discovered and formalized by AI
+    systems; accompanying unrefereed manuscript at mathdiscoveries.org.
+- title: Cells in the box and a hyperplane
+  authors:
+  - Imre Barany
+  - Peter Frankl
+  id: https://doi.org/10.4171/JEMS/1252
+  type: paper
+  location: Journal of the European Mathematical Society 25 (2023), 2863-2877
+  relationship: background
+  note: Asymptotic d-dimensional hyperplane cell-cutting theorem.
+- title: 'Discrete linear objects in dimension n: the standard model'
+  authors:
+  - Eric Andres
+  id: https://doi.org/10.1016/S1524-0703(03)00004-3
+  type: paper
+  location: Graphical Models 65 (2003), 92-111
+  relationship: background
+  note: Standard arithmetic plane model related in CheeseCutM/SmallNAndDim.lean.
+- title: "On the volume of hyperplane sections of a d-cube"
+  authors:
+  - "I. Aliev"
+  id: "https://doi.org/10.1007/s10474-020-01057-y"
+  type: paper
+  location: "Acta Math. Hungar. 163 (2021), no. 2, 547-551"
+  relationship: background
+  note: "Full text read (arXiv v2 PDF). Proves Barany-Frankl's normalized section-volume conjecture, cited as background in Section 6 of the companion paper."
+- title: "Piercing the chessboard"
+  authors:
+  - "G. Ambrus"
+  - "I. Barany"
+  - "P. Frankl"
+  - "D. Varga"
+  id: "https://doi.org/10.1137/21M146048X"
+  type: paper
+  location: "SIAM J. Discrete Math. 37 (2023), no. 3, 1457-1471"
+  relationship: background
+  note: "Full text read (arXiv v3 PDF). Follow-up on the distinct 2D chessboard-piercing question cited as background in Section 6 of the companion paper."
+- title: "Cells in the box and a hyperplane"
+  authors:
+  - "I. Barany"
+  - "P. Frankl"
+  id: "https://doi.org/10.4171/OWR/2020/30"
+  type: paper
+  location: "Discrete Geometry, Oberwolfach Rep. 17 (2020), no. 2, Report No. 30/2020, 1477-1480"
+  relationship: background
+  note: "Full text read (EMS Open Access PDF). Oberwolfach report summarizing Barany and Frankl (2021/2023), cited as background in Section 6 of the companion paper."
+- title: "Convexity properties of sections of 1-symmetric bodies and Rademacher sums"
+  authors:
+  - "J. Kalarickal"
+  - "D. Rotunno"
+  - "S. Singh"
+  - "T. Tkocz"
+  id: "https://arxiv.org/abs/2312.13922"
+  type: paper
+  location: "Proc. Amer. Math. Soc. Ser. B 12 (2025), 187-196; arXiv:2312.13922"
+  relationship: background
+  note: "Full text of arXiv v3 read. Background reference on sections of 1-symmetric bodies restating the 2021 3D bounds on m(n), cited in Section 6 of the companion paper."
+- title: "Slices, slabs, and sections of the unit hypercube"
+  authors:
+  - "J.-L. Marichal"
+  - "M. J. Mossinghoff"
+  id: "https://arxiv.org/abs/math/0607715"
+  type: paper
+  location: "Online J. Anal. Comb. 3 (2008), Art. 1, 11 pp.; arXiv:math/0607715"
+  relationship: background
+  note: "Full text read. Eulerian-number formulas for hypercube diagonal slabs cited as background in Section 6 of the companion paper."
+- title: "Extremal sections and projections of certain convex bodies: a survey"
+  authors:
+  - "P. Nayar"
+  - "T. Tkocz"
+  id: "https://doi.org/10.1515/9783110775389-008"
+  type: paper
+  location: "Harmonic Analysis and Convexity, Adv. Anal. Geom. 9, De Gruyter, Berlin, 2023, pp. 343-390"
+  relationship: background
+  note: "Full text read (arXiv preprint). Survey of cube-section problems cited as background in Section 6 of the companion paper."
+- title: "Géométrie discrète, calcul en nombres entiers et algorithmique"
+  authors:
+  - "J.-P. Reveillès"
+  type: other
+  location: "PhD thesis, Université Louis Pasteur, Strasbourg (1991)"
+  relationship: background
+  note: "Cited via secondary digital-geometry summaries (including Andres 2003); primary thesis not directly read. Background digital-geometry terminology (standard arithmetic plane) related in CheeseCutM/SmallNAndDim.lean (not formalized here)."
+- title: "46th Annual AHSME (1995), Problem 30"
+  authors:
+  - "American High School Mathematics Examination (MAA)"
+  id: "https://wiki.randommath.com/ahsme/1995/problem-30"
+  type: other
+  location: "Mathematical Association of America, 1995"
+  relationship: background
+  note: "Fixed diagonal bisecting-plane calculation showing x + y + z = 9/2 cuts 19 open unit cubes in [0, 3]^3 (formalized by CheeseCutM.cutCount_three_ahsme_bisector), distinct from the unrestricted maximum over all nonzero planes m(3) = 19 (CheeseCutM.maxCutCount_three). Problem statement and answer verified from secondary web transcription; official MAA print booklet not directly inspected."
 related_formalizations: []
-
 status:
-  scope: >-
-    All 42 compared theorems in comparator.json (and all 17 CheeseCutM modules —
-    Spec.lean plus 16 proof modules — in
-    this repository) compile cleanly under leanprover/lean4:v4.35.0 with Mathlib,
-    zero sorry, zero native_decide, zero external certificates, and only standard
-    axioms [propext, Classical.choice, Quot.sound]; all 200 public declarations
-    are axiom-audited via CheeseCutM/Verify.lean (and VerifyDraft6.lean in the
-    downloadable verification archive at mathdiscoveries.org). sorry_count does
-    not count the sorry bodies of the statements in Challenge.lean, which
-    Solution.lean proves. Covers all 8 of 8 main results unconditionally for every
-    n >= 3; a secondary 4D n = 3 optimality remark (Proposition 11) in Section 6
-    of the companion preprint remains a written proof (its 63-cube witness is
-    proved in CheeseCutM.SmallNAndDim).
+  scope: 'Unconditionally proved in pure-kernel Lean 4 over R with standard axioms only (zero sorry,
+    zero native_decide, zero external certificates): m(n) = F(n) = floor((9n^2 + 4n - 17)/4) and m(n)
+    < F(n) + 2 for every n >= 3 (including m(10) = 230); the analytic upper bound for all n >= 33
+    and exact Farkas-BSP closure for 3 <= n <= 32; the universal upper bound cutCount <= floor((9n^2
+    + 6n - 20)/4) for all n >= 2; the lower-bound construction cutCount = F(n) for all n >= 3; core
+    structural lemmas (pairing, coupling, vertex-arrangement soundness); the Reveilles-Andres standard
+    arithmetic plane bound for all n >= 3; the 2D law m_2(n) = 2n - 1 for all n >= 1; and the 4D
+    exact optimum N^4(3) = 63.'
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Quot.sound", "Classical.choice"]
-
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
 automation:
   methods:
-    - method: agent
-      models: []
-      framework: "AI system pipeline built and directed by Tyler B. Hughes"
-      tool_setup: >-
-        Autonomous builder, adversarial falsifier, and cross-family statement-fidelity
-        auditor agents discovered the proof architecture, wrote the Lean 4.35 +
-        Mathlib formalization (lowering the analytic bound from n >= 700 to n >= 33
-        to eliminate all external certificates), and audited axioms and statements.
-      cost:
-        wall_time: "not tracked"
-        spend_usd: "not tracked"
-        hardware: "local machine"
-      prompting_notes: "Statement-first pure-kernel formalization."
-  spend_usd: "not tracked"
-  notes: >-
-    All proof discovery, Lean 4 formalization, and internal adversarial
-    verification were performed by AI systems built and directed by
-    Tyler B. Hughes. No human mathematician has yet refereed the proof.
-
+  - method: agent
+    models: []
+    framework: AI systems pipeline
+    tool_setup: 'Human maintainer (Tyler B. Hughes) handled problem selection, workflow operation,
+      and release curation; autonomous AI systems discovered the proof strategy, wrote the Lean 4 +
+      Mathlib formalization, and performed automated statement-fidelity checks, while specific AI
+      model versions for original proof discovery and raw prompt transcripts are unrecorded in this
+      repository; mechanical checking was performed by the Lean 4 kernel, lake build,
+      CheeseCutM/Verify.lean, CheeseCutM/Sanity.lean, and lake comparator.'
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: local machine
+    prompting_notes: Goal-directed mathematical discovery, Lean 4 formalization, and automated
+      statement-fidelity verification.
+  spend_usd: not tracked
+  notes: Human maintainer directed problem selection, workflow operation, and release curation; AI
+    systems performed proof discovery, Lean 4 formalization, and automated statement-fidelity
+    verification (specific AI model identities/versions for proof discovery and raw prompt
+    transcripts are unrecorded in this repository); mechanical verification used the Lean 4 kernel,
+    lake build, CheeseCutM/Verify.lean, and lake comparator. No human mathematician has yet refereed
+    the proof.
 fidelity:
-  divergences: ""
-
+  divergences: 'None: all 43 compared declarations in Challenge.lean (comprising core headline theorems
+    for every n >= 3 and 4D N^4(3) = 63 alongside supporting structural lemmas, boundary instances,
+    parity identities, equivalent formulations, digital-plane equivalences, the 2D law, and retained
+    n >= 700 statements) are proved unconditionally in pure-kernel Lean 4 with zero external certificates.'
 review:
-  status: agent-reviewed
-  reviewers:
-    - "Cross-family AI statement-fidelity auditor (OpenAI auditing Google formalizer)"
-  notes: >-
-    All 10 Lean-credited preprint statements and ledger rows passed blind
-    cross-family statement-fidelity auditing (OpenAI Codex gpt-6.2-astra vs.
-    Google Gemini formalizer, 2 rounds, 0 defects remaining) and pure-kernel
-    axiom verification across all 42 compared theorems plus 200/200 public
-    declarations in CheeseCutM/Verify.lean. No human mathematician has yet
-    refereed the proof.
+  status: unchecked
+  reviewers: []
+  notes: Internally audited by AI systems (blind back-translation, fidelity audit, Sanity.lean hypothesis-satisfiability
+    and definition calibration tests, and standard-axiom verification via CheeseCutM/Verify.lean).
+    No human mathematician has yet refereed the proof.
 
 alignment:
   namespace: "CheeseCutM"
-  statements:
-    - source: "Theorem 1: Exact law m(n) = F(n) for all n >= 3 (unconditional)"
-      lean: "CheeseCutM.theoremM_all_n_unconditional"
-      module: "Solution"
-      status: proved
-    - source: "Corollary 2: Refutation of Barany-Frankl +2 remark for all n >= 3"
-      lean: "CheeseCutM.barany_frankl_plus_two_refuted_all_n_unconditional"
-      module: "Solution"
-      status: proved
-    - source: "Unconditional upper bound cutCount <= F(n) for all n >= 3 (IsNormal)"
-      lean: "CheeseCutM.cutCount_le_F_all_n_isNormal"
-      module: "Solution"
-      status: proved
-    - source: "Unconditional upper bound cutCount <= F(n) for all n >= 3 (explicit nonzero)"
-      lean: "CheeseCutM.cutCount_le_F_all_n_unconditional"
-      module: "Solution"
-      status: proved
-    - source: "Full unconditional Theorem M (upper bound and witness) for all n >= 3"
-      lean: "CheeseCutM.theoremM_all_n_full_unconditional"
-      module: "Solution"
-      status: proved
-    - source: "Theorem 5: Unconditional analytic upper bound for all n >= 33"
-      lean: "CheeseCutM.theorem_A_upper_bound_ge_33"
-      module: "Solution"
-      status: proved
-    - source: "Cone theorem A for all n >= 33"
-      lean: "CheeseCutM.theorem_A_ge_33"
-      module: "Solution"
-      status: proved
-    - source: "Exact formula for n >= 700 (retained)"
-      lean: "CheeseCutM.maxCutCount_eq_F_ge_700"
-      module: "Solution"
-      status: proved
-    - source: "Refutation of +2 remark for n >= 700 (retained)"
-      lean: "CheeseCutM.barany_frankl_plus_two_refuted_ge_700"
-      module: "Solution"
-      status: proved
-    - source: "Full Theorem M for n >= 700 (retained)"
-      lean: "CheeseCutM.theoremM_ge_700"
-      module: "Solution"
-      status: proved
-    - source: "Analytic upper bound for n >= 700 (retained)"
-      lean: "CheeseCutM.theorem_A_upper_bound_ge_700"
-      module: "Solution"
-      status: proved
-    - source: "Cone theorem A for n >= 700 (retained)"
-      lean: "CheeseCutM.theorem_A_ge_700"
-      module: "Solution"
-      status: proved
-    - source: "Theorem 3: Exact formula for 3 <= n <= 32"
-      lean: "CheeseCutM.maxCutCount_eq_F_3_to_32"
-      module: "Solution"
-      status: proved
-    - source: "Upper bound for 3 <= n <= 32 via Farkas-BSP trees"
-      lean: "CheeseCutM.cutCount_le_F_3_to_32"
-      module: "Solution"
-      status: proved
-    - source: "Corollary 4: Open case m(10) = 230"
-      lean: "CheeseCutM.maxCutCount_ten"
-      module: "Solution"
-      status: proved
-    - source: "Exact values m(5) = 57 and m(6) = 82"
-      lean: "CheeseCutM.maxCutCount_five_and_six"
-      module: "Solution"
-      status: proved
-    - source: "Boundary value m(1) = 1"
-      lean: "CheeseCutM.maxCutCount_one"
-      module: "Solution"
-      status: proved
-    - source: "Boundary exception m(1) != F(1)"
-      lean: "CheeseCutM.maxCutCount_one_ne_F"
-      module: "Solution"
-      status: proved
-    - source: "Boundary value m(2) = 7"
-      lean: "CheeseCutM.maxCutCount_two"
-      module: "Solution"
-      status: proved
-    - source: "Boundary exception m(2) != F(2)"
-      lean: "CheeseCutM.maxCutCount_two_ne_F"
-      module: "Solution"
-      status: proved
-    - source: "Unperturbed central plane at n = 2 cuts 6 cubes"
-      lean: "CheeseCutM.cutCount_two_unperturbed_central"
-      module: "Solution"
-      status: proved
-    - source: "Boundary value m(3) = 19 = F(3)"
-      lean: "CheeseCutM.maxCutCount_three"
-      module: "Solution"
-      status: proved
-    - source: "Boundary value m(4) = 35 = F(4)"
-      lean: "CheeseCutM.maxCutCount_four"
-      module: "Solution"
-      status: proved
-    - source: "Proposition 6: Barany-Frankl tilted-plane lower bound for all n >= 3"
-      lean: "CheeseCutM.barany_frankl_lower_bound"
-      module: "Solution"
-      status: proved
-    - source: "Lower bound F(n) <= maxCutCount n for all n >= 3"
-      lean: "CheeseCutM.F_le_maxCutCount"
-      module: "Solution"
-      status: proved
-    - source: "Proposition 7: Universal upper bound U(n) for all n >= 2"
-      lean: "CheeseCutM.theoremU_bound_all_ge_2"
-      module: "Solution"
-      status: proved
-    - source: "Deficit identity D(n) = T*(n) + [n even]"
-      lean: "CheeseCutM.D_eq_Tstar"
-      module: "Solution"
-      status: proved
-    - source: "Chain budget guard F(n) <= 3n^2 - 3n + 1"
-      lean: "CheeseCutM.F_le_diag"
-      module: "Solution"
-      status: proved
-    - source: "Even-n closed form for F(2k)"
-      lean: "CheeseCutM.F_even"
-      module: "Solution"
-      status: proved
-    - source: "Odd-n closed form for F(2k+1)"
-      lean: "CheeseCutM.F_odd"
-      module: "Solution"
-      status: proved
-    - source: "Even-n closed form for D(2k)"
-      lean: "CheeseCutM.D_even"
-      module: "Solution"
-      status: proved
-    - source: "Odd-n closed form for D(2k+1)"
-      lean: "CheeseCutM.D_odd"
-      module: "Solution"
-      status: proved
-    - source: "Exact linear tilt gain F(n) = m_diag(n) + (n - 3)"
-      lean: "CheeseCutM.F_eq_mDiag_add_sub_three"
-      module: "Solution"
-      status: proved
-    - source: "Lemma 9: Opposite-row pairing lower bound (Lemma P)"
-      lean: "CheeseCutM.lemma_P_pairing_bound"
-      module: "Solution"
-      status: proved
-    - source: "Lemma 10: Even-n height coupling on K(c) (Lemma C)"
-      lean: "CheeseCutM.lemma_C_coupling"
-      module: "Solution"
-      status: proved
-    - source: "2D arrangement vertex principle (Lemma H)"
-      lean: "CheeseCutM.lemma_H_vertex_principle"
-      module: "Solution"
-      status: proved
-    - source: "Proposition 8: Vertex-arrangement certificate soundness (Proposition V)"
-      lean: "CheeseCutM.prop_V_arr_verify_sound"
-      module: "Solution"
-      status: proved
-    - source: "Unconditional Reveilles-Andres arithmetic plane bound for all n >= 3"
-      lean: "CheeseCutM.stdArithPlane_card_le_F_all_n_unconditional"
-      module: "Solution"
-      status: proved
-    - source: "Equivalence between cutSet and Reveilles standard arithmetic plane"
-      lean: "CheeseCutM.cutSet_eq_stdArithPlaneZ_half"
-      module: "Solution"
-      status: proved
-    - source: "Equivalence between Reveilles and Andres voxel plane models"
-      lean: "CheeseCutM.stdArithPlaneZ_iff_andresVoxel"
-      module: "Solution"
-      status: proved
-    - source: "Exact 2D law m_2(n) = 2n - 1 for all n >= 1"
-      lean: "CheeseCutM.maxCutCount2D_eq"
-      module: "Solution"
-      status: proved
-    - source: "2D witness line cutting 2n - 1 open unit squares"
-      lean: "CheeseCutM.cutCount2D_witness"
-      module: "Solution"
-      status: proved
-
-acknowledgements: "Built on Lean 4 and Mathlib."
+  theorems:
+    - name: "theoremM_all_n_unconditional"
+      informal: "Exact formula m(n) = F(n) for all n >= 3"
+    - name: "barany_frankl_plus_two_refuted_all_n_unconditional"
+      informal: "Refutation of Barany-Frankl Section 5 +2 remark for all n >= 3"
+    - name: "cutCount_le_F_all_n_isNormal"
+      informal: "Upper bound cutCount <= F(n) for all n >= 3 and IsNormal"
+    - name: "cutCount_le_F_all_n_unconditional"
+      informal: "Upper bound cutCount <= F(n) for all n >= 3 and nonzero normal"
+    - name: "theoremM_all_n_full_unconditional"
+      informal: "Combined upper bound and attainment witness for all n >= 3"
+    - name: "theorem_A_upper_bound_ge_33"
+      informal: "Analytic upper bound cutCount <= F(n) for all n >= 33"
+    - name: "theorem_A_ge_33"
+      informal: "Analytic pairing/coupling dichotomy for all n >= 33"
+    - name: "maxCutCount_eq_F_ge_700"
+      informal: "Exact formula m(n) = F(n) for all n >= 700"
+    - name: "barany_frankl_plus_two_refuted_ge_700"
+      informal: "Refutation of Barany-Frankl +2 remark for all n >= 700"
+    - name: "theoremM_ge_700"
+      informal: "Combined upper bound and attainment witness for all n >= 700"
+    - name: "theorem_A_upper_bound_ge_700"
+      informal: "Analytic upper bound cutCount <= F(n) for all n >= 700"
+    - name: "theorem_A_ge_700"
+      informal: "Analytic pairing/coupling dichotomy for all n >= 700"
+    - name: "maxCutCount_eq_F_3_to_32"
+      informal: "Exact formula m(n) = F(n) for 3 <= n <= 32"
+    - name: "cutCount_le_F_3_to_32"
+      informal: "Upper bound cutCount <= F(n) for 3 <= n <= 32"
+    - name: "maxCutCount_ten"
+      informal: "Open case m(10) = 230 from Barany-Frankl (2021)"
+    - name: "maxCutCount_five_and_six"
+      informal: "Exact values m(5) = 57 and m(6) = 82"
+    - name: "maxCutCount_one"
+      informal: "Boundary value m(1) = 1"
+    - name: "maxCutCount_one_ne_F"
+      informal: "Boundary exception m(1) != F(1)"
+    - name: "maxCutCount_two"
+      informal: "Boundary value m(2) = 7"
+    - name: "maxCutCount_two_ne_F"
+      informal: "Boundary exception m(2) != F(2)"
+    - name: "cutCount_two_unperturbed_central"
+      informal: "Central plane x+y+z=3 at n=2 cuts 6 cubes"
+    - name: "maxCutCount_three"
+      informal: "Exact value m(3) = 19 = F(3)"
+    - name: "maxCutCount_four"
+      informal: "Exact value m(4) = 35 = F(4)"
+    - name: "barany_frankl_lower_bound"
+      informal: "Existential attainment of cutCount = F(n) for all n >= 3 (proved in Defs.lean via Barany-Frankl's explicit tilted plane)"
+    - name: "F_le_maxCutCount"
+      informal: "Lower bound F(n) <= m(n) for all n >= 3"
+    - name: "theoremU_bound_all_ge_2"
+      informal: "Universal upper bound cutCount <= Ubound(n) for all n >= 2"
+    - name: "D_eq_Tstar"
+      informal: "Identity D(n) = Tstar(n) + [n even] for all n >= 3"
+    - name: "F_le_diag"
+      informal: "Bound F(n) <= 3n^2 - 3n + 1 for all n >= 3"
+    - name: "F_even"
+      informal: "Even-n closed form F(2k) = 9k^2 + 2k - 5 for k >= 2"
+    - name: "F_odd"
+      informal: "Odd-n closed form F(2k+1) = 9k^2 + 11k - 1 for k >= 1"
+    - name: "D_even"
+      informal: "Even-n closed form D(2k) = 3k^2 + 6 - 8k for k >= 2"
+    - name: "D_odd"
+      informal: "Odd-n closed form D(2k+1) = 3k^2 + 2 - 5k for k >= 1"
+    - name: "F_eq_mDiag_add_sub_three"
+      informal: "Tilt-gain identity relating F(n) and mDiagFormula(n)"
+    - name: "lemma_P_pairing_bound"
+      informal: "Lemma P pairing bound on lattice triangles"
+    - name: "lemma_C_coupling"
+      informal: "Lemma C even-n coupling lower bound on inK"
+    - name: "lemma_H_vertex_principle"
+      informal: "Lemma H vertex principle for monotone valuations on cone arrangements"
+    - name: "prop_V_arr_verify_sound"
+      informal: "Proposition V soundness of arrangement verification"
+    - name: "stdArithPlane_card_le_F_all_n_unconditional"
+      informal: "Reveilles-Andres standard arithmetic plane bound for all n >= 3"
+    - name: "cutSet_eq_stdArithPlaneZ_half"
+      informal: "Equivalence between half-shifted real cutSet and stdArithPlaneZ"
+    - name: "stdArithPlaneZ_iff_andresVoxel"
+      informal: "Equivalence between Reveilles stdArithPlaneZ and Andres centered-voxel plane"
+    - name: "maxCutCount2D_eq"
+      informal: "Exact 2D law m_2(n) = 2n - 1 for all n >= 1"
+    - name: "cutCount2D_witness"
+      informal: "2D attainment witness cutCount2D = 2n - 1 for all n >= 1"
+    - name: "maxCutCount4D_three"
+      informal: "Exact 4D optimum maxCutCount4D 3 = 63 over all nonzero real hyperplanes in R^4"
