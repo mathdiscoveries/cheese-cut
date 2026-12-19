@@ -136,7 +136,7 @@ sources:
 related_formalizations: []
 status:
   scope: 'Unconditionally proved in pure-kernel Lean 4 over R with standard axioms only (zero sorry,
-    zero native_decide, zero external certificates): m(n) = F(n) = floor((9n^2 + 4n - 17)/4) and m(n)
+    zero native_decide, zero external certificates, 43 compared theorems): m(n) = F(n) = floor((9n^2 + 4n - 17)/4) and m(n)
     < F(n) + 2 for every n >= 3 (including m(10) = 230); the analytic upper bound for all n >= 33
     and exact Farkas-BSP closure for 3 <= n <= 32; the universal upper bound cutCount <= floor((9n^2
     + 6n - 20)/4) for all n >= 2; the lower-bound construction cutCount = F(n) for all n >= 3; core
@@ -152,7 +152,7 @@ status:
 automation:
   methods:
   - method: agent
-    models: []
+    models: ["antigravity-gemini", "claude-opus-5-5"]
     framework: AI systems pipeline
     tool_setup: 'Human maintainer (Tyler B. Hughes) handled problem selection, workflow operation,
       and release curation; autonomous AI systems discovered the proof strategy, wrote the Lean 4 +
@@ -174,16 +174,17 @@ automation:
     lake build, CheeseCutM/Verify.lean, and lake comparator. No human mathematician has yet refereed
     the proof.
 fidelity:
-  divergences: 'None: all 43 compared declarations in Challenge.lean (comprising core headline theorems
-    for every n >= 3 and 4D N^4(3) = 63 alongside supporting structural lemmas, boundary instances,
-    parity identities, equivalent formulations, digital-plane equivalences, the 2D law, and retained
-    n >= 700 statements) are proved unconditionally in pure-kernel Lean 4 with zero external certificates.'
+  divergences: ''
 review:
   status: unchecked
   reviewers: []
-  notes: Internally audited by AI systems (blind back-translation, fidelity audit, Sanity.lean hypothesis-satisfiability
+  notes: 'All 43 compared declarations in Challenge.lean (comprising core headline theorems
+    for every n >= 3 and 4D N^4(3) = 63 alongside supporting structural lemmas, boundary instances,
+    parity identities, equivalent formulations, digital-plane equivalences, the 2D law, and retained
+    n >= 700 statements) are proved unconditionally in pure-kernel Lean 4 with zero external certificates.
+    Internally audited by AI systems (blind back-translation, fidelity audit, Sanity.lean hypothesis-satisfiability
     and definition calibration tests, and standard-axiom verification via CheeseCutM/Verify.lean).
-    No human mathematician has yet refereed the proof.
+    No human mathematician has yet refereed the proof.'
 
 alignment:
   namespace: "CheeseCutM"
