@@ -152,7 +152,7 @@ status:
 automation:
   methods:
   - method: agent
-    models: ["antigravity-gemini", "claude-opus-5-5"]
+    models: []
     framework: AI systems pipeline
     tool_setup: 'Human maintainer (Tyler B. Hughes) handled problem selection, workflow operation,
       and release curation; autonomous AI systems discovered the proof strategy, wrote the Lean 4 +
