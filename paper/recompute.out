@@ -1,0 +1,9 @@
+5 printed (normal, height, count) examples recounted cube by cube; n=10: best diagonal plane 223 cubes, all inside the (9,9,10) plane at height 289/2, +7 = 230.
+Section 1 witness ran verbatim: 230 open cubes.
+Tilt, diagonal, and end strips verified for n=3..21 (n=6: 82, n=10: 223/230/235).
+Boundary cases (m(1)=1, m(2)=7, central=6), 2D 2n-1, and 4D counts 61, 62, 63 verified.
+Opposite-row example (S=5): 16 lattice points counted, 12 guaranteed.
+Sec. 6(i): the diagonal x+y=n-1/2 and the Lean witness line cut 2n-1 squares for every n = 1..40.
+Selected Appendix A rational constants and all Table 2 / Table 3 margins verified for n >= 33 (r < 0.0872, d < 0.100 bootstrap); 12 + 12 printed minima bound as two-decimal floors of the exact values.
+28 Farkas-BSP trees verified: 1,299 leaves (235 for n=5..15 + 1,064 for n=16..32; n=10 uses 20+1).
+202-declaration pure-kernel Lean 4 axiom audit (Verify.lean / axioms.out) passed (standard axioms only).
