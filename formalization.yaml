@@ -133,12 +133,23 @@ sources:
   location: "Mathematical Association of America, 1995"
   relationship: background
   note: "Fixed diagonal bisecting-plane calculation showing x + y + z = 9/2 cuts 19 open unit cubes in [0, 3]^3 (formalized by CheeseCutM.cutCount_three_ahsme_bisector), distinct from the unrestricted maximum over all nonzero planes m(3) = 19 (CheeseCutM.maxCutCount_three). Problem statement and answer verified from secondary web transcription; official MAA print booklet not directly inspected."
+- title: "Combinatorics of slices of cubes"
+  authors:
+    - "Marie-Charlotte Brandenburg"
+    - "Chiara Meroni"
+  id: "arXiv:2510.09265"
+  type: paper
+  location: "https://arxiv.org/abs/2510.09265"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Background prior-work reference surfaced in litsearch."
 related_formalizations: []
 status:
   scope: 'Unconditionally proved in pure-kernel Lean 4 over R with standard axioms only (zero sorry,
     zero native_decide, zero external certificates, 43 compared theorems): m(n) = F(n) = floor((9n^2 + 4n - 17)/4) and m(n)
     < F(n) + 2 for every n >= 3 (including m(10) = 230); the analytic upper bound for all n >= 33
-    and exact Farkas-BSP closure for 3 <= n <= 32; the universal upper bound cutCount <= floor((9n^2
+    and the exact small cases 3 <= n <= 32 (direct bounds at n = 3, 4 and Farkas-BSP closure for
+    5 <= n <= 32); the universal upper bound cutCount <= floor((9n^2
     + 6n - 20)/4) for all n >= 2; the lower-bound construction cutCount = F(n) for all n >= 3; core
     structural lemmas (pairing, coupling, vertex-arrangement soundness); the Reveilles-Andres standard
     arithmetic plane bound for all n >= 3; the 2D law m_2(n) = 2n - 1 for all n >= 1; and the 4D

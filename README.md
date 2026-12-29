@@ -25,7 +25,7 @@ Key headline theorems:
 1. `CheeseCutM.theoremM_all_n_unconditional`: `m(n) = F(n) = ⌊(9n² + 4n - 17)/4⌋` for every `n ≥ 3`.
 2. `CheeseCutM.barany_frankl_plus_two_refuted_all_n_unconditional`: `m(n) < F(n) + 2` for every `n ≥ 3` (refuting Bárány and Frankl's Section 5 "+2" remark).
 3. `CheeseCutM.theorem_A_upper_bound_ge_33`: unconditional analytic upper bound `cutCount n a b c t ≤ F(n)` for every `n ≥ 33` and every nonzero real plane (`(a, b, c) ≠ (0, 0, 0)`).
-4. `CheeseCutM.maxCutCount_eq_F_3_to_32`: `m(n) = F(n)` for every `3 ≤ n ≤ 32` (via pure-kernel `ℕ` Farkas-BSP certificates), including `CheeseCutM.maxCutCount_ten` (`m(10) = 230`, settling the open case `230 ≤ m(10) ≤ 246` stated in Bárány and Frankl, *Amer. Math. Monthly* 128, 2021, 543–552).
+4. `CheeseCutM.maxCutCount_eq_F_3_to_32`: `m(n) = F(n)` for every `3 ≤ n ≤ 32` (direct bounds at `n = 3, 4` and pure-kernel `ℕ` Farkas-BSP certificates for `5 ≤ n ≤ 32`), including `CheeseCutM.maxCutCount_ten` (`m(10) = 230`, settling the open case `230 ≤ m(10) ≤ 246` stated in Bárány and Frankl, *Amer. Math. Monthly* 128, 2021, 543–552).
 5. `CheeseCutM.theoremU_bound_all_ge_2`: `cutCount n a b c t ≤ ⌊(9n² + 6n - 20)/4⌋` for every `n ≥ 2` and every nonzero real plane.
 6. `CheeseCutM.barany_frankl_lower_bound`: existence of a nonzero real plane cutting exactly `F(n)` open unit cubes for every `n ≥ 3` (proved in `Defs.lean` via Bárány and Frankl's explicit tilted-plane construction; the compared statement in `Challenge.lean` is existential).
 7. `CheeseCutM.stdArithPlane_card_le_F_all_n_unconditional` and `CheeseCutM.maxCutCount2D_eq`: the Reveillès–Andres standard arithmetic plane bound for all `n ≥ 3` and the 2D exact law `m₂(n) = 2n - 1` for all `n ≥ 1`.
@@ -33,7 +33,7 @@ Key headline theorems:
 
 ## Scope and Coverage
 
-- **Unconditional in pure-kernel Lean 4:** Every `n ≥ 3` (`3 ≤ n ≤ 32` via Farkas-BSP certificates plus `n ≥ 33` analytically, with zero external certificates), universal upper bound for `n ≥ 2`, lower-bound construction for `n ≥ 3`, core structural lemmas (pairing, coupling, vertex-arrangement soundness), digital-geometry equivalences, 2D exact law, and 4D `n = 3` exact optimum (`maxCutCount4D 3 = 63`).
+- **Unconditional in pure-kernel Lean 4:** Every `n ≥ 3` (`n = 3, 4` by direct bounds, `5 ≤ n ≤ 32` via Farkas-BSP certificates, and `n ≥ 33` analytically, with zero external certificates), universal upper bound for `n ≥ 2`, lower-bound construction for `n ≥ 3`, core structural lemmas (pairing, coupling, vertex-arrangement soundness), digital-geometry equivalences, 2D exact law, and 4D `n = 3` exact optimum (`maxCutCount4D 3 = 63`).
 - **Definition sanity & hypothesis-satisfiability:** `CheeseCutM/Sanity.lean` verifies hypothesis-satisfiability witnesses for every quantified compared theorem in `Challenge.lean` and affirmative/negative calibration tests for the Trusted Definition Surface.
 
 ## Prior Work and Antecedents
@@ -49,6 +49,7 @@ Key headline theorems:
 - **J.-L. Marichal and M. J. Mossinghoff**, *"Slices, slabs, and sections of the unit hypercube"* (`https://arxiv.org/abs/math/0607715`, *Online J. Anal. Comb.* 3 (2008), Art. 1, 11 pp.) — Full text read; Eulerian-number formulas for hypercube diagonal slabs cited as background in Section 6 of the companion paper.
 - **P. Nayar and T. Tkocz**, *"Extremal sections and projections of certain convex bodies: a survey"* (`https://doi.org/10.1515/9783110775389-008`, in *Harmonic Analysis and Convexity*, Adv. Anal. Geom. 9, De Gruyter, Berlin, 2023, pp. 343–390) — Full text read (arXiv preprint); survey of cube-section problems cited as background in Section 6 of the companion paper.
 - **American High School Mathematics Examination (MAA)**, *"46th Annual AHSME (1995), Problem 30"* (`https://wiki.randommath.com/ahsme/1995/problem-30`) — Fixed diagonal bisecting-plane calculation showing `x + y + z = 9/2` cuts `19` open unit cubes in `[0, 3]³` (formalized by `CheeseCutM.cutCount_three_ahsme_bisector`), distinct from the unrestricted maximum over all nonzero planes `m(3) = 19` (`CheeseCutM.maxCutCount_three`). Problem statement and answer verified from secondary web transcription; official MAA print booklet not directly inspected.
+- Marie-Charlotte Brandenburg, Chiara Meroni, "Combinatorics of slices of cubes" ([arXiv:2510.09265](https://arxiv.org/abs/2510.09265)).
 
 ## Provenance and Review
 
@@ -72,4 +73,4 @@ lake comparator comparator.json
 
 Apache-2.0 (see `LICENSE`).
 
-Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, `source_sha256` is the pre-export source digest before reader-copy edits, and `dossier_sha256` records the pre-edit dossier digest for Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts and fidelity manifests (`receipt.json`, `fidelity.json`) are reissued on recertification and do not carry `dossier_sha256` entries in `READER_CHECKSUMS.json` (and appear there only when reader-copy sanitization modifies them), so their digests can differ from the printed ones.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source.
